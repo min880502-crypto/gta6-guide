@@ -130,7 +130,7 @@
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
+              <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span> <span id="appVersionBadge" style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9999px;background:rgba(255,46,151,0.22);border:1px solid rgba(255,46,151,0.55);color:#ff80bf;font-size:10px;font-weight:800;">v10.1</span>
               <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold text-cyan-300">GTABase × Odelun</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1 · v9 (11/30)</span>
             </div>
@@ -742,13 +742,13 @@
     const STORAGE_KEY = 'gta6_master_guide_v7';
 
     const PINS = [
-      { id: 'w1', stepCh1: 1, step17: 1, x: 43, y: 89, type: 'ch1', name: '1. Assassin Nipper .38 (소음 권총)', region: 'Key Lento 남서쪽 앞바다 섬', nav: '제이슨 집 보트 선착장 → 남서쪽 끝 작은 섬 난파선 위 나무 판자', steps: ['제이슨 집 아래 보트 선착장에서 보트 탑승 (수영도 가능)', 'Key Lento 남서쪽 끝 가장 작은 섬 해안으로 접근', '육지에 올라와 있는 난파선 위로 올라가 나무 판자 개봉'], mode: '보트/수영', code: '', cash: '', tip: '기본 소음기가 장착된 은신 필수 권총입니다. 잃어버려도 아뮤네이션 보관함에서 다시 꺼낼 수 있습니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=77s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
-      { id: 'w2', stepCh1: 2, step17: 2, x: 35, y: 84, type: 'ch1', name: '2. Smuggler Ghost 4 (샷건)', region: '리퍼 섬 북서쪽 섬 중앙 상단', nav: '1번 섬에서 보트로 북서쪽 이동 → 섬 중앙 상단 낡은 배 바로 옆', steps: ['1번에서 타고 온 보트로 북서쪽 인접 섬으로 이동', '섬 가운데 위쪽 지형으로 진입', '더러운 낡은 배 바로 옆 바닥에 떨어진 샷건 획득'], mode: '보트', code: '', cash: '', tip: '초반 근접전 및 챕터 1 피날레 실내 돌파용으로 매우 유용합니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=117s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
-      { id: 'w3', stepCh1: 3, step17: 3, x: 28, y: 74, type: 'ch1', name: '3. Kingfishers W-22 (소음 라이플)', region: 'Mariana County 서쪽 섬', nav: '킹피셔스 강도 기회 아이콘 섬 → 적 제압 후 중앙 오두막 내부', steps: ['지도에 뜨는 킹피셔스 강도 기회 섬으로 보트 접안', '적이 많으므로 엄폐 후 소음 권총·샷건으로 정리', '시체·상자 루팅 후 중앙 오두막 안 라이플 + 현금·코케인 획득'], mode: '보트 + 전투', code: '', cash: '+$1,920', tip: '이 섬 한 곳에서만 약 $1,920의 현금과 함께 소음 라이플을 확보할 수 있습니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=148s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
-      { id: 'w4', stepCh1: 4, step17: 4, x: 52, y: 63, type: 'ch1', name: '4·5. Cruel Huntsman & Swamp Bait Akulus', region: 'Pelican Valley 늪지 오두막', nav: '제이슨 집 북쪽 늪지 → 보트로 헬기 탈취 후 오두막 앞 착륙', steps: ['펠리컨 밸리 진입 전 헬기 스폰 위치에서 헬기 탈취', '늪지 오두막 앞에 착륙 후 악어가 매달린 곳에서 저격총 획득', '오두막 안으로 들어가 리볼버(Swamp Bait Akulus) 추가 획득'], mode: '헬기 추천', code: '', cash: '', tip: '한 장소에서 전설 저격총과 전설 리볼버 2종을 동시에 챙기는 핵심 포인트입니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=232s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
-      { id: 'w6', stepCh1: 5, step17: 6, x: 44, y: 67, type: 'ch1', name: '6. Crabshack VF5 + $10,000 지폐 가방', region: 'Pelican Valley 남서쪽 게 연구소', nav: '4·5번 오두막 옆 섬 → 큰 집 외벽 발전기 → 뒤쪽 보트하우스', steps: ['큰 집 외벽의 발전기 스위치를 가동해 전원 복구', '집 안 금고에 0072 입력 → 현금과 보트하우스 메모 확인', '뒤쪽 작은 집 키패드에 0212 입력 → Crabshack VF5 + 마킹 지폐 가방 획득'], mode: '헬기/보트', code: '0072 / 0212', cash: '+$1,096 + $10,000', tip: '일부 가이드가 0072를 문 번호로 잘못 적기도 합니다. 금고가 0072, 보트하우스 문이 0212입니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
-      { id: 'donnie', stepCh1: 6, step17: null, x: 51, y: 81, type: 'gold', name: '7. 도니 공구 상자 환전 ($10,000)', region: 'Key Lento 도니 거점', nav: '도니의 낡은 공구 상자에 마킹 지폐 가방 투입 → 다음 날 우편함 수령', steps: ['6번에서 얻은 마킹 지폐 가방을 가지고 Key Lento 도니 거점 이동', '도니의 낡은 공구 상자 안에 가방 보관 (Swamped 이전 권장)', '게임 내 다음 날 우편함에서 $10,000 수령 후 ATM에서 가족 저축 $5,000 입금'], mode: '보트/차량', code: '', cash: '+$10,000', tip: '가족 저축 계좌 $5,000만 챕터 2로 이월되므로 초과분은 무기·의상·문신에 모두 쓰세요.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=313s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
-      { id: 'shirley', stepCh1: 7, step17: null, x: 58, y: 78, type: 'gold', name: '8. 이웃 셜리 퀘스트 & 주류점 뒤편 강도', region: 'Key Lento 제이슨 집 & Three Sheets Liquor', nav: '셜리 럼주 배달 → 주류 상점 재방문 → 뒤쪽 철조망 앵무새 힌트', steps: ['이웃 셜리 퀘스트 수락 후 Three Sheets Liquor에서 셜리의 럼 구매·전달', '주류 상점에 다시 들어가 점원과 대화하면 "이상한 소리" 강도 기회 개방', '가게 뒤쪽 출입 금지 철조망 진입 → 앵무새 대화 → 발전기·사무실 금고 루팅'], mode: '도보/차량', code: '', cash: '+$2,618', tip: '경찰이 뜰 수 있으니 진입 전 수동 저장을 한 번 해두면 안전합니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=333s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'w1', stepCh1: 1, step17: 1, x: 48, y: 84, type: 'ch1', name: '1. Assassin Nipper .38 (소음 권총)', region: 'Key Lento 남서쪽 앞바다 섬', nav: '제이슨 집 보트 선착장 → 남서쪽 끝 작은 섬 난파선 위 나무 판자', steps: ['제이슨 집 아래 보트 선착장에서 보트 탑승 (수영도 가능)', 'Key Lento 남서쪽 끝 가장 작은 섬 해안으로 접근', '육지에 올라와 있는 난파선 위로 올라가 나무 판자 개봉'], mode: '보트/수영', code: '', cash: '', tip: '기본 소음기가 장착된 은신 필수 권총입니다. 잃어버려도 아뮤네이션 보관함에서 다시 꺼낼 수 있습니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=77s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'w2', stepCh1: 2, step17: 2, x: 41, y: 79, type: 'ch1', name: '2. Smuggler Ghost 4 (샷건)', region: '리퍼 섬 북서쪽 섬 중앙 상단', nav: '1번 섬에서 보트로 북서쪽 이동 → 섬 중앙 상단 낡은 배 바로 옆', steps: ['1번에서 타고 온 보트로 북서쪽 인접 섬으로 이동', '섬 가운데 위쪽 지형으로 진입', '더러운 낡은 배 바로 옆 바닥에 떨어진 샷건 획득'], mode: '보트', code: '', cash: '', tip: '초반 근접전 및 챕터 1 피날레 실내 돌파용으로 매우 유용합니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=117s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'w3', stepCh1: 3, step17: 3, x: 33, y: 69, type: 'ch1', name: '3. Kingfishers W-22 (소음 라이플)', region: 'Mariana County 서쪽 섬', nav: '킹피셔스 강도 기회 아이콘 섬 → 적 제압 후 중앙 오두막 내부', steps: ['지도에 뜨는 킹피셔스 강도 기회 섬으로 보트 접안', '적이 많으므로 엄폐 후 소음 권총·샷건으로 정리', '시체·상자 루팅 후 중앙 오두막 안 라이플 + 현금·코케인 획득'], mode: '보트 + 전투', code: '', cash: '+$1,920', tip: '이 섬 한 곳에서만 약 $1,920의 현금과 함께 소음 라이플을 확보할 수 있습니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=148s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'w4', stepCh1: 4, step17: 4, x: 55, y: 58, type: 'ch1', name: '4·5. Cruel Huntsman & Swamp Bait Akulus', region: 'Pelican Valley 늪지 오두막', nav: '제이슨 집 북쪽 늪지 → 보트로 헬기 탈취 후 오두막 앞 착륙', steps: ['펠리컨 밸리 진입 전 헬기 스폰 위치에서 헬기 탈취', '늪지 오두막 앞에 착륙 후 악어가 매달린 곳에서 저격총 획득', '오두막 안으로 들어가 리볼버(Swamp Bait Akulus) 추가 획득'], mode: '헬기 추천', code: '', cash: '', tip: '한 장소에서 전설 저격총과 전설 리볼버 2종을 동시에 챙기는 핵심 포인트입니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=232s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'w6', stepCh1: 5, step17: 6, x: 47, y: 63, type: 'ch1', name: '6. Crabshack VF5 + $10,000 지폐 가방', region: 'Pelican Valley 남서쪽 게 연구소', nav: '4·5번 오두막 옆 섬 → 큰 집 외벽 발전기 → 뒤쪽 보트하우스', steps: ['큰 집 외벽의 발전기 스위치를 가동해 전원 복구', '집 안 금고에 0072 입력 → 현금과 보트하우스 메모 확인', '뒤쪽 작은 집 키패드에 0212 입력 → Crabshack VF5 + 마킹 지폐 가방 획득'], mode: '헬기/보트', code: '0072 / 0212', cash: '+$1,096 + $10,000', tip: '일부 가이드가 0072를 문 번호로 잘못 적기도 합니다. 금고가 0072, 보트하우스 문이 0212입니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'donnie', stepCh1: 6, step17: null, x: 54, y: 76, type: 'gold', name: '7. 도니 공구 상자 환전 ($10,000)', region: 'Key Lento 도니 거점', nav: '도니의 낡은 공구 상자에 마킹 지폐 가방 투입 → 다음 날 우편함 수령', steps: ['6번에서 얻은 마킹 지폐 가방을 가지고 Key Lento 도니 거점 이동', '도니의 낡은 공구 상자 안에 가방 보관 (Swamped 이전 권장)', '게임 내 다음 날 우편함에서 $10,000 수령 후 ATM에서 가족 저축 $5,000 입금'], mode: '보트/차량', code: '', cash: '+$10,000', tip: '가족 저축 계좌 $5,000만 챕터 2로 이월되므로 초과분은 무기·의상·문신에 모두 쓰세요.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=313s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
+      { id: 'shirley', stepCh1: 7, step17: null, x: 61, y: 74, type: 'gold', name: '8. 이웃 셜리 퀘스트 & 주류점 뒤편 강도', region: 'Key Lento 제이슨 집 & Three Sheets Liquor', nav: '셜리 럼주 배달 → 주류 상점 재방문 → 뒤쪽 철조망 앵무새 힌트', steps: ['이웃 셜리 퀘스트 수락 후 Three Sheets Liquor에서 셜리의 럼 구매·전달', '주류 상점에 다시 들어가 점원과 대화하면 "이상한 소리" 강도 기회 개방', '가게 뒤쪽 출입 금지 철조망 진입 → 앵무새 대화 → 발전기·사무실 금고 루팅'], mode: '도보/차량', code: '', cash: '+$2,618', tip: '경찰이 뜰 수 있으니 진입 전 수동 저장을 한 번 해두면 안전합니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=333s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
       { id: 'w7', stepCh1: null, step17: 7, x: 59, y: 55, type: 'pink', name: '7. Marabunta Grande Hobo (샷건)', region: 'Hamlet 전당포 뒤쪽 창고', nav: '햄릿 전당포 뒤쪽 창고 → L3+R3 포커스로 비명 소리 문 확인', steps: ['햄릿(Hamlet) 전당포 뒤편 창고 건물로 접근', '근처에서 L3+R3 포커스를 눌러 남자 비명 소리가 나는 문 확인', '은신 상태로 문을 열고 샷건과 현금 회수'], mode: '차량', code: '', cash: '', tip: '비명 소리 방향을 따라가면 정확한 창고 문을 바로 찾을 수 있습니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=341s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
       { id: 'w8', stepCh1: null, step17: 8, x: 70, y: 59, type: 'pink', name: '8. Cockroach Xtreme 556 (소총)', region: 'Vice City Tequesta 분홍색 건물', nav: '바이스 시티 북서쪽 테퀘스타 포디움 신발가게 뒤쪽 차고', steps: ['바이스 시티 북서쪽 테퀘스타 구역 이동', '분홍색 포디움 신발가게 뒤편 차고 안쪽 진입', '556 소총과 함께 옆에 놓인 수집 카드 동시 획득'], mode: '차량', code: '', cash: '', tip: '초반부터 쓸 수 있는 고성능 556 돌격소총입니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=386s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
       { id: 'w9', stepCh1: null, step17: 9, x: 67, y: 47, type: 'pink', name: '9. Conspiracist Type 9 (SMG)', region: 'Balsero 트레일러 파크 지하 벙커', nav: '그리핀 사격장 남서쪽 발세로 트레일러 파크 건물 지하 벙커', steps: ['발세로 트레일러 파크 내 해당 건물 진입', '지하 벙커처럼 생긴 출입문을 열고 지하로 하강', '보조 무기 슬롯에 장착 가능한 Type 9 SMG 획득'], mode: '차량', code: '', cash: '', tip: '보조 무기 칸에 들어가므로 주무기와 함께 쓰기 매우 좋습니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=433s', mapUrl: 'https://www.gtabase.com/gta-6/map/' },
@@ -967,7 +967,9 @@
       const canvas = document.getElementById('mapCanvas');
       const badge = document.getElementById('mapZoomBadge');
       const z = state.zoomLevel || 1.0;
-      canvas.style.transform = `scale(${z}) translate(${state.panX}%, ${state.panY}%)`;
+      const px = z <= 1.02 ? 0 : (state.panX || 0);
+      const py = z <= 1.02 ? 0 : (state.panY || 0);
+      canvas.style.transform = `translate(${px}%, ${py}%) scale(${z})`;
       badge.textContent = z <= 1.05 ? '1.0x 전체' : `${z.toFixed(1)}x 확대`;
     }
 
@@ -975,7 +977,9 @@
       const canvas = document.getElementById('detailMapCanvas');
       const badge = document.getElementById('detailZoomBadge');
       const z = state.detailZoom || 3.0;
-      canvas.style.transform = `scale(${z}) translate(${state.detailPanX}%, ${state.detailPanY}%)`;
+      const px = state.detailPanX || 0;
+      const py = state.detailPanY || 0;
+      canvas.style.transform = `translate(${px}%, ${py}%) scale(${z})`;
       badge.textContent = `${z.toFixed(1)}x`;
     }
 
@@ -983,8 +987,8 @@
       state.selectedPin = pin.id;
       state.mapView = 'detail';
       state.detailZoom = 3.0;
-      state.detailPanX = Math.max(-44, Math.min(44, 50 - pin.x));
-      state.detailPanY = Math.max(-44, Math.min(44, 50 - pin.y));
+      state.detailPanX = Math.max(-44, Math.min(44, (50 - pin.x) * 0.85));
+      state.detailPanY = Math.max(-44, Math.min(44, (50 - pin.y) * 0.85));
       saveState();
       renderMap();
     }
