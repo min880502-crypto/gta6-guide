@@ -28,7 +28,7 @@
         #070910;
       color: #f1f5f9;
       overflow-x: hidden;
-      padding-bottom: env(safe-area-inset-bottom);
+      padding-top: max(env(safe-area-inset-top), 28px); padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
     .glass-card {
       background: linear-gradient(180deg, rgba(22, 27, 45, 0.88) 0%, rgba(13, 16, 28, 0.94) 100%);
@@ -155,10 +155,6 @@
           <button id="reloadAppBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/20" title="최신 공략 불러오기">
             <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
             <span>새로고침</span>
-          </button>
-          <button id="openIosModalBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-2 text-xs font-bold text-cyan-200 transition hover:bg-cyan-500/20">
-            <i data-lucide="smartphone" class="h-3.5 w-3.5"></i>
-            <span>아이폰 앱</span>
           </button>
           <button id="openResetBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#121728] px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-pink-500/40 hover:text-pink-300">
             <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
