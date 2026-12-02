@@ -283,8 +283,9 @@
             <button id="zoomResetBtn" type="button" class="rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-bold text-cyan-200">전체 고정</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <a href="https://gamemap.co.kr/games/gta6/map/" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">게임맵(한글) ↗</a>
-            <a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">GTABase ↗</a>
+            <a href="https://gamemap.co.kr/games/gta6/map/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/20">게임맵(한글) ↗</a>
+            <a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-bold text-cyan-300 hover:bg-cyan-500/20">GTABase 지도 ↗</a>
+            <a href="https://odelun.com/en/map" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-pink-400/30 bg-pink-500/10 px-2.5 py-1 text-[11px] font-bold text-pink-300 hover:bg-pink-500/20">Odelun 지도 ↗</a>
           </div>
         </div>
 
@@ -547,31 +548,29 @@
     ];
 
     const CH1_ROUTE = [
-      { id: 'c1', step: 1, title: '제이슨 은신처 & 주변 금고', region: 'Key Lento', x: 41, y: 89, reward: '$1,450', desc: '시작 거점 인근 금고 및 마룻바닥 현금 확보. 서적 1차 확인.' },
-      { id: 'c2', step: 2, title: '마리아나 키즈 부두 창고', region: 'Mariana Keys', x: 49, y: 84, reward: '$2,100', desc: '부두 컨테이너 뒤편 금고 및 탄약 보급.' },
-      { id: 'c3', step: 3, title: '펠리컨 밸리 주유소 금고', region: 'Pelican Valley', x: 56, y: 69, reward: '$2,480', desc: '야간 시간대 후면 사무실 진입 후 금고 회수.' },
-      { id: 'c4', step: 4, title: '게 연구소(Crab Lab) 금고', region: 'Vice South', x: 63, y: 60, reward: '$3,100', desc: '금고 코드 0072 입력 후 현금 및 메모 획득.' },
-      { id: 'c5', step: 5, title: '게 연구소 뒤편 보트하우스', region: 'Vice Coast', x: 66, y: 55, reward: '$2,500 + VF5', desc: '키패드 코드 0212 입력 후 보트하우스 내부 보상 회수.' },
-      { id: 'c6', step: 6, title: '바모스 차고(Vamos Garage)', region: 'Vice City', x: 68, y: 48, reward: '$1,350', desc: '금고 코드 2727 입력 후 현금 및 부착물 파츠 확보.' },
-      { id: 'c7', step: 7, title: '킹핀 볼링장 사무실', region: 'Ambrosia', x: 58, y: 44, reward: '$1,404', desc: '금고 코드 0300 입력. 경찰 순찰 차량 시야 주의.' },
-      { id: 'c8', step: 8, title: '포트 겔혼 항구 창고 마무리', region: 'Port Gellhorn', x: 36, y: 36, reward: '$1,250 (누적 $15,634)', desc: '파밍 완료 후 BuckMe 계좌에 $5,000 입금 및 수동 저장!' }
+      { id: 'w1', step: 1, title: 'Assassin Nipper .38 (소음 권총)', region: 'Key Lento 남서쪽 앞바다 섬', x: 40, y: 91, reward: '소음 권총', mode: '보트/수영', code: '', nav: '제이슨 집 보트 선착장 → 남서쪽 끝 작은 섬 난파선 위 나무 판자', steps: ['제이슨 집 아래 보트 선착장에서 보트 탑승 (수영도 가능)', 'Key Lento 남서쪽 끝 가장 작은 섬 해안으로 접근', '육지에 올라와 있는 난파선 위로 올라가 나무 판자 개봉'], desc: '기본 소음기가 장착된 은신 필수 권총입니다. 잃어버려도 아뮤네이션 보관함에서 다시 꺼낼 수 있습니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=77s' },
+      { id: 'w2', step: 2, title: 'Smuggler Ghost 4 (샷건)', region: '리퍼 섬 북서쪽 섬 중앙 상단', x: 45, y: 88, reward: '전설 샷건', mode: '보트', code: '', nav: '1번 섬에서 보트로 북서쪽 이동 → 섬 중앙 상단 낡은 배 바로 옆', steps: ['1번에서 타고 온 보트로 북서쪽 인접 섬으로 이동', '섬 가운데 위쪽 지형으로 진입', '더러운 낡은 배 바로 옆 바닥에 떨어진 샷건 획득'], desc: '초반 근접전 및 챕터 1 피날레 실내 돌파용으로 매우 유용합니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=117s' },
+      { id: 'w3', step: 3, title: 'Kingfishers W-22 (소음 라이플)', region: 'Mariana County 서쪽 섬', x: 49, y: 84, reward: '+$1,920 + 소음 라이플', mode: '보트 + 전투', code: '', nav: '킹피셔스 강도 기회 아이콘 섬 → 적 제압 후 중앙 오두막 내부', steps: ['지도에 뜨는 킹피셔스 강도 기회 섬으로 보트 접안', '적이 많으므로 엄폐 후 소음 권총·샷건으로 정리', '시체·상자 루팅 후 중앙 오두막 안 라이플 + 현금·코케인 획득'], desc: '이 섬 한 곳에서만 약 $1,920의 현금과 함께 소음 라이플을 확보할 수 있습니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=148s' },
+      { id: 'w4', step: 4, title: '4·5. Cruel Huntsman & Swamp Bait Akulus', region: 'Pelican Valley 늪지 오두막', x: 56, y: 69, reward: '저격총 + 리볼버 2종', mode: '헬기 추천', code: '', nav: '제이슨 집 북쪽 늪지 → 보트로 헬기 탈취 후 오두막 앞 착륙', steps: ['펠리컨 밸리 진입 전 헬기 스폰 위치에서 헬기 탈취', '늪지 오두막 앞에 착륙 후 악어가 매달린 곳에서 저격총 획득', '오두막 안으로 들어가 리볼버(Swamp Bait Akulus) 추가 획득'], desc: '한 장소에서 전설 저격총과 전설 리볼버 2종을 동시에 챙기는 핵심 포인트입니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=232s' },
+      { id: 'w6', step: 5, title: '6. Crabshack VF5 + $10,000 지폐 가방', region: 'Pelican Valley 남서쪽 게 연구소', x: 53, y: 74, reward: '+$1,096 + $10,000', mode: '헬기/보트', code: '0072 / 0212', nav: '4·5번 오두막 옆 섬 → 큰 집 외벽 발전기 → 뒤쪽 보트하우스', steps: ['큰 집 외벽의 발전기 스위치를 가동해 전원 복구', '집 안 금고에 0072 입력 → 현금과 보트하우스 메모 확인', '뒤쪽 작은 집 키패드에 0212 입력 → Crabshack VF5 + 마킹 지폐 가방 획득'], desc: '금고가 0072, 뒤쪽 보트하우스 문이 0212입니다. 헷갈리지 않도록 주의하세요.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s' },
+      { id: 'donnie', step: 6, title: '7. 도니 공구 상자 환전 ($10,000)', region: 'Key Lento 도니 거점', x: 51, y: 82, reward: '+$10,000 환전', mode: '보트/차량', code: '', nav: '도니의 낡은 공구 상자에 마킹 지폐 가방 투입 → 다음 날 우편함 수령', steps: ['6번에서 얻은 마킹 지폐 가방을 가지고 Key Lento 도니 거점 이동', '도니의 낡은 공구 상자 안에 가방 보관 (Swamped 이전 권장)', '게임 내 다음 날 우편함에서 $10,000 수령 후 ATM에서 가족 저축 $5,000 입금'], desc: '가족 저축 계좌 $5,000만 챕터 2로 이월되므로 초과분은 무기·의상·문신에 모두 쓰세요.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=313s' },
+      { id: 'shirley', step: 7, title: '8. 이웃 셜리 퀘스트 & 주류점 뒤편 강도', region: 'Key Lento 제이슨 집 & Three Sheets Liquor', x: 54, y: 80, reward: '+$2,618 (누적 $15,634)', mode: '도보/차량', code: '', nav: '셜리 럼주 배달 → 주류 상점 재방문 → 뒤쪽 철조망 앵무새 힌트', steps: ['이웃 셜리 퀘스트 수락 후 Three Sheets Liquor에서 셜리의 럼 구매·전달', '주류 상점에 다시 들어가 점원과 대화하면 "이상한 소리" 강도 기회 개방', '가게 뒤쪽 출입 금지 철조망 진입 → 앵무새 대화 → 발전기·사무실 금고 루팅'], desc: '경찰이 뜰 수 있으니 진입 전 수동 저장을 한 번 해두면 안전합니다.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=333s' }
     ];
 
     const WEAPON_ROUTE = [
-      { id: 'w1', step: 1, title: 'w1 · 해안 난파선 리볼버', region: 'Key Lento', x: 42, y: 90, reward: '전설 권총', desc: '남단 해안 암초 난파선 선실 내부 상자.' },
-      { id: 'w2', step: 2, title: 'w2 · 맹그로브 늪지 샷건', region: 'Mariana Keys', x: 47, y: 86, reward: '전설 산탄총', desc: '폐보트 선착장 나무 상자 위.' },
-      { id: 'w3', step: 3, title: 'w3 · 서부 방파제 SMG', region: 'Gulf Coast', x: 52, y: 78, reward: '전설 기관단총', desc: '등대 아래 벙커 문 옆 무기 케이스.' },
-      { id: 'donnie', step: 4, title: '도니 H&L .38 특수 권총', region: 'South Keys', x: 55, y: 81, reward: '고유 권총', desc: '도니 관련 이벤트/은닉처 회수 무기.' },
-      { id: 'w4', step: 5, title: 'w4 · 펠리컨 늪지 라이플', region: 'Pelican Valley', x: 55, y: 68, reward: '전설 소총', desc: '폐허가 된 목조 오두막 2층.' },
-      { id: 'w6', step: 6, title: 'w6 · 중앙 습지 카빈', region: 'Central Marsh', x: 51, y: 63, reward: '전설 카빈', desc: '에어보트 선착장 창고 내부.' },
-      { id: 'w7', step: 7, title: 'w7 · 호수 남단 저격총', region: 'Lake Leonida', x: 58, y: 54, reward: '전설 저격총', desc: '관측 타워 꼭대기 무기 거치대.' },
-      { id: 'w8', step: 8, title: 'w8 · 바이스 동부 근접무기', region: 'Vice City', x: 67, y: 56, reward: '전설 근접', desc: '부두 크레인 하단 컨테이너.' },
-      { id: 'w9', step: 9, title: 'w9 · 블랙이글 Kalinga .50', region: 'Black Eagle', x: 65, y: 45, reward: '전설 중화기', desc: '사무실 문 789987 → 금고 031462.' },
-      { id: 'w10', step: 10, title: 'w10 · 북동부 해안 런처', region: 'North Vice', x: 64, y: 37, reward: '전설 특수', desc: '폐쇄된 해안 감시초소 지하.' },
-      { id: 'w12', step: 11, title: 'w12 · 북부 산림 턴트 리퍼 38', region: 'North Woods', x: 57, y: 27, reward: '신규 전설 (11/30)', desc: '아가릿TV 신규 확인 전설 리볼버.' },
-      { id: 'w13', step: 12, title: 'w13 · 켈리 카운티 명상터 무기', region: 'Kelly County', x: 46, y: 32, reward: '전설 소총', desc: '명상 포인트 인근 바위 틈.' },
-      { id: 'w14', step: 13, title: 'w14 · 북서부 채석장 중기관총', region: 'NW Quarry', x: 41, y: 35, reward: '전설 기관총', desc: '채석장 최하단 컨테이너 내부.' },
-      { id: 'w15', step: 14, title: 'w15 · 포트 겔혼 항구 산탄총', region: 'Port Gellhorn', x: 38, y: 44, reward: '전설 샷건', desc: '북부 부두 폐선박 조타실.' }
+      { id: 'w1', step: 1, title: '1. Assassin Nipper .38 (소음 권총)', region: 'Key Lento 남서쪽 앞바다 섬', x: 40, y: 91, reward: '소음 권총', mode: '보트/수영', code: '', nav: '제이슨 집 보트 선착장 → 남서쪽 끝 작은 섬 난파선 위 나무 판자', steps: ['제이슨 집 아래 보트 선착장에서 보트 탑승', '남서쪽 끝 가장 작은 섬 해안 접근', '난파선 위 나무 판자 개봉'], desc: '은신 필수 소음 권총. 분실해도 아뮤네이션 보관함에서 재획득 가능.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=77s' },
+      { id: 'w2', step: 2, title: '2. Smuggler Ghost 4 (샷건)', region: '리퍼 섬 북서쪽 섬 중앙 상단', x: 45, y: 88, reward: '전설 샷건', mode: '보트', code: '', nav: '1번 섬에서 북서쪽 이동 → 섬 중앙 상단 낡은 배 바로 옆', steps: ['1번 섬에서 보트로 북서쪽 인접 섬 이동', '섬 가운데 위쪽 지형 진입', '낡은 배 바로 옆 바닥에서 샷건 획득'], desc: '초반 근접전 및 실내 돌파용 강력 샷건.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=117s' },
+      { id: 'w3', step: 3, title: '3. Kingfishers W-22 (소음 라이플)', region: 'Mariana County 서쪽 섬', x: 49, y: 84, reward: '소음 라이플 + $1,920', mode: '보트 + 전투', code: '', nav: '킹피셔스 강도 기회 아이콘 섬 → 적 제압 후 중앙 오두막', steps: ['킹피셔스 섬 보트 접안 후 적 소탕', '시체·상자 루팅', '중앙 오두막 내부에서 라이플 + 현금 획득'], desc: '현금 $1,920과 소음 라이플을 동시에 확보.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=148s' },
+      { id: 'w4', step: 4, title: '4·5. Cruel Huntsman & Swamp Bait Akulus', region: 'Pelican Valley 늪지 오두막', x: 56, y: 69, reward: '저격총 + 리볼버', mode: '헬기 추천', code: '', nav: '보트로 헬기 탈취 후 늪지 오두막 앞 착륙', steps: ['펠리컨 밸리 진입 전 헬기 탈취', '악어가 매달린 곳에서 저격총 획득', '오두막 안에서 리볼버 추가 획득'], desc: '한 장소에서 전설 무기 2종 동시 획득.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=232s' },
+      { id: 'w6', step: 5, title: '6. Crabshack VF5 (+$10,000)', region: 'Pelican Valley 게 연구소', x: 53, y: 74, reward: 'VF5 + $10,000', mode: '헬기/보트', code: '0072 / 0212', nav: '큰 집 외벽 발전기 → 금고 0072 → 보트하우스 문 0212', steps: ['외벽 발전기 가동', '집 안 금고 0072 입력', '뒤쪽 보트하우스 문 0212 입력 후 VF5·지폐 가방 획득'], desc: '금고 0072 / 보트하우스 문 0212 구분 주의.', yt: 'https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s' },
+      { id: 'w7', step: 6, title: '7. Marabunta Grande Hobo (샷건)', region: 'Hamlet 전당포 뒤쪽 창고', x: 61, y: 62, reward: '전설 샷건', mode: '차량', code: '', nav: '햄릿 전당포 뒤쪽 창고 → L3+R3 포커스로 비명 소리 문 확인', steps: ['햄릿 전당포 뒤편 창고 건물 접근', 'L3+R3 포커스로 남자 비명 소리가 나는 문 확인', '은신 상태로 문을 열고 샷건과 현금 회수'], desc: '비명 소리 방향을 따라가면 정확한 창고 문을 바로 찾을 수 있습니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=341s' },
+      { id: 'w8', step: 7, title: '8. Cockroach Xtreme 556 (소총)', region: 'Vice City Tequesta 분홍색 건물', x: 65, y: 55, reward: '556 돌격소총', mode: '차량', code: '', nav: '바이스 시티 북서쪽 테퀘스타 포디움 신발가게 뒤쪽 차고', steps: ['바이스 시티 북서쪽 테퀘스타 구역 이동', '분홍색 포디움 신발가게 뒤편 차고 안쪽 진입', '556 소총과 옆에 놓인 수집 카드 동시 획득'], desc: '초반부터 쓸 수 있는 고성능 556 돌격소총입니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=386s' },
+      { id: 'w9', step: 8, title: '9. Conspiracist Type 9 (SMG)', region: 'Balsero 트레일러 파크 지하 벙커', x: 64, y: 47, reward: '보조 슬롯 SMG', mode: '차량', code: '', nav: '그리핀 사격장 남서쪽 발세로 트레일러 파크 건물 지하 벙커', steps: ['발세로 트레일러 파크 내 해당 건물 진입', '지하 벙커 출입문을 열고 지하로 하강', '보조 무기 슬롯 장착 가능 Type 9 SMG 획득'], desc: '보조 무기 칸에 들어가므로 주무기와 함께 쓰기 매우 좋습니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=433s' },
+      { id: 'w10', step: 9, title: '10·11. Black Eagle M306 TMR & Kalinga .50', region: 'Black Eagle 총포상 창고·사무실', x: 63, y: 38, reward: '연사 저격 + .50 권총', mode: '은신 권장', code: '789987 / 031462', nav: '창고 지게차로 짐 이동(M306) → 옆 건물 사무실(789987 / 031462)', steps: ['창고 경비 소음 권총 정리 후 지게차로 짐 치워 M306 TMR 획득', '옆 사무실 문 키패드 789987 입력 후 진입', '사무실 금고 031462 입력해 Kalinga .50과 현금 획득'], desc: '한 곳에서 연사 저격총과 대구경 권총 2종을 모두 얻을 수 있습니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=477s' },
+      { id: 'w12', step: 10, title: '12. Stoner K17 MCD (자동 권총)', region: 'Ambrosia 북쪽 빅데이 모텔 115호', x: 56, y: 43, reward: '자동 권총', mode: '차량', code: '', nav: '모텔 115호 진입 → 침대 오른쪽 협탁 위 + 화장실 금고', steps: ['엠브로시아 바로 위쪽 빅데이 모텔 115호 진입', '방 안 비적대 NPC 무시하고 침대 오른쪽 협탁에서 K17 획득', '화장실 금고와 수집 카드까지 함께 루팅'], desc: '총격전 없이 안전하게 자동 권총을 챙길 수 있는 구간입니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=590s' },
+      { id: 'w13', step: 11, title: '13. Brontosaurus Bat (야구배트)', region: 'Frog Water 폐놀이공원', x: 48, y: 34, reward: '전설 근접무기', mode: '차량/택시', code: '', nav: '프로그 워터 폐놀이공원 내 배팅 센터 구역', steps: ['프로그 워터 지역의 폐놀이공원 구역 이동', '배팅 센터 부스 안쪽에서 전설 야구배트 획득'], desc: '원거리 이동 시 택시 호출 후 건너뛰기를 활용하면 시간을 아낄 수 있습니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=646s' },
+      { id: 'w14', step: 12, title: '14. Couch Potato Mustang .357', region: 'Port Gellhorn Tanglewood Ln', x: 38, y: 36, reward: '전설 리볼버', mode: '차량', code: '', nav: '트레일러 인근 나무에 매달린 소파 줄 사격 → 소파에 앉기', steps: ['포트 겔혼 Tanglewood Ln 이동 후 나무에 매달린 소파 확인', '줄을 총으로 쏴서 소파를 바닥에 떨어뜨리기', '떨어진 소파에 실제로 앉으면 리볼버 획득'], desc: '소파에 앉는 상호작용을 해야 무기가 지급됩니다.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=679s' },
+      { id: 'w15', step: 13, title: '15~17. Turnt Nipper / 나이프 / Double Cross Vatra', region: '서쪽 해안 & Gulf Leonida 바다', x: 42, y: 51, reward: '전설 무기 3종 마무리', mode: '보트 + 잠수', code: '', nav: '15번 나무 낙하산 줄 → 16번 장갑차 해치 → 17번 바다 요트 아래 잠수', steps: ['15번: 섬 끝 나무에 걸린 낙하산 줄을 사격해 Turnt Nipper .38 획득', '16번: 아래쪽 해안 장갑차 상단 해치를 열어 군인의 컴뱃 나이프 획득', '17번: 보트로 바다 한가운데 요트 근처 이동 → 수중 시체 아래쪽 바닥 잠수해 Vatra 획득'], desc: '17번은 수중 시체 아래쪽 바닥에 떨어져 있으니 산소 게이지에 유의하세요.', yt: 'https://www.youtube.com/watch?v=VgVvGjVgclE&t=718s' }
     ];
 
     const CHECKLIST_ITEMS = [
@@ -784,12 +783,21 @@
     }
 
     function selectPin(pin) {
-      document.getElementById('selPinTitle').textContent = `${pin.step}. ${pin.title}`;
-      document.getElementById('selPinDesc').textContent = pin.desc;
+      document.getElementById('selPinTitle').textContent = pin.title;
+      const stepsHtml = (pin.steps || []).map((s, i) => `<li class="flex items-start gap-2"><span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-[10px] font-black text-cyan-300">${i + 1}</span><span>${s}</span></li>`).join('');
+      const navHtml = pin.nav ? `<div class="mb-2.5 rounded-xl border border-white/10 bg-[#121728] p-2.5 text-[11px] text-cyan-200"><strong class="text-white">이동 경로:</strong> ${pin.nav}</div>` : '';
+      const stepsBox = stepsHtml ? `<ol class="mb-2.5 space-y-1.5 text-xs text-slate-200">${stepsHtml}</ol>` : '';
+      const tipBox = `<div class="rounded-xl border border-amber-400/25 bg-amber-500/5 p-2.5 text-[11px] leading-relaxed text-amber-200">💡 ${pin.desc}</div>`;
+      document.getElementById('selPinDesc').innerHTML = navHtml + stepsBox + tipBox;
+
+      const codeBtn = pin.code ? `<button type="button" onclick="copyCode('${pin.title.replace(/'/g, '')}', '${pin.code}')" class="rounded-lg border border-pink-400/40 bg-pink-500/15 px-2.5 py-1 text-pink-200 hover:bg-pink-500/25">🔐 코드 ${pin.code} 복사</button>` : '';
+      const ytBtn = pin.yt ? `<a href="${pin.yt}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-rose-400/40 bg-rose-500/15 px-2.5 py-1 text-rose-200 hover:bg-rose-500/25">▶ 아가릿TV 구간 보기 ↗</a>` : '';
       document.getElementById('selPinMeta').innerHTML = `
         <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 text-cyan-300">${pin.region}</span>
-        <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 text-pink-300">${pin.reward}</span>
-        <span class="rounded-lg bg-white/10 px-2.5 py-1 text-slate-300">좌표 (${pin.x}%, ${pin.y}%)</span>
+        ${pin.mode ? `<span class="rounded-lg bg-white/10 px-2.5 py-1 text-slate-200">${pin.mode}</span>` : ''}
+        <span class="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-emerald-300">${pin.reward}</span>
+        ${codeBtn}
+        ${ytBtn}
       `;
       document.querySelectorAll('.map-pin-btn').forEach(b => {
         b.classList.toggle('pin-active', b.dataset.pinId === pin.id);
