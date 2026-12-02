@@ -171,8 +171,8 @@
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
-            <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 15:00 공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-01 21:39 KST</span>
+            <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-02 16:15 KST</span>
           </div>
           <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -195,12 +195,12 @@
         </div>
         <div class="glass-card rounded-2xl p-4">
           <div class="text-xs font-bold text-amber-300">전설 무기 & 금고</div>
-          <div class="mt-1 text-xl font-black text-white">무기 18종 · 금고 15종</div>
+          <div class="mt-1 text-xl font-black text-white">무기 18종 · 금고 30종</div>
           <p class="mt-1 text-xs text-slate-400">턴트 리퍼 38 & 도니 H&L .38 포함 · 코드 원터치 복사</p>
         </div>
         <div class="glass-card rounded-2xl p-4">
           <div class="text-xs font-bold text-pink-300">매일 정기 업데이트</div>
-          <div class="mt-1 text-xl font-black text-white">오전 뉴스 · 15:00 공략</div>
+          <div class="mt-1 text-xl font-black text-white">매일 오전 09:00 통합</div>
           <p class="mt-1 text-xs text-slate-400">뉴스 카드를 누르면 상세 요약 창이 즉시 열립니다</p>
         </div>
       </section>
@@ -208,7 +208,7 @@
       <section class="glass-card rounded-2xl p-5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">MORNING BRIEFING · 2026-12-01</span>
+            <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">MORNING BRIEFING · 2026-12-02</span>
             <h2 class="text-base font-extrabold text-white sm:text-lg">📰 오늘의 GTA 6 주요 뉴스 (클릭 시 상세 보기)</h2>
           </div>
           <button onclick="activateTab('news')" class="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-white/10">전체 뉴스 →</button>
@@ -251,10 +251,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">DAILY GTA 6 NEWS & PATCH FEED</span>
-            <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 15:00 공략 반영 현황</h2>
+            <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 09:00 공략 반영 현황</h2>
             <p class="mt-1 text-xs text-slate-400">각 뉴스 카드를 터치하면 전체 요약과 플레이어 영향 분석 상세 창이 열립니다.</p>
           </div>
-          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">2026년 12월 1일 업데이트</span>
+          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">2026년 12월 2일 업데이트</span>
         </div>
         <div id="fullNewsList" class="mt-4 grid gap-3.5 sm:grid-cols-2"></div>
       </section>
@@ -283,8 +283,8 @@
             <button id="zoomResetBtn" type="button" class="rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-bold text-cyan-200">전체 고정</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <a href="https://gamemap.kr" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">게임맵(한글) ↗</a>
-            <a href="https://gtabase.com" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">GTABase ↗</a>
+            <a href="https://gamemap.co.kr/games/gta6/map/" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">게임맵(한글) ↗</a>
+            <a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white">GTABase ↗</a>
           </div>
         </div>
 
@@ -547,31 +547,31 @@
     ];
 
     const CH1_ROUTE = [
-      { id: 'c1', step: 1, title: '제이슨 은신처 & 주변 금고', region: 'Key Lento', x: 37, y: 80, reward: '$1,450', desc: '시작 거점 인근 금고 및 마룻바닥 현금 확보. 서적 1차 확인.' },
-      { id: 'c2', step: 2, title: '마리아나 키즈 부두 창고', region: 'Mariana Keys', x: 46, y: 74, reward: '$2,100', desc: '부두 컨테이너 뒤편 금고 및 탄약 보급.' },
-      { id: 'c3', step: 3, title: '펠리컨 밸리 주유소 금고', region: 'Pelican Valley', x: 60, y: 63, reward: '$2,480', desc: '야간 시간대 후면 사무실 진입 후 금고 회수.' },
-      { id: 'c4', step: 4, title: '게 연구소(Crab Lab) 금고', region: 'Vice South', x: 66, y: 58, reward: '$3,100', desc: '금고 코드 0072 입력 후 현금 및 메모 획득.' },
-      { id: 'c5', step: 5, title: '게 연구소 뒤편 보트하우스', region: 'Vice Coast', x: 71, y: 54, reward: '$2,500 + VF5', desc: '키패드 코드 0212 입력 후 보트하우스 내부 보상 회수.' },
-      { id: 'c6', step: 6, title: '바모스 차고(Vamos Garage)', region: 'Vice City', x: 74, y: 49, reward: '$1,350', desc: '금고 코드 2727 입력 후 현금 및 부착물 파츠 확보.' },
-      { id: 'c7', step: 7, title: '킹핀 볼링장 사무실', region: 'Ambrosia', x: 62, y: 44, reward: '$1,404', desc: '금고 코드 0300 입력. 경찰 순찰 차량 시야 주의.' },
-      { id: 'c8', step: 8, title: '포트 겔혼 항구 창고 마무리', region: 'Port Gellhorn', x: 35, y: 36, reward: '$1,250 (누적 $15,634)', desc: '파밍 완료 후 BuckMe 계좌에 $5,000 입금 및 수동 저장!' }
+      { id: 'c1', step: 1, title: '제이슨 은신처 & 주변 금고', region: 'Key Lento', x: 41, y: 89, reward: '$1,450', desc: '시작 거점 인근 금고 및 마룻바닥 현금 확보. 서적 1차 확인.' },
+      { id: 'c2', step: 2, title: '마리아나 키즈 부두 창고', region: 'Mariana Keys', x: 49, y: 84, reward: '$2,100', desc: '부두 컨테이너 뒤편 금고 및 탄약 보급.' },
+      { id: 'c3', step: 3, title: '펠리컨 밸리 주유소 금고', region: 'Pelican Valley', x: 56, y: 69, reward: '$2,480', desc: '야간 시간대 후면 사무실 진입 후 금고 회수.' },
+      { id: 'c4', step: 4, title: '게 연구소(Crab Lab) 금고', region: 'Vice South', x: 63, y: 60, reward: '$3,100', desc: '금고 코드 0072 입력 후 현금 및 메모 획득.' },
+      { id: 'c5', step: 5, title: '게 연구소 뒤편 보트하우스', region: 'Vice Coast', x: 66, y: 55, reward: '$2,500 + VF5', desc: '키패드 코드 0212 입력 후 보트하우스 내부 보상 회수.' },
+      { id: 'c6', step: 6, title: '바모스 차고(Vamos Garage)', region: 'Vice City', x: 68, y: 48, reward: '$1,350', desc: '금고 코드 2727 입력 후 현금 및 부착물 파츠 확보.' },
+      { id: 'c7', step: 7, title: '킹핀 볼링장 사무실', region: 'Ambrosia', x: 58, y: 44, reward: '$1,404', desc: '금고 코드 0300 입력. 경찰 순찰 차량 시야 주의.' },
+      { id: 'c8', step: 8, title: '포트 겔혼 항구 창고 마무리', region: 'Port Gellhorn', x: 36, y: 36, reward: '$1,250 (누적 $15,634)', desc: '파밍 완료 후 BuckMe 계좌에 $5,000 입금 및 수동 저장!' }
     ];
 
     const WEAPON_ROUTE = [
-      { id: 'w1', step: 1, title: 'w1 · 해안 난파선 리볼버', region: 'Key Lento', x: 43, y: 89, reward: '전설 권총', desc: '남단 해안 암초 난파선 선실 내부 상자.' },
-      { id: 'w2', step: 2, title: 'w2 · 맹그로브 늪지 샷건', region: 'Mariana Keys', x: 35, y: 84, reward: '전설 산탄총', desc: '폐보트 선착장 나무 상자 위.' },
-      { id: 'w3', step: 3, title: 'w3 · 서부 방파제 SMG', region: 'Gulf Coast', x: 28, y: 74, reward: '전설 기관단총', desc: '등대 아래 벙커 문 옆 무기 케이스.' },
-      { id: 'donnie', step: 4, title: '도니 H&L .38 특수 권총', region: 'South Keys', x: 51, y: 81, reward: '고유 권총', desc: '도니 관련 이벤트/은닉처 회수 무기.' },
-      { id: 'w4', step: 5, title: 'w4 · 펠리컨 늪지 라이플', region: 'Pelican Valley', x: 52, y: 63, reward: '전설 소총', desc: '폐허가 된 목조 오두막 2층.' },
-      { id: 'w6', step: 6, title: 'w6 · 중앙 습지 카빈', region: 'Central Marsh', x: 44, y: 67, reward: '전설 카빈', desc: '에어보트 선착장 창고 내부.' },
-      { id: 'w7', step: 7, title: 'w7 · 호수 남단 저격총', region: 'Lake Leonida', x: 59, y: 55, reward: '전설 저격총', desc: '관측 타워 꼭대기 무기 거치대.' },
-      { id: 'w8', step: 8, title: 'w8 · 바이스 동부 근접무기', region: 'Vice City', x: 70, y: 59, reward: '전설 근접', desc: '부두 크레인 하단 컨테이너.' },
-      { id: 'w9', step: 9, title: 'w9 · 블랙이글 Kalinga .50', region: 'Black Eagle', x: 67, y: 47, reward: '전설 중화기', desc: '사무실 문 789987 → 금고 031462.' },
-      { id: 'w10', step: 10, title: 'w10 · 북동부 해안 런처', region: 'North Vice', x: 66, y: 39, reward: '전설 특수', desc: '폐쇄된 해안 감시초소 지하.' },
-      { id: 'w12', step: 11, title: 'w12 · 북부 산림 턴트 리퍼 38', region: 'North Woods', x: 59, y: 29, reward: '신규 전설 (11/30)', desc: '아가릿TV 신규 확인 전설 리볼버.' },
-      { id: 'w13', step: 12, title: 'w13 · 켈리 카운티 명상터 무기', region: 'Kelly County', x: 46, y: 34, reward: '전설 소총', desc: '명상 포인트 인근 바위 틈.' },
-      { id: 'w14', step: 13, title: 'w14 · 북서부 채석장 중기관총', region: 'NW Quarry', x: 38, y: 38, reward: '전설 기관총', desc: '채석장 최하단 컨테이너 내부.' },
-      { id: 'w15', step: 14, title: 'w15 · 포트 겔혼 항구 산탄총', region: 'Port Gellhorn', x: 31, y: 52, reward: '전설 샷건', desc: '북부 부두 폐선박 조타실.' }
+      { id: 'w1', step: 1, title: 'w1 · 해안 난파선 리볼버', region: 'Key Lento', x: 42, y: 90, reward: '전설 권총', desc: '남단 해안 암초 난파선 선실 내부 상자.' },
+      { id: 'w2', step: 2, title: 'w2 · 맹그로브 늪지 샷건', region: 'Mariana Keys', x: 47, y: 86, reward: '전설 산탄총', desc: '폐보트 선착장 나무 상자 위.' },
+      { id: 'w3', step: 3, title: 'w3 · 서부 방파제 SMG', region: 'Gulf Coast', x: 52, y: 78, reward: '전설 기관단총', desc: '등대 아래 벙커 문 옆 무기 케이스.' },
+      { id: 'donnie', step: 4, title: '도니 H&L .38 특수 권총', region: 'South Keys', x: 55, y: 81, reward: '고유 권총', desc: '도니 관련 이벤트/은닉처 회수 무기.' },
+      { id: 'w4', step: 5, title: 'w4 · 펠리컨 늪지 라이플', region: 'Pelican Valley', x: 55, y: 68, reward: '전설 소총', desc: '폐허가 된 목조 오두막 2층.' },
+      { id: 'w6', step: 6, title: 'w6 · 중앙 습지 카빈', region: 'Central Marsh', x: 51, y: 63, reward: '전설 카빈', desc: '에어보트 선착장 창고 내부.' },
+      { id: 'w7', step: 7, title: 'w7 · 호수 남단 저격총', region: 'Lake Leonida', x: 58, y: 54, reward: '전설 저격총', desc: '관측 타워 꼭대기 무기 거치대.' },
+      { id: 'w8', step: 8, title: 'w8 · 바이스 동부 근접무기', region: 'Vice City', x: 67, y: 56, reward: '전설 근접', desc: '부두 크레인 하단 컨테이너.' },
+      { id: 'w9', step: 9, title: 'w9 · 블랙이글 Kalinga .50', region: 'Black Eagle', x: 65, y: 45, reward: '전설 중화기', desc: '사무실 문 789987 → 금고 031462.' },
+      { id: 'w10', step: 10, title: 'w10 · 북동부 해안 런처', region: 'North Vice', x: 64, y: 37, reward: '전설 특수', desc: '폐쇄된 해안 감시초소 지하.' },
+      { id: 'w12', step: 11, title: 'w12 · 북부 산림 턴트 리퍼 38', region: 'North Woods', x: 57, y: 27, reward: '신규 전설 (11/30)', desc: '아가릿TV 신규 확인 전설 리볼버.' },
+      { id: 'w13', step: 12, title: 'w13 · 켈리 카운티 명상터 무기', region: 'Kelly County', x: 46, y: 32, reward: '전설 소총', desc: '명상 포인트 인근 바위 틈.' },
+      { id: 'w14', step: 13, title: 'w14 · 북서부 채석장 중기관총', region: 'NW Quarry', x: 41, y: 35, reward: '전설 기관총', desc: '채석장 최하단 컨테이너 내부.' },
+      { id: 'w15', step: 14, title: 'w15 · 포트 겔혼 항구 산탄총', region: 'Port Gellhorn', x: 38, y: 44, reward: '전설 샷건', desc: '북부 부두 폐선박 조타실.' }
     ];
 
     const CHECKLIST_ITEMS = [
@@ -623,7 +623,7 @@
       { title: 'Saber Shipping Facility (살턴)', code: '1122', loc: 'Vice City 살턴 항만 건물 2층 사무실 (벽 지도)' },
       { title: 'Casa Guardia (리틀 쿠바)', code: '1965', loc: 'Vice City 리틀 쿠바 2층 계단 위 · 살턴 벽 지도' },
       { title: 'Saber Shipping Yard (리틀 쿠바)', code: '8046', loc: 'Vice City 야적장 뒤쪽 사무실 · 살턴 벽 지도' },
-      { title: "Janjak's Garage (La Perle)", code: '4444', loc: 'Vice City 대마 차고 사무실 · 핑크 Gin Tulip + KZ-59' },
+      { title: 'Janjaks Garage (La Perle)', code: '4444', loc: 'Vice City 대마 차고 사무실 · 핑크 Gin Tulip + KZ-59' },
       { title: 'Chatfield 물류 (Waxman 섬)', code: '5800', loc: '중앙 타워 꼭대기 · 입구 우측 컨테이너 노트북 힌트' },
       { title: 'Marbelle Hotel (오션 비치)', code: '95521', loc: '2층 사일런트 힐 이스터에그 발동 후 벽/옥상 메모' },
       { title: 'Nova Auto 폐차장 (Hamlet)', code: '7777', loc: '학교버스 인근 차고 · 로우라이더 번호판 힌트' },
