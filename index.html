@@ -1046,5 +1046,265 @@
     activateTab('home');
     if (window.lucide) lucide.createIcons();
   </script>
+
+<script>
+/* === MISSION_MODULE_START === */
+(function () {
+  const MISSION_STORAGE_KEY = 'gta6_mission_progress_v1';
+  /* === MISSION_DATA_START === */
+  const MISSION_CHAPTERS = [
+  {
+    "id": "ch1",
+    "chapterNum": 1,
+    "title": "챕터 1 · Key Lento & 초반 정비",
+    "spoilerLocked": false,
+    "missions": [
+      {
+        "id": "ch1_crib",
+        "num": 1,
+        "title": "제이슨 집 수리 & 아기 침대 조립 (현재 구간)",
+        "enTitle": "Home Repair & Crib Assembly",
+        "missable": true,
+        "saveWarn": false,
+        "summary": "집 안팎 상호작용과 기간 한정 서적 5권을 회수해야 하는 핵심 구간입니다.",
+        "steps": [
+          "아기 침대 조립 후 모빌·서랍장·페인트 상호작용 완료",
+          "제이슨 집 안팎 기간 한정 서적/잡지 5권 모두 읽기 (침대 옆, 거실 테이블 2곳, 아래 창고, 뒷데크 아령 옆)"
+        ],
+        "tips": "챕터 1 종료 후 제이슨의 집이 잠기므로 서적 5권은 반드시 미리 읽어야 합니다.",
+        "yt": "",
+        "updatedAt": "2026-12-02"
+      },
+      {
+        "id": "ch1_down_to_earth",
+        "num": 2,
+        "title": "Down to Earth (아침 대화 & 명상 트로피)",
+        "enTitle": "Down to Earth",
+        "missable": true,
+        "saveWarn": false,
+        "summary": "미션 직후 아침에 놓치기 쉬운 트로피 조건이 걸려 있습니다.",
+        "steps": [
+          "Down to Earth 완료 후 다음 날 아침 주방에서 루시아와 대화",
+          "발코니로 이동해 명상 상호작용 완료 (트로피 획득)"
+        ],
+        "tips": "대화를 건너뛰고 바로 외출하면 놓칠 수 있으니 주방 상호작용을 먼저 챙기세요.",
+        "yt": "",
+        "updatedAt": "2026-12-02"
+      },
+      {
+        "id": "ch1_don_gone",
+        "num": 18,
+        "title": "미션 #18 · Don Gone (기간 한정 권총 & 선글라스)",
+        "enTitle": "Don Gone",
+        "missable": true,
+        "saveWarn": true,
+        "summary": "차량 파괴 전 트렁크에서 기간 한정 전설 권총(H&L .38)을 회수해야 합니다.",
+        "steps": [
+          "트레일러 욕실 선반에서 선글라스 회수",
+          "목표 차량을 파괴하기 전 트렁크를 열어 도니 H&L .38 권총 확보"
+        ],
+        "tips": "차량을 먼저 파괴하면 권총을 영구히 놓칩니다. 진입 전 수동 저장 권장.",
+        "yt": "",
+        "updatedAt": "2026-12-02"
+      },
+      {
+        "id": "ch1_swamped",
+        "num": 19,
+        "title": "Swamped 진입 전 체크 (도니 공구 상자 환전)",
+        "enTitle": "Swamped",
+        "missable": true,
+        "saveWarn": false,
+        "summary": "마킹 지폐 가방($10,000) 환전을 Swamped 진행 전에 끝내는 것이 안전합니다.",
+        "steps": [
+          "게 연구소(0072 / 0212)에서 확보한 마킹 지폐 가방을 도니 공구 상자에 투입",
+          "다음 날 우편함에서 $10,000 수령 후 BuckMe 가족 저축 계좌에 $5,000 입금"
+        ],
+        "tips": "이웃 셜리 퀘스트 2종과 분실 약물 찾기도 챕터 1 종료 전 완료하세요.",
+        "yt": "https://www.youtube.com/watch?v=MlR8H64kuNM&t=313s",
+        "updatedAt": "2026-12-02"
+      },
+      {
+        "id": "ch1_tourist_trap",
+        "num": 20,
+        "title": "관광사기 (Point of No Return)",
+        "enTitle": "Tourist Trap",
+        "missable": true,
+        "saveWarn": true,
+        "summary": "시작 시 챕터 2로 넘어가며 제이슨의 집·소지 현금·차량이 초기화됩니다.",
+        "steps": [
+          "시작 직전 반드시 별도 슬롯에 수동 저장 생성",
+          "BuckMe 가족 저축 $5,000 입금 확인, 남은 현금은 무기·부착물·의상·문신에 전액 소비",
+          "제이슨 집 서적 5권 및 챕터 1 전설 무기 확보 여부 최종 점검 후 진입"
+        ],
+        "tips": "차량 튜닝 비용은 이월되지 않으므로 개조에 돈을 쓰지 마세요.",
+        "yt": "",
+        "updatedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "ch2",
+    "chapterNum": 2,
+    "title": "챕터 2 · 스포일러 주의 (핵심 경고 우선 수록)",
+    "spoilerLocked": true,
+    "missions": [
+      {
+        "id": "ch2_coffee_break",
+        "num": 1,
+        "title": "Coffee Break & 초반 비상금 회수",
+        "enTitle": "Coffee Break",
+        "missable": false,
+        "saveWarn": false,
+        "summary": "챕터 2 진입 후 불탄 집 마룻바닥 재방문 시 $5,000 비상금을 별도 회수할 수 있습니다.",
+        "steps": [
+          "챕터 2 자유 탐색 개방 후 이전 집터 마룻바닥 재방문 ($5,000 보너스)",
+          "수집 카드 판매 및 Kelly County 명상 3곳 진행"
+        ],
+        "tips": "실종자 사건 관련 소프트락 버그가 보고되어 있으므로 챕터 2 미션 진입 전 수동 저장을 습관화하세요.",
+        "yt": "",
+        "updatedAt": "2026-12-02"
+      }
+    ]
+  }
+];
+  /* === MISSION_DATA_END === */
+
+  function loadMissionProgress() {
+    try { return JSON.parse(localStorage.getItem(MISSION_STORAGE_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveMissionProgress(map) {
+    try { localStorage.setItem(MISSION_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function renderMissionPanel() {
+    const panel = document.getElementById('missionGuidePanel');
+    if (!panel) return;
+    const progress = loadMissionProgress();
+    const total = MISSION_CHAPTERS.reduce((acc, c) => acc + (c.missions || []).length, 0);
+    const done = MISSION_CHAPTERS.reduce((acc, c) => acc + (c.missions || []).filter(m => progress[m.id]).length, 0);
+
+    const chaptersHtml = MISSION_CHAPTERS.map(ch => {
+      const mList = (ch.missions || []).slice().sort((a, b) => (a.num || 999) - (b.num || 999));
+      const chDone = mList.filter(m => progress[m.id]).length;
+      const openAttr = ch.spoilerLocked ? '' : 'open';
+      const lockBadge = ch.spoilerLocked
+        ? '<span style="margin-left:8px;padding:2px 8px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">⚠️ 스포일러 주의 · 터치해서 열기</span>'
+        : '<span style="margin-left:8px;padding:2px 8px;border-radius:9999px;background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.4);color:#67e8f9;font-size:10px;font-weight:800;">현재 진행 구간</span>';
+
+      const cardsHtml = mList.map(m => {
+        const checked = !!progress[m.id];
+        const badges = [
+          m.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
+          m.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장 필수</span>' : '',
+          m.updatedAt ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:10px;font-weight:700;">갱신 ' + m.updatedAt + '</span>' : ''
+        ].filter(Boolean).join(' ');
+
+        const stepsHtml = (m.steps || []).map((s, idx) =>
+          '<li style="display:flex;gap:6px;margin-top:4px;font-size:12px;color:#e2e8f0;"><span style="color:#38bdf8;font-weight:800;">' + (idx + 1) + '.</span><span>' + s + '</span></li>'
+        ).join('');
+
+        const ytHtml = m.yt
+          ? '<a href="' + m.yt + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;padding:4px 10px;border-radius:8px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.4);color:#fecdd3;font-size:11px;font-weight:700;text-decoration:none;">▶ 참고 영상 보기 ↗</a>'
+          : '';
+
+        return `
+          <div style="margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);background:${checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.75)'};">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+                <input type="checkbox" data-mission-check="${m.id}" ${checked ? 'checked' : ''} style="margin-top:3px;width:16px;height:16px;accent-color:#22d3ee;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;color:${checked ? '#86efac' : '#ffffff'};${checked ? 'text-decoration:line-through;' : ''}">${m.title}</div>
+                  ${m.enTitle ? '<div style="font-size:11px;color:#94a3b8;">' + m.enTitle + '</div>' : ''}
+                </div>
+              </label>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;">${badges}</div>
+            </div>
+            ${m.summary ? '<p style="margin:8px 0 0;font-size:12px;color:#cbd5e1;line-height:1.5;">' + m.summary + '</p>' : ''}
+            ${stepsHtml ? '<ul style="list-style:none;padding:0;margin:6px 0 0;">' + stepsHtml + '</ul>' : ''}
+            ${m.tips ? '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + m.tips + '</div>' : ''}
+            ${ytHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <details ${openAttr} style="margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.9);padding:12px 14px;">
+          <summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:800;color:#f8fafc;font-size:14px;">
+            <span>${ch.title} ${lockBadge}</span>
+            <span style="font-size:11px;color:#94a3b8;">${chDone} / ${mList.length} 완료</span>
+          </summary>
+          <div style="margin-top:8px;">${cardsHtml}</div>
+        </details>
+      `;
+    }).join('');
+
+    panel.innerHTML = `
+      <div style="padding:16px;border-radius:18px;border:1px solid rgba(34,211,238,0.25);background:rgba(15,23,42,0.88);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:18px;font-weight:900;color:#ffffff;">📖 챕터별 미션 공략</h2>
+            <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">챕터 2 이후는 스포일러 방지를 위해 기본 접힘 상태입니다. 매일 오전 9시 업데이트 시 신규 미션이 자동 병합됩니다.</p>
+          </div>
+          <span style="padding:4px 10px;border-radius:9999px;background:rgba(34,211,238,0.15);color:#67e8f9;font-size:12px;font-weight:800;">완료 ${done} / ${total}</span>
+        </div>
+        ${chaptersHtml}
+      </div>
+    `;
+
+    panel.querySelectorAll('[data-mission-check]').forEach(cb => {
+      cb.addEventListener('change', function () {
+        const p = loadMissionProgress();
+        p[this.dataset.missionCheck] = this.checked;
+        saveMissionProgress(p);
+        renderMissionPanel();
+      });
+    });
+  }
+
+  function mountMissionTab() {
+    const existingTab = document.querySelector('[data-tab]');
+    if (!existingTab || document.getElementById('missionTabBtn')) return;
+    const tabBar = existingTab.parentElement;
+
+    const btn = document.createElement('button');
+    btn.id = 'missionTabBtn';
+    btn.type = 'button';
+    btn.textContent = '📖 챕터별 미션';
+    btn.className = existingTab.className.replace(/bg-cyan-[^s]+|text-slate-950|active/g, '');
+    btn.style.cssText = 'padding:8px 12px;border-radius:12px;border:1px solid rgba(34,211,238,0.35);background:rgba(34,211,238,0.1);color:#67e8f9;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;';
+    tabBar.appendChild(btn);
+
+    const panel = document.createElement('section');
+    panel.id = 'missionGuidePanel';
+    panel.style.cssText = 'display:none;max-width:1152px;margin:16px auto;padding:0 12px 48px;';
+    const mainEl = document.querySelector('main') || document.body;
+    mainEl.appendChild(panel);
+
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('main > section, main > div[id*="tab"], [data-tab-panel]').forEach(el => {
+        if (el.id !== 'missionGuidePanel') el.style.display = 'none';
+      });
+      panel.style.display = 'block';
+      renderMissionPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    tabBar.querySelectorAll('[data-tab]').forEach(t => {
+      t.addEventListener('click', function () {
+        panel.style.display = 'none';
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountMissionTab);
+  } else {
+    mountMissionTab();
+  }
+})();
+/* === MISSION_MODULE_END === */
+</script>
+
 </body>
 </html>
