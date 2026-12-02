@@ -290,39 +290,10 @@
 
         <div id="mapViewport" class="relative mt-3 w-full overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#081120] aspect-[1200/896]">
           <div id="mapCanvas" class="relative h-full w-full origin-center transition-transform duration-150">
-            <svg viewBox="0 0 1200 896" class="h-full w-full" preserveAspectRatio="none">
-              <defs>
-                <radialGradient id="seaGrad" cx="50%" cy="50%" r="70%">
-                  <stop offset="0%" stop-color="#0d1e36" />
-                  <stop offset="100%" stop-color="#060c18" />
-                </radialGradient>
-                <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#17283b" />
-                  <stop offset="55%" stop-color="#1c3344" />
-                  <stop offset="100%" stop-color="#132533" />
-                </linearGradient>
-              </defs>
-              <rect width="1200" height="896" fill="url(#seaGrad)" />
-              <g stroke="rgba(0,240,255,0.07)" stroke-width="1">
-                <line x1="200" y1="0" x2="200" y2="896" /><line x1="400" y1="0" x2="400" y2="896" />
-                <line x1="600" y1="0" x2="600" y2="896" /><line x1="800" y1="0" x2="800" y2="896" />
-                <line x1="1000" y1="0" x2="1000" y2="896" />
-                <line x1="0" y1="224" x2="1200" y2="224" /><line x1="0" y1="448" x2="1200" y2="448" />
-                <line x1="0" y1="672" x2="1200" y2="672" />
-              </g>
-              <path d="M290,235 L580,210 L765,245 L845,355 L865,530 L760,645 L615,675 L545,765 L445,815 L365,785 L395,695 L325,610 L285,465 Z" fill="url(#landGrad)" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="2.5" />
-              <ellipse cx="635" cy="435" rx="75" ry="52" fill="#0b1b30" stroke="#00f0ff" stroke-opacity="0.3" stroke-width="1.5" />
-              <g fill="#7dd3fc" font-size="15" font-weight="800" letter-spacing="1.5" opacity="0.78">
-                <text x="330" y="340">PORT GELLHORN</text>
-                <text x="565" y="370">LAKE LEONIDA</text>
-                <text x="720" y="425">BLACK EAGLE</text>
-                <text x="735" y="545">VICE CITY</text>
-                <text x="595" y="625">PELICAN VALLEY</text>
-                <text x="455" y="730">MARIANA KEYS</text>
-                <text x="345" y="810">KEY LENTO</text>
-              </g>
-              <polyline id="routeLine" fill="none" stroke="#ff2e97" stroke-width="3" stroke-dasharray="6 6" class="route-flow" points="" />
-            </svg>
+            <img src="./map.jpg" alt="Leonida Tactical Map" class="block h-full w-full select-none object-fill pointer-events-none" draggable="false" />
+          <svg viewBox="0 0 1200 896" class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none">
+            <polyline id="routeLine" fill="none" stroke="#ff2e97" stroke-width="3" stroke-dasharray="6 6" class="route-flow" points="" />
+          </svg>
             <div id="mapPinsLayer" class="absolute inset-0"></div>
           </div>
         </div>
