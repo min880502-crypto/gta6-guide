@@ -1073,24 +1073,24 @@
 
   function buildQuickSearchHtml(q) {
     const term = (q || '').trim();
-    const baseQuery = term ? ('GTA 6 ' + term) : 'GTA 6 공략';
+    if (!term) return '';
+    const baseQuery = 'GTA 6 ' + term;
     const ytUrl = 'https://www.youtube.com/results?search_query=' + enc(baseQuery + ' 공략');
     const ggUrl = 'https://www.google.com/search?q=' + enc(baseQuery + ' 공략');
-    const ignUrl = term ? ('https://www.google.com/search?q=' + enc('site:ign.com/wikis/gta-6 ' + term)) : 'https://www.ign.com/wikis/gta-6/Walkthrough';
-    const gtbUrl = term ? ('https://www.google.com/search?q=' + enc('site:gtabase.com/gta-6 ' + term)) : 'https://www.gtabase.com/gta-6/missions/';
-    const invenUrl = term ? ('https://www.google.com/search?q=' + enc('site:inven.co.kr GTA 6 ' + term)) : 'https://www.inven.co.kr/board/gta6/6587/47';
+    const ignUrl = 'https://www.google.com/search?q=' + enc('site:ign.com/wikis/gta-6 ' + term);
+    const gtbUrl = 'https://www.google.com/search?q=' + enc('site:gtabase.com/gta-6 ' + term);
+    const invenUrl = 'https://www.google.com/search?q=' + enc('site:inven.co.kr GTA 6 ' + term);
     const gmapUrl = 'https://gamemap.co.kr/games/gta6/map/';
-    const label = term ? ('"' + escHtml(term) + '" 외부 바로 검색:') : '빠른 공략 탐색 경로:';
 
-    return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(2,6,23,0.65);border:1px solid rgba(255,255,255,0.08);">' +
-      '<div style="font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:6px;">🔎 ' + label + '</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
-        '<a href="' + ytUrl + '" target="_blank" rel="noopener noreferrer" style="padding:5px 9px;border-radius:8px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.4);color:#fecdd3;font-size:11px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
-        '<a href="' + ggUrl + '" target="_blank" rel="noopener noreferrer" style="padding:5px 9px;border-radius:8px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.38);color:#bae6fd;font-size:11px;font-weight:700;text-decoration:none;">🔍 구글 한글 검색 ↗</a>' +
-        '<a href="' + ignUrl + '" target="_blank" rel="noopener noreferrer" style="padding:5px 9px;border-radius:8px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.38);color:#fca5a5;font-size:11px;font-weight:700;text-decoration:none;">📘 IGN 위키 ↗</a>' +
-        '<a href="' + gtbUrl + '" target="_blank" rel="noopener noreferrer" style="padding:5px 9px;border-radius:8px;background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.38);color:#a5f3fc;font-size:11px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
-        '<a href="' + invenUrl + '" target="_blank" rel="noopener noreferrer" style="padding:5px 9px;border-radius:8px;background:rgba(168,85,247,0.16);border:1px solid rgba(168,85,247,0.38);color:#e9d5ff;font-size:11px;font-weight:700;text-decoration:none;">📝 인벤 공략 ↗</a>' +
-        '<a href="' + gmapUrl + '" target="_blank" rel="noopener noreferrer" style="padding:5px 9px;border-radius:8px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.38);color:#a7f3d0;font-size:11px;font-weight:700;text-decoration:none;">🗺️ 게임맵 한글 ↗</a>' +
+    return '<div style="margin-top:8px;padding:9px 10px;border-radius:11px;background:rgba(2,6,23,0.7);border:1px solid rgba(34,211,238,0.22);">' +
+      '<div style="font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:6px;">🔎 "' + escHtml(term) + '" 외부 바로 검색:</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
+        '<a href="' + ytUrl + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.4);color:#fecdd3;font-size:11px;font-weight:700;text-decoration:none;">▶ 유튜브 ↗</a>' +
+        '<a href="' + ggUrl + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.38);color:#bae6fd;font-size:11px;font-weight:700;text-decoration:none;">🔍 구글 ↗</a>' +
+        '<a href="' + ignUrl + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.38);color:#fca5a5;font-size:11px;font-weight:700;text-decoration:none;">📘 IGN ↗</a>' +
+        '<a href="' + gtbUrl + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.38);color:#a5f3fc;font-size:11px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
+        '<a href="' + invenUrl + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(168,85,247,0.16);border:1px solid rgba(168,85,247,0.38);color:#e9d5ff;font-size:11px;font-weight:700;text-decoration:none;">📝 인벤 ↗</a>' +
+        '<a href="' + gmapUrl + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.38);color:#a7f3d0;font-size:11px;font-weight:700;text-decoration:none;">🗺️ 게임맵 ↗</a>' +
       '</div></div>';
   }
 
@@ -1129,19 +1129,18 @@
 
       const openAttr = (!ch.spoilerLocked || q || uiState.filter !== 'all') ? 'open' : '';
       const lockBadge = isHiddenCh
-        ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(168,85,247,0.2);border:1px solid rgba(168,85,247,0.45);color:#e9d5ff;font-size:10px;font-weight:800;">히든 · 서브</span>'
+        ? '<span style="margin-left:5px;padding:1px 7px;border-radius:9999px;background:rgba(168,85,247,0.2);border:1px solid rgba(168,85,247,0.45);color:#e9d5ff;font-size:10px;font-weight:800;">히든·서브</span>'
         : (ch.spoilerLocked
-          ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">⚠️ 스포일러 주의 · 터치해서 열기</span>'
-          : '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.4);color:#67e8f9;font-size:10px;font-weight:800;">현재 진행 구간</span>');
+          ? '<span style="margin-left:5px;padding:1px 7px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">⚠️ 스포일러 · 터치</span>'
+          : '<span style="margin-left:5px;padding:1px 7px;border-radius:9999px;background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.4);color:#67e8f9;font-size:10px;font-weight:800;">진행 중</span>');
 
       const cardsHtml = filtered.map(m => {
         const checked = !!progress[m.id];
-        const badges = [
-          (m.hidden || isHiddenCh) ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.22);color:#e9d5ff;font-size:10px;font-weight:800;">🕵️ 히든/서브</span>' : '',
-          m.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
-          m.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장 필수</span>' : '',
-          m.updatedAt ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:10px;font-weight:700;">🆕 ' + escHtml(m.updatedAt) + '</span>' : ''
-        ].filter(Boolean).join(' ');
+        const miniBadges = [
+          (m.hidden || isHiddenCh) ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(168,85,247,0.22);color:#e9d5ff;font-size:9.5px;font-weight:800;">히든</span>' : '',
+          m.missable ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:9.5px;font-weight:800;">기간한정</span>' : '',
+          m.saveWarn ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(244,63,94,0.22);color:#fda4af;font-size:9.5px;font-weight:800;">저장필수</span>' : ''
+        ].filter(Boolean).join('');
 
         const stepsHtml = (Array.isArray(m.steps) && m.steps.length > 0)
           ? '<ol style="margin:6px 0 0 18px;padding:0;font-size:11.5px;color:#e2e8f0;line-height:1.5;">' +
@@ -1151,46 +1150,52 @@
 
         const searchKey = m.enTitle || m.title;
         const ytHref = m.yt || ('https://www.youtube.com/results?search_query=' + enc('GTA 6 ' + searchKey + ' walkthrough 공략'));
-        const ytLabel = m.yt ? '▶ 아가릿TV 구간 보기 ↗' : '▶ 유튜브 공략 영상 ↗';
+        const ytLabel = m.yt ? '▶ 아가릿TV ↗' : '▶ 유튜브 ↗';
         const ignHref = 'https://www.google.com/search?q=' + enc('site:ign.com/wikis/gta-6 ' + searchKey);
         const gtbHref = 'https://www.google.com/search?q=' + enc('site:gtabase.com/gta-6 ' + searchKey);
         const koHref = 'https://www.google.com/search?q=' + enc('GTA 6 ' + searchKey + ' 공략');
 
-        return '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.78)') + ';">' +
-          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
-            '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">' +
-              '<input type="checkbox" data-mission-check="' + m.id + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:#22d3ee;">' +
-              '<div>' +
-                '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' + (checked ? 'text-decoration:line-through;' : '') + '">#' + m.num + ' · ' + escHtml(m.title) + '</div>' +
-                (m.enTitle && m.enTitle !== m.title ? '<div style="font-size:11px;color:#94a3b8;">' + escHtml(m.enTitle) + '</div>' : '') +
-              '</div>' +
-            '</label>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;">' + badges + '</div>' +
+        return '<details style="margin-top:5px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:' + (checked ? 'rgba(16,185,129,0.07)' : 'rgba(15,23,42,0.72)') + ';">' +
+          '<summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;">' +
+            '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">' +
+              '<input type="checkbox" data-mission-check="' + m.id + '" ' + (checked ? 'checked' : '') + ' onclick="event.stopPropagation()" style="flex-shrink:0;width:15px;height:15px;accent-color:#22d3ee;cursor:pointer;">' +
+              '<span style="font-size:12.5px;font-weight:700;color:' + (checked ? '#86efac' : '#f8fafc') + ';' + (checked ? 'text-decoration:line-through;opacity:0.8;' : '') + 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#' + m.num + ' · ' + escHtml(m.title) + '</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
+              miniBadges +
+              '<span style="font-size:11px;color:#64748b;margin-left:2px;">▾</span>' +
+            '</div>' +
+          '</summary>' +
+          '<div style="padding:0 10px 10px 33px;border-top:1px solid rgba(255,255,255,0.05);">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;">' +
+              (m.enTitle && m.enTitle !== m.title ? '<span style="font-size:11px;color:#94a3b8;">' + escHtml(m.enTitle) + '</span>' : '') +
+              (m.updatedAt ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(16,185,129,0.14);color:#6ee7b7;font-size:9.5px;font-weight:700;">🆕 ' + escHtml(m.updatedAt) + '</span>' : '') +
+            '</div>' +
+            (m.summary ? '<p style="margin:5px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">' + escHtml(m.summary) + '</p>' : '') +
+            stepsHtml +
+            (m.tips ? '<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + escHtml(m.tips) + '</div>' : '') +
+            '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
+              '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">' + ytLabel + '</a>' +
+              '<a href="' + ignHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.32);color:#fca5a5;font-size:10px;font-weight:700;text-decoration:none;">📘 IGN ↗</a>' +
+              '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.32);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
+              '<a href="' + koHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#bae6fd;font-size:10px;font-weight:700;text-decoration:none;">🔍 한글검색 ↗</a>' +
+            '</div>' +
           '</div>' +
-          (m.summary ? '<p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">' + escHtml(m.summary) + '</p>' : '') +
-          stepsHtml +
-          (m.tips ? '<div style="margin-top:6px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + escHtml(m.tips) + '</div>' : '') +
-          '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
-            '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">' + ytLabel + '</a>' +
-            '<a href="' + ignHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.32);color:#fca5a5;font-size:10px;font-weight:700;text-decoration:none;">📘 IGN 공략 ↗</a>' +
-            '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.32);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
-            '<a href="' + koHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#bae6fd;font-size:10px;font-weight:700;text-decoration:none;">🔍 한글 검색 ↗</a>' +
-          '</div>' +
-        '</div>';
+        '</details>';
       }).join('');
 
-      return '<details ' + openAttr + ' style="margin-top:10px;border-radius:15px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.92);padding:12px 14px;">' +
-        '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:800;color:#f8fafc;font-size:14px;">' +
+      return '<details ' + openAttr + ' style="margin-top:9px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.92);padding:10px 12px;">' +
+        '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:800;color:#f8fafc;font-size:13.5px;">' +
           '<span>' + escHtml(ch.title) + ' ' + lockBadge + '</span>' +
-          '<span style="font-size:11px;color:#94a3b8;">' + chDone + ' / ' + allM.length + ' 완료</span>' +
+          '<span style="font-size:11px;color:#94a3b8;">' + chDone + ' / ' + allM.length + '</span>' +
         '</summary>' +
-        '<div style="margin-top:8px;">' + cardsHtml + '</div>' +
+        '<div style="margin-top:6px;">' + cardsHtml + '</div>' +
       '</details>';
     }).join('');
 
     listBox.innerHTML = matchedTotal > 0
       ? chaptersHtml
-      : '<div style="margin-top:12px;padding:18px;border-radius:14px;border:1px dashed rgba(255,255,255,0.2);text-align:center;color:#94a3b8;font-size:12px;">일치하는 미션이 없습니다. 위 <strong>외부 바로 검색</strong> 버튼을 눌러 유튜브·구글·IGN에서 바로 찾아보세요!</div>';
+      : '<div style="margin-top:12px;padding:16px;border-radius:12px;border:1px dashed rgba(255,255,255,0.2);text-align:center;color:#94a3b8;font-size:12px;">일치하는 미션이 없습니다. 위 <strong>외부 바로 검색</strong> 버튼을 눌러 바로 찾아보세요!</div>';
 
     listBox.querySelectorAll('[data-mission-check]').forEach(cb => {
       cb.addEventListener('change', function () {
@@ -1208,26 +1213,24 @@
     if (!document.getElementById('missionSearchInput')) {
       const filterBtns = [
         ['all', '전체'],
-        ['hidden', '🕵️ 히든/서브'],
-        ['missable', '⚠️ 기간 한정'],
-        ['save', '💾 수동 저장 필수'],
-        ['todo', '⬜ 미완료만']
-      ].map(pair => '<button type="button" data-mfilter="' + pair[0] + '" style="padding:5px 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.15);background:' + (pair[0] === 'all' ? 'rgba(34,211,238,0.22)' : 'rgba(255,255,255,0.06)') + ';color:' + (pair[0] === 'all' ? '#67e8f9' : '#cbd5e1') + ';font-size:11px;font-weight:700;cursor:pointer;">' + pair[1] + '</button>').join('');
+        ['hidden', '🕵️ 히든'],
+        ['missable', '⚠️ 기간한정'],
+        ['save', '💾 저장필수'],
+        ['todo', '⬜ 미완료']
+      ].map(pair => '<button type="button" data-mfilter="' + pair[0] + '" style="padding:4px 9px;border-radius:9999px;border:1px solid rgba(255,255,255,0.15);background:' + (pair[0] === 'all' ? 'rgba(34,211,238,0.22)' : 'rgba(255,255,255,0.06)') + ';color:' + (pair[0] === 'all' ? '#67e8f9' : '#cbd5e1') + ';font-size:11px;font-weight:700;cursor:pointer;">' + pair[1] + '</button>').join('');
 
       panel.innerHTML =
-        '<div style="padding:16px;border-radius:18px;border:1px solid rgba(34,211,238,0.25);background:rgba(15,23,42,0.9);">' +
-          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
-            '<div>' +
-              '<h2 style="margin:0;font-size:18px;font-weight:900;color:#ffffff;">📖 챕터별 전체 미션 · 히든 공략 (Ch.1~5)</h2>' +
-              '<p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">챕터 2~5는 스포일러 방지를 위해 기본 접힘 상태입니다. 신규·히든 미션은 일별 업데이트 시 자동 누적됩니다.</p>' +
-            '</div>' +
-            '<span id="missionTotalCountBadge" style="padding:4px 10px;border-radius:9999px;background:rgba(34,211,238,0.15);color:#67e8f9;font-size:12px;font-weight:800;"></span>' +
+        '<div style="padding:14px;border-radius:16px;border:1px solid rgba(34,211,238,0.25);background:rgba(15,23,42,0.9);">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">' +
+            '<h2 style="margin:0;font-size:16px;font-weight:900;color:#ffffff;">📖 챕터별 미션 · 히든 공략</h2>' +
+            '<span id="missionTotalCountBadge" style="padding:3px 9px;border-radius:9999px;background:rgba(34,211,238,0.15);color:#67e8f9;font-size:11px;font-weight:800;"></span>' +
           '</div>' +
-          '<div style="margin-top:12px;display:flex;gap:6px;">' +
-            '<input id="missionSearchInput" type="search" placeholder="미션명·히든·키워드 검색 (예: Don Gone, 금고, 권총, Clock Out)..." style="flex:1;padding:9px 12px;border-radius:11px;border:1px solid rgba(34,211,238,0.35);background:rgba(2,6,23,0.85);color:#ffffff;font-size:13px;outline:none;">' +
-            '<button id="missionSearchClear" type="button" style="padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;">지우기</button>' +
+          '<p style="margin:4px 0 0;font-size:11.5px;color:#94a3b8;">미션을 터치하면 상세 공략과 영상·위키 링크가 펼쳐집니다.</p>' +
+          '<div style="margin-top:10px;display:flex;gap:6px;">' +
+            '<input id="missionSearchInput" type="search" placeholder="미션·키워드 검색 (예: Don Gone, 금고, 권총)..." style="flex:1;padding:8px 11px;border-radius:10px;border:1px solid rgba(34,211,238,0.35);background:rgba(2,6,23,0.85);color:#ffffff;font-size:12.5px;outline:none;">' +
+            '<button id="missionSearchClear" type="button" style="padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#cbd5e1;font-size:11.5px;font-weight:700;cursor:pointer;">지우기</button>' +
           '</div>' +
-          '<div id="missionFilterBar" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">' + filterBtns + '</div>' +
+          '<div id="missionFilterBar" style="margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;">' + filterBtns + '</div>' +
           '<div id="missionQuickSearchBox"></div>' +
           '<div id="missionListContainer"></div>' +
         '</div>';
