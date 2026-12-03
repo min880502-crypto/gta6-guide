@@ -1314,5 +1314,262 @@
 /* === MISSION_MODULE_END === */
 </script>
 
+
+<script>
+/* === FARMING_HUB_MODULE_START === */
+(function () {
+  const FARMING_STORAGE_KEY = 'gta6_farming_hub_v1';
+  /* === FARMING_DATA_START === */
+  const FARMING_ITEMS = [{"id":"f_ch1_money_crab","ch":1,"cat":"money","title":"게 연구소 마킹 지폐 가방 → 도니 공구 상자 환전","reward":"+$11,096","code":"0072 / 0212","missable":true,"saveWarn":false,"region":"Pelican Valley 게 연구소 → Key Lento 도니 거점","steps":["큰 집 외벽 발전기 스위치 가동 → 내부 금고 0072 입력","뒤쪽 보트하우스 키패드 0212 입력 → Crabshack VF5 + 마킹 지폐 가방 획득","Swamped 미션 전 도니의 낡은 공구 상자에 투입 → 다음 날 우편함에서 $10,000 수령"],"tip":"Swamped 진행 전에 환전해야 안전합니다.","yt":"https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s","updatedAt":"2026-12-03"},{"id":"f_ch1_money_liquor","ch":1,"cat":"money","title":"Three Sheets Liquor 주류점 뒤편 강도","reward":"+$2,618","code":"","missable":true,"saveWarn":true,"region":"Key Lento Three Sheets Liquor","steps":["이웃 셜리 럼주 배달 완료 후 주류 상점 재방문 및 점원 대화","뒤쪽 출입 금지 철조망 진입 → 앵무새 대화 힌트 확인","발전기 조작 후 사무실 금고 루팅"],"tip":"경찰 수배가 뜰 수 있으므로 진입 전 수동 저장 권장.","yt":"https://www.youtube.com/watch?v=MlR8H64kuNM&t=333s","updatedAt":"2026-12-03"},{"id":"f_ch1_money_king","ch":1,"cat":"money","title":"킹피셔스 섬 강도 기회 & 현금 루팅","reward":"+$1,920","code":"","missable":false,"saveWarn":false,"region":"Mariana County 서쪽 섬 / Wetman Bay","steps":["보트로 섬 접안 후 소음 권총·샷건으로 적 정리","시체·상자 루팅 및 중앙 오두막 현금·전리품 회수"],"tip":"초반 보트 전설 무기 3종 루트와 한 번에 묶어 진행하세요.","yt":"https://www.youtube.com/watch?v=MlR8H64kuNM&t=148s","updatedAt":"2026-12-03"},{"id":"f_ch1_money_buckme","ch":1,"cat":"money","title":"챕터 1 마감 전 BuckMe 가족 저축 $5,000 이월 세팅","reward":"$5,000 이월","code":"","missable":true,"saveWarn":true,"region":"BuckMe 앱 · 관광 사기(Tourist Trap) 진입 전","steps":["BuckMe 가족 저축 계좌(Family Savings)에 정확히 $5,000 입금","소지 현금·초과 자금은 챕터 2로 넘어갈 때 사라지므로 무기·의상·문신에 전액 소비"],"tip":"소지 현금 한도($20,000) 초과 및 사망·체포 분실에 주의하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_gear_donnie","ch":1,"cat":"gear","title":"도니의 H&L .38 권총 & 욕실 선글라스 (기간 한정)","reward":"전설 권총 + 선글라스","code":"","missable":true,"saveWarn":true,"region":"미션 #19 Don Gone (도니 트레일러)","steps":["트레일러 욕실 선반에서 선글라스 먼저 회수","차량을 파괴하기 전에 반드시 트렁크를 열어 도니 H&L .38 권총 확보"],"tip":"차량을 먼저 부수면 영구 소실됩니다. 미션 진입 전 수동 저장 필수!","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_gear_boat3","ch":1,"cat":"gear","title":"초반 보트 전설 무기 3종 (Assassin Nipper · Smuggler · W-22)","reward":"전설 무기 3종","code":"","missable":false,"saveWarn":false,"region":"Permit Keys · Wetman Bay 해안/섬","steps":["Assassin Nipper .38 (소음 권총): Key Lento 남서~Permit Keys 해안 난파선 선실","Smuggler Gorse 425 (샷건): Permit Keys 북쪽 섬 기울어진 보트 옆 지면","Kingfishers W-22 (소음 라이플): Wetman Bay 중앙 섬 Fishing Shacks 무기 상자"],"tip":"소음 권총과 소음 라이플을 먼저 챙기면 이후 은신 파밍이 훨씬 쉬워집니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_gear_swamp","ch":1,"cat":"gear","title":"펠리컨 밸리·습지 전설 무기 3종 (VF5 · SM-69 · Akulus)","reward":"전설 무기 3종","code":"0072 / 0212","missable":false,"saveWarn":false,"region":"Pelican Valley · Gullet Marsh","steps":["Crabshack VF5 (SMG): 게 연구소 전원 가동 → 금고 0072 → 보트하우스 0212","Cruel Huntsman SM-69 (저격총) & Swamp Bait Akulus (리볼버): 습지 사냥꾼 오두막 내·외부"],"tip":"습지 오두막 진입 시 인근 헬기 스폰을 활용하면 이동이 빠릅니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_gear_turnt","ch":1,"cat":"gear","title":"턴트 리퍼 38 (Turnt Nipper .38)","reward":"전설 권총","code":"","missable":false,"saveWarn":false,"region":"Mariana County 모래 해안 인근","steps":["모래 해안 인근 나무에 걸린 낙하산/글라이더 밧줄을 사격해 떨어뜨림","추락한 잔해에서 Turnt Nipper .38 회수"],"tip":"전설 무기는 한 번 해금하면 아뮤네이션 무기 보관함에서 재수령 가능합니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_gear_bunker_eagle","ch":1,"cat":"gear","title":"지하 벙커 · Black Eagle · 모텔 · 교외 전설 무기 모음","reward":"전설 무기 5종+","code":"789987 / 031462","missable":false,"saveWarn":false,"region":"Balsero · Black Eagle · 빅데이 모텔 · Key Lento","steps":["Balsero 지하 벙커: Type 9 확보","Black Eagle 총포상: 사무실 문 789987 → 내부 금고 031462 (M306 · Kalinga .50)","빅데이 모텔 115호: K17 / Key Lento 교외 주거지: 언팩드 컴샷 12"],"tip":"나머지 섬 한 바퀴 17종 전체 핀은 \"전술 지도\" 탭에서 순서대로 따라가세요.","yt":"https://www.youtube.com/watch?v=VgVvGjVgclE&t=341s","updatedAt":"2026-12-03"},{"id":"f_ch1_gear_watches","ch":1,"cat":"gear","title":"무료 명품 시계 7종 수집","reward":"무료 장비 7종","code":"","missable":false,"saveWarn":false,"region":"Leonida 전역 (아가릿TV 루트)","steps":["구매하지 않고 필드·거점 루팅으로 무료 명품 시계 7종 회수"],"tip":"챕터 1 자금 절약에 유리하며, 획득한 의상·액세서리는 챕터 2로 유지됩니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_safe_crab","ch":1,"cat":"safe","title":"게 연구소 금고 & 보트하우스 키패드","reward":"현금 + VF5 + 마킹 지폐","code":"0072 / 0212","missable":false,"saveWarn":false,"region":"Pelican Valley 남서쪽 게 연구소","steps":["외벽 전원 스위치 활성화","집 안 금고: 0072 입력","보트하우스 키패드: 0212 입력"],"tip":"게 연구소 1회 방문으로 자금과 전설 SMG를 동시에 해결할 수 있습니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_safe_blackeagle","ch":1,"cat":"safe","title":"Black Eagle 총포상 사무실 & 내부 금고","reward":"전설 무기 2종 + 현금","code":"789987 / 031462","missable":false,"saveWarn":false,"region":"Black Eagle 총포상","steps":["사무실 출입문 키패드: 789987 입력","내부 금고: 031462 입력"],"tip":"M306과 Kalinga .50 회수 핵심 경로입니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_safe_town3","ch":1,"cat":"safe","title":"상업 구역 핵심 금고 3종 (킹핀 · 딜라이츠 · 바모스)","reward":"현금 루팅","code":"0300 / 2008 / 2727","missable":false,"saveWarn":false,"region":"킹핀 볼링장 · 딜라이츠 카바레 · 바모스 차고","steps":["킹핀 볼링장 금고: 0300","딜라이츠 카바레 금고: 2008","바모스 차고 금고: 2727"],"tip":"전체 금고 15종 상세 위치는 기존 \"금고 & 수집\" 탭과 연동해 확인하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_col_books","ch":1,"cat":"collectible","title":"제이슨 집 기간 한정 서적/잡지 5권","reward":"수집품 5권","code":"","missable":true,"saveWarn":false,"region":"Key Lento 제이슨 집 안팎","steps":["침대 옆 1권, 거실 테이블 2곳 확인","아래 창고 1권, 뒷데크 아령 옆 1권까지 총 5권 모두 읽기"],"tip":"관광 사기(Tourist Trap) 시작 시 집이 잠겨 회수 불가! 아기 침대 조립 구간에서 완료하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_col_meditation","ch":1,"cat":"collectible","title":"발코니 명상 트로피 (Down to Earth 직후)","reward":"기간 한정 트로피","code":"","missable":true,"saveWarn":false,"region":"Key Lento 제이슨 집 주방 → 발코니","steps":["미션 #13 Down to Earth 완료 후 다음 날 아침 주방에서 루시아와 대화","이어서 발코니로 나가 명상 상호작용 완료"],"tip":"아침 주방 대화를 건너뛰고 밖으로 나가면 트로피를 놓칩니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_col_cards","ch":1,"cat":"collectible","title":"수집 카드 5장 & 갱단 거점 전리품","reward":"수집 카드 5장","code":"","missable":false,"saveWarn":false,"region":"Key Lento Three Sheets Liquor 뒤편 · 갱단 거점","steps":["Three Sheets Liquor 뒤편 구역 및 갱단 거점(Gang Operations) 정리 시 금고·수집 카드 동시 회수"],"tip":"상세 체크는 기존 \"금고 & 수집\" 탭과 함께 관리하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_col_easter","ch":1,"cat":"collectible","title":"GTABase · Odelun 이스터에그 8종 도감","reward":"이스터에그 8종","code":"","missable":false,"saveWarn":false,"region":"Leonida 전역 (GTABase·Odelun 도감 탭 연동)","steps":["자유 탐색 중 GTABase·Odelun 도감 탭의 이스터에그 8종 및 특수 차량 포인트 확인"],"tip":"초반 스포일러 없는 필드 탐색 요소 위주로 먼저 즐기세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_hid_cominghome","ch":1,"cat":"hidden","title":"귀가(Coming Home) 진입 전 루시아 출소 준비 과제","reward":"기간 한정 서브","code":"","missable":true,"saveWarn":false,"region":"미션 #10 Coming Home 진입 전","steps":["루시아 출소 맞이 미션 시작 전 집 수리·꽃·목걸이 등 출소 준비 과제 완료"],"tip":"미션을 먼저 시작하면 준비 과제가 사라집니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_hid_shirley","ch":1,"cat":"hidden","title":"이웃 셜리 퀘스트 2종 (럼주 배달 등)","reward":"기간 한정 서브","code":"","missable":true,"saveWarn":false,"region":"Key Lento 제이슨 집 인근","steps":["이웃 셜리 관련 서브 퀘스트 2종(럼주 배달 포함) 완료"],"tip":"Three Sheets Liquor 주류점 뒤편 강도($2,618)의 선행 조건입니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_hid_clockout","ch":1,"cat":"hidden","title":"루시아 퇴근 픽업 (Clock Out · 1회 한정)","reward":"기간 한정 서브","code":"","missable":true,"saveWarn":false,"region":"미션 #15 Day Release 완료 후","steps":["Day Release 완료 후 오후 4시 전에 걸려오는 루시아 픽업 전화 수락"],"tip":"딱 1회만 오는 기간 한정 이벤트입니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_hid_drugs","ch":1,"cat":"hidden","title":"분실된 마약 찾기 (Find the Lost Drugs)","reward":"기간 한정 서브","code":"","missable":true,"saveWarn":false,"region":"미션 #20 (챕터 1 전용)","steps":["관광 사기(Tourist Trap) 시작 전 도니 관련 분실 패키지 회수 완료"],"tip":"챕터 1을 넘기면 영구적으로 완료할 수 없습니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_veh_ganado","ch":1,"cat":"vehicle","title":"제이슨 Ganado 차량 개조 금지 & 헬기 스폰 활용","reward":"자금 절약 + 고속 이동","code":"","missable":false,"saveWarn":false,"region":"Key Lento / Pelican Valley","steps":["챕터 1 종료 시 제이슨의 Ganado 차량과 튜닝이 초기화되므로 개조 비용 투자 금지","펠리컨 밸리 습지 이동 시 인근 헬기 스폰 적극 활용"],"tip":"차량 대신 영구 유지되는 무기·의상·문신에 투자하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch1_veh_basics","ch":1,"cat":"vehicle","title":"PS5 Slim 생존·탐색 단축키 & 이동 기본기","reward":"전투·탐색 효율 UP","code":"","missable":false,"saveWarn":false,"region":"PS5 Slim 조작 / 휴대폰","steps":["단축키 숙지: L1+□, L1+R3, △×2 / 주변 이상 소음 방향 탐색: L3+R3","빠른 이동: 휴대폰 RideMe 호출 활용 / 수배 시 시야 이탈 후 차량·마스크 교체"],"tip":"제이슨과 루시아는 무기 개조·탄약·회복약 인벤토리가 분리되어 있으니 양쪽 모두 점검하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch2_money_floor","ch":2,"cat":"money","title":"불탄 제이슨 집터 마룻바닥 비상금 회수","reward":"+$5,000","code":"","missable":false,"saveWarn":false,"region":"Key Lento 이전 제이슨 집터","steps":["미션 #15 Coffee Break 완료로 자유 전환·탐색 해금 후 이전 집터 재방문","마룻바닥 은닉 지점에서 $5,000 비상금 회수"],"tip":"챕터 1 BuckMe $5,000 이월분과 합쳐 초반 자금 $10,000+ 확보 가능.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch2_money_early","ch":2,"cat":"money","title":"챕터 2 초반 $15,000+ 루트 & Moses 무추적 차량 판매","reward":"+$15,000+ / 반복 수익","code":"","missable":false,"saveWarn":false,"region":"Port Gellhorn · 메인 도로 → Moses 거점","steps":["추적기 없는 메인 도로 차량을 확보해 Moses에게 판매 (쿨다운 약 2분)","초반 의뢰·강도 루트와 병행해 빠르게 자금 확보"],"tip":"햄릿 인근보다 메인 도로 차량 활용을 권장합니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch2_col_kelly","ch":2,"cat":"collectible","title":"Kelly County 명상 포인트 3곳 순회","reward":"수집 3곳","code":"","missable":false,"saveWarn":false,"region":"Kelly County 전역","steps":["자유 탐색 해금 후 Kelly County 명상 포인트 3곳 방문 완료"],"tip":"Checking Out(#18) 진입 전 포트 겔혼·켈리 카운티 활동을 정리하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch2_hid_bug","ch":2,"cat":"hidden","title":"실종자 사건 소프트락 버그 회피 & Checking Out 주의","reward":"버그 방지","code":"","missable":true,"saveWarn":true,"region":"Port Gellhorn (미션 #18 Checking Out 전)","steps":["실종자 사건 관련 활동 진행 전 반드시 별도 수동 저장 확보","체크아웃(Checking Out) 시작 전 포트 겔혼 기간 한정 활동 모두 정리"],"tip":"소프트락 발생 시 이전 수동 저장 슬롯으로 복구해야 합니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch2_veh_moses","ch":2,"cat":"vehicle","title":"Moses 첫 차량 등록 개방 & 택시 건너뛰기","reward":"차량 등록 + 빠른 이동","code":"","missable":false,"saveWarn":false,"region":"미션 #6 Moses (Port Gellhorn)","steps":["미션 #6 Moses 완료로 개인 차량 등록 시스템 해금","원거리 수집품·파밍 이동 시 택시 호출 후 건너뛰기 활용"],"tip":"은닉물 적재는 SUV, 특수 활동은 트럭 등 목적별로 차량을 운용하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch3_gear_monty","ch":3,"cat":"gear","title":"몬티의 1992년형 피스톨 (The Missing Link)","reward":"기간 한정 전설 권총","code":"","missable":true,"saveWarn":true,"region":"미션 #24 The Missing Link","steps":["미션 진행 중 몬티의 1992년형 피스톨을 반드시 직접 회수"],"tip":"미션 내 기간 한정 전설 무기이므로 진입 전 수동 저장 권장.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch3_safe_unlock","ch":3,"cat":"safe","title":"루시아 금고 따기 기술 해금 (Safe Word)","reward":"금고 따기 스킬","code":"","missable":false,"saveWarn":false,"region":"미션 #25 Safe Word","steps":["Safe Word 미션 완료로 루시아의 금고 따기 기술 습득","이후 바이스 시티 전역의 코드 없는 일반 금고 본격 파밍"],"tip":"챕터 3 중후반 자금 파밍 효율이 크게 올라가는 기점입니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch3_money_heist","ch":3,"cat":"money","title":"보석상 강도 · 은행 · 카르텔 습격 자금 라인","reward":"대형 습격 수익","code":"","missable":false,"saveWarn":true,"region":"Vice City (미션 #13 · #19 · #30)","steps":["Yasmani 보석상 강도(#13) 및 Sinfrontera 은행(#19) 사전 작업 체크","피날레 카르텔 습격(#30) 진입 전 탄약·방탄복 최대 보급 및 수동 저장"],"tip":"대형 습격 전후 여유 현금은 BuckMe 계좌에 안전하게 보관하세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch4_hid_poolday","ch":4,"cat":"hidden","title":"Pool Day 기간 한정 선택 미션","reward":"기간 한정 서브","code":"","missable":true,"saveWarn":false,"region":"Vice City Ocean Beach (미션 #3)","steps":["Ocean Beach 정착 직후 등장하는 Pool Day 선택 미션을 건너뛰지 않고 진행"],"tip":"진행도를 넘기면 놓칠 수 있는 기간 한정 미션입니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch4_money_vcia","ch":4,"cat":"money","title":"장갑차 강도 · VCIA Takedown & Starting From Zero 주의","reward":"대형 습격 + 분기점","code":"","missable":true,"saveWarn":true,"region":"Vice City (미션 #17 · #24 · #26)","steps":["Power Play(#17) 장갑차 강도 및 VCIA Takedown(#24) 전 탄약·방탄복 풀세팅","Starting From Zero(#26) 진입 전 별도 슬롯 수동 저장 확보"],"tip":"Starting From Zero는 최종 챕터로 넘어가는 Point of No Return입니다.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch5_money_ending","ch":5,"cat":"money","title":"Honest Abe $150,000 송금 & 최고 엔딩 자금 조건","reward":"가족 저축 $200만 목표","code":"","missable":true,"saveWarn":true,"region":"에이브(Abe) 사무실 · BuckMe (미션 #6)","steps":["Honest Abe에서 에이브 사무실에 BuckMe로 $150,000 송금 전 자산 점검","최고 엔딩 목표 시 가족 저축 $200만 · 관계도 최대 · 프로페셔널 범죄 프로필 세팅"],"tip":"송금 전 여유 현금은 가족 저축 계좌에 모아 두세요.","yt":"","updatedAt":"2026-12-03"},{"id":"f_ch5_hid_vc_custody","ch":5,"cat":"hidden","title":"VC Baby 분기 & Protective Custody 최종 Point of No Return","reward":"엔딩 분기 · 수동 저장","code":"","missable":true,"saveWarn":true,"region":"미션 #3 VC Baby · 미션 #7 Protective Custody","steps":["VC Baby(#3) 마티아 긴급 요청 수락/거절 선택 전 저장","Protective Custody(#7) 수락 전 반드시 별도 슬롯 수동 저장 (더 파밍하려면 Postpone 선택)"],"tip":"엔딩 완료 후에는 자유 탐색으로 복귀합니다.","yt":"","updatedAt":"2026-12-03"}];
+  /* === FARMING_DATA_END === */
+
+  const CATS = [
+    { id: 'all', label: '🌐 전체' },
+    { id: 'money', label: '💰 자금 파밍' },
+    { id: 'gear', label: '🔫 장비·무기' },
+    { id: 'safe', label: '🔐 금고·코드' },
+    { id: 'collectible', label: '📦 히든 수집품' },
+    { id: 'hidden', label: '🕵️ 히든 미션' },
+    { id: 'vehicle', label: '🚗 차량·유틸' }
+  ];
+
+  let fState = { cat: 'all', ch: 'all', tag: 'all', q: '' };
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(FARMING_STORAGE_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveProgress(map) {
+    try { localStorage.setItem(FARMING_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function enc(s) { return encodeURIComponent(s || ''); }
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function renderFarmingList() {
+    const box = document.getElementById('farmingHubList');
+    const stat = document.getElementById('farmingHubStat');
+    if (!box) return;
+
+    const prog = loadProgress();
+    const q = (fState.q || '').trim().toLowerCase();
+    const total = FARMING_ITEMS.length;
+    const done = FARMING_ITEMS.filter(it => prog[it.id]).length;
+    if (stat) stat.textContent = '완료 ' + done + ' / ' + total;
+
+    const chapters = [1, 2, 3, 4, 5];
+    let matched = 0;
+
+    const html = chapters.map(chNum => {
+      if (fState.ch !== 'all' && Number(fState.ch) !== chNum) return '';
+      const list = FARMING_ITEMS.filter(it => {
+        if (Number(it.ch) !== chNum) return false;
+        if (fState.cat !== 'all' && it.cat !== fState.cat) return false;
+        if (fState.tag === 'missable' && !it.missable) return false;
+        if (fState.tag === 'save' && !it.saveWarn) return false;
+        if (fState.tag === 'todo' && prog[it.id]) return false;
+        if (q) {
+          const hay = [it.title, it.region, it.code, it.reward, it.tip, (it.steps || []).join(' ')].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      if (list.length === 0) return '';
+      matched += list.length;
+
+      const isLocked = chNum > 1;
+      const openAttr = (!isLocked || q || fState.ch !== 'all' || fState.cat !== 'all' || fState.tag !== 'all') ? 'open' : '';
+      const chBadge = isLocked
+        ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">⚠️ 스포일러 주의 · 터치해서 열기</span>'
+        : '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:10px;font-weight:800;">현재 진행 구간</span>';
+
+      const cards = list.map(it => {
+        const checked = !!prog[it.id];
+        const catMeta = CATS.find(c => c.id === it.cat) || { label: it.cat };
+        const badges = [
+          '<span style="padding:2px 6px;border-radius:6px;background:rgba(34,211,238,0.15);color:#67e8f9;font-size:10px;font-weight:800;">' + escHtml(catMeta.label) + '</span>',
+          it.reward ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:10px;font-weight:800;">' + escHtml(it.reward) + '</span>' : '',
+          it.code ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.2);color:#e9d5ff;font-size:10px;font-weight:800;">🔑 ' + escHtml(it.code) + '</span>' : '',
+          it.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.2);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
+          it.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장</span>' : '',
+          it.updatedAt ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(148,163,184,0.16);color:#cbd5e1;font-size:10px;font-weight:700;">' + escHtml(it.updatedAt) + '</span>' : ''
+        ].filter(Boolean).join(' ');
+
+        const stepsHtml = (it.steps && it.steps.length)
+          ? '<ol style="margin:6px 0 0;padding-left:18px;font-size:12px;color:#cbd5e1;line-height:1.5;">' + it.steps.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ol>'
+          : '';
+        const ytHref = it.yt || ('https://www.youtube.com/results?search_query=' + enc('GTA 6 ' + it.title + ' 공략'));
+        const gmapHref = 'https://gamemap.co.kr/games/gta6/map/';
+        const gtbHref = 'https://www.google.com/search?q=' + enc('site:gtabase.com/gta-6 ' + it.title);
+
+        return '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.8)') + ';">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">' +
+              '<input type="checkbox" data-fcheck="' + escHtml(it.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:#10b981;">' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' + (checked ? 'text-decoration:line-through;' : '') + '">' + escHtml(it.title) + '</div>' +
+                (it.region ? '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">📍 ' + escHtml(it.region) + '</div>' : '') +
+              '</div>' +
+            '</label>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + badges + '</div>' +
+          '</div>' +
+          stepsHtml +
+          (it.tip ? '<div style="margin-top:6px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + escHtml(it.tip) + '</div>' : '') +
+          '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
+            '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
+            '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.32);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
+            '<a href="' + gmapHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.32);color:#a7f3d0;font-size:10px;font-weight:700;text-decoration:none;">🗺️ 게임맵 한글 ↗</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<details ' + openAttr + ' style="margin-top:10px;border-radius:15px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.92);padding:12px 14px;">' +
+        '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:800;color:#f8fafc;font-size:14px;">' +
+          '<span>챕터 ' + chNum + ' 파밍 & 히든 (' + list.length + '건) ' + chBadge + '</span>' +
+        '</summary>' +
+        '<div style="margin-top:8px;">' + cards + '</div>' +
+      '</details>';
+    }).join('');
+
+    box.innerHTML = matched > 0
+      ? html
+      : '<div style="margin-top:12px;padding:18px;border-radius:14px;border:1px dashed rgba(255,255,255,0.2);text-align:center;color:#94a3b8;font-size:12px;">조건에 맞는 파밍·히든 항목이 없습니다. 필터를 변경해 보세요.</div>';
+
+    box.querySelectorAll('[data-fcheck]').forEach(cb => {
+      cb.addEventListener('change', function () {
+        const p = loadProgress();
+        p[this.dataset.fcheck] = this.checked;
+        saveProgress(p);
+        renderFarmingList();
+      });
+    });
+  }
+
+  function renderFarmingPanel() {
+    const panel = document.getElementById('farmingHubPanel');
+    if (!panel) return;
+    if (!document.getElementById('farmingSearchInput')) {
+      const catBtns = CATS.map(c =>
+        '<button type="button" data-fcat="' + c.id + '" style="padding:5px 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.15);background:' + (c.id === 'all' ? 'rgba(16,185,129,0.25)' : 'rgba(255,255,255,0.06)') + ';color:' + (c.id === 'all' ? '#6ee7b7' : '#cbd5e1') + ';font-size:11px;font-weight:700;cursor:pointer;">' + c.label + '</button>'
+      ).join('');
+      const chBtns = [['all','전 챕터'],['1','Ch.1'],['2','Ch.2'],['3','Ch.3'],['4','Ch.4'],['5','Ch.5']].map(p =>
+        '<button type="button" data-fch="' + p[0] + '" style="padding:4px 9px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:' + (p[0] === 'all' ? 'rgba(34,211,238,0.22)' : 'rgba(255,255,255,0.05)') + ';color:' + (p[0] === 'all' ? '#67e8f9' : '#94a3b8') + ';font-size:11px;font-weight:700;cursor:pointer;">' + p[1] + '</button>'
+      ).join('');
+      const tagBtns = [['all','전체'],['missable','⚠️ 기간 한정'],['save','💾 수동 저장'],['todo','⬜ 미완료만']].map(p =>
+        '<button type="button" data-ftag="' + p[0] + '" style="padding:4px 9px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:' + (p[0] === 'all' ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.05)') + ';color:' + (p[0] === 'all' ? '#fcd34d' : '#94a3b8') + ';font-size:11px;font-weight:700;cursor:pointer;">' + p[1] + '</button>'
+      ).join('');
+
+      panel.innerHTML =
+        '<div style="padding:16px;border-radius:18px;border:1px solid rgba(16,185,129,0.3);background:rgba(15,23,42,0.92);">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<div>' +
+              '<h2 style="margin:0;font-size:18px;font-weight:900;color:#ffffff;">🎒 통합 파밍 & 히든 도감 (Ch.1~5)</h2>' +
+              '<p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">자금·장비·금고·히든 수집품·히든 미션·차량 팁을 카테고리별·챕터별로 한곳에서 관리합니다.</p>' +
+            '</div>' +
+            '<span id="farmingHubStat" style="padding:4px 10px;border-radius:9999px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:12px;font-weight:800;"></span>' +
+          '</div>' +
+          '<div style="margin-top:12px;display:flex;gap:6px;">' +
+            '<input id="farmingSearchInput" type="search" placeholder="키워드 검색 (예: 0072, 도니, 서적, 명상, 셜리, $5,000)..." style="flex:1;padding:9px 12px;border-radius:11px;border:1px solid rgba(16,185,129,0.35);background:rgba(2,6,23,0.85);color:#ffffff;font-size:13px;outline:none;">' +
+            '<button id="farmingSearchClear" type="button" style="padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;">지우기</button>' +
+          '</div>' +
+          '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">' + catBtns + '</div>' +
+          '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' + chBtns + '<span style="color:#475569;">|</span>' + tagBtns + '</div>' +
+          '<div id="farmingHubList"></div>' +
+        '</div>';
+
+      const inp = document.getElementById('farmingSearchInput');
+      inp.addEventListener('input', function () { fState.q = this.value; renderFarmingList(); });
+      document.getElementById('farmingSearchClear').addEventListener('click', function () { inp.value = ''; fState.q = ''; renderFarmingList(); });
+
+      panel.querySelectorAll('[data-fcat]').forEach(b => b.addEventListener('click', function () {
+        fState.cat = this.dataset.fcat;
+        panel.querySelectorAll('[data-fcat]').forEach(x => {
+          const on = x.dataset.fcat === fState.cat;
+          x.style.background = on ? 'rgba(16,185,129,0.25)' : 'rgba(255,255,255,0.06)';
+          x.style.color = on ? '#6ee7b7' : '#cbd5e1';
+        });
+        renderFarmingList();
+      }));
+      panel.querySelectorAll('[data-fch]').forEach(b => b.addEventListener('click', function () {
+        fState.ch = this.dataset.fch;
+        panel.querySelectorAll('[data-fch]').forEach(x => {
+          const on = x.dataset.fch === fState.ch;
+          x.style.background = on ? 'rgba(34,211,238,0.22)' : 'rgba(255,255,255,0.05)';
+          x.style.color = on ? '#67e8f9' : '#94a3b8';
+        });
+        renderFarmingList();
+      }));
+      panel.querySelectorAll('[data-ftag]').forEach(b => b.addEventListener('click', function () {
+        fState.tag = this.dataset.ftag;
+        panel.querySelectorAll('[data-ftag]').forEach(x => {
+          const on = x.dataset.ftag === fState.tag;
+          x.style.background = on ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.05)';
+          x.style.color = on ? '#fcd34d' : '#94a3b8';
+        });
+        renderFarmingList();
+      }));
+    }
+    renderFarmingList();
+  }
+
+  function mountFarmingHubTab() {
+    const existingTab =
+      document.querySelector('[data-tab]') ||
+      document.querySelector('nav button, header button, [role="tablist"] button');
+    if (!existingTab || document.getElementById('farmingHubTabBtn')) return;
+    const tabBar = existingTab.parentElement;
+
+    const btn = document.createElement('button');
+    btn.id = 'farmingHubTabBtn';
+    btn.type = 'button';
+    btn.textContent = '🎒 통합 파밍·히든';
+    btn.style.cssText = 'padding:8px 12px;border-radius:12px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.12);color:#6ee7b7;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;';
+    tabBar.appendChild(btn);
+
+    const panel = document.createElement('section');
+    panel.id = 'farmingHubPanel';
+    panel.style.cssText = 'display:none;max-width:1152px;margin:16px auto;padding:0 12px 48px;';
+    const mainEl = document.querySelector('main') || document.body;
+    mainEl.appendChild(panel);
+
+    let hiddenByFarming = [];
+
+    btn.addEventListener('click', function () {
+      hiddenByFarming = [];
+      document.querySelectorAll('main > section, main > div[id*="tab"], [data-tab-panel]').forEach(el => {
+        if (el.id !== 'farmingHubPanel' && el.style.display !== 'none') {
+          el.style.display = 'none';
+          hiddenByFarming.push(el);
+        }
+      });
+      const mPanel = document.getElementById('missionGuidePanel');
+      if (mPanel) mPanel.style.display = 'none';
+      panel.style.display = 'block';
+      renderFarmingPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    tabBar.addEventListener('click', function (e) {
+      const clicked = e.target.closest('button');
+      if (!clicked || clicked.id === 'farmingHubTabBtn') return;
+      panel.style.display = 'none';
+      hiddenByFarming.forEach(el => {
+        if (el.id !== 'missionGuidePanel') el.style.display = '';
+      });
+      hiddenByFarming = [];
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountFarmingHubTab);
+  } else {
+    mountFarmingHubTab();
+  }
+})();
+/* === FARMING_HUB_MODULE_END === */
+</script>
 </body>
 </html>
