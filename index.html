@@ -3139,5 +3139,42 @@
 })();
 /* === AUTO_VERSION_BUMP_END === */
 </script>
+
+<script>
+/* === FINAL_TAB_ORDER_START === */
+(function () {
+  const ORDER = ["오늘의 뉴스","통합 파밍·히든","챕터별 미션","챕터 1 체크","전술 지도","전설 무기 18","금고 & 수집","GTABase·Odelun 도감","챕터 2 & 팁"];
+
+  function normalize(str) {
+    return (str || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function sortTabsOnce() {
+    const allBtns = Array.from(document.querySelectorAll('button, [role="tab"]'));
+    const matched = allBtns.filter(btn => {
+      const t = normalize(btn.textContent);
+      return ORDER.some(label => t.includes(label));
+    });
+    if (matched.length < 2) return;
+
+    const container = matched[0].parentElement;
+    if (!container) return;
+
+    const sorted = [];
+    ORDER.forEach(label => {
+      const hit = matched.find(btn => normalize(btn.textContent).includes(label) && !sorted.includes(btn));
+      if (hit) sorted.push(hit);
+    });
+
+    sorted.forEach(btn => container.appendChild(btn));
+  }
+
+  [50, 200, 500].forEach(ms => {
+    setTimeout(sortTabsOnce, ms);
+    window.addEventListener('load', () => setTimeout(sortTabsOnce, ms));
+  });
+})();
+/* === FINAL_TAB_ORDER_END === */
+</script>
 </body>
 </html>
