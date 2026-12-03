@@ -2042,5 +2042,195 @@
 })();
 /* === CH3_5_TIP_TABS_END === */
 </script>
+
+<script>
+/* === MISSION_SUBTREE_MENU_START === */
+(function () {
+  const CHAPTER_TIPS_DATA = {
+    ch1: {
+      badge: 'CHAPTER 1 · JUST LIKE PARADISE',
+      title: '챕터 1 · 「살림 마련」(아기 침대 조립) & 관광사기 전 핵심 팁',
+      saveWarn: '메인 미션 「관광사기(Tourist Trap)」 진입 전 별도 슬롯 수동 저장 필수',
+      points: [
+        '아기 침대 조립 및 집 안팎 상호작용(모빌·서랍장·페인트 등) + 집 안팎 기간 한정 서적 5권 회수',
+        'Down to Earth 이후 아침 주방 대화 → 발코니 명상 트로피, Day Release 이후 Clock Out(오후 4시 전 1회 전화) 확인',
+        '게 연구소($10,000 마킹 지폐 가방)는 Swamped 이전에 도니 공구 상자에 넣어 환전 후 BuckMe 가족 저축 $5,000 입금',
+        'Don Gone 차량 파괴 전 트렁크 전설 권총(도니 H&L .38)과 욕실 선글라스 회수, 제이슨 차량 과도한 개조 지출 자제'
+      ]
+    },
+    ch2: {
+      badge: 'CHAPTER 2 · PARADISE LOST',
+      title: '챕터 2 · 포트 겔혼 거점 & 자유 전환 핵심 팁',
+      saveWarn: '미션 #18 Checking Out(챕터 2 종료 / 바이스 시티 이동) 전 별도 슬롯 수동 저장 권장',
+      points: [
+        '미션 #15 Coffee Break 완료로 제이슨·루시아 자유 전환 해금',
+        '자유 전환 개방 후 Key Lento 이전 집터 마룻바닥 재방문으로 $5,000 비상금 회수',
+        '실종자 사건 소프트락 버그 주의 및 포트 겔혼 기간 한정 활동·켈리 카운티 명상 3곳 정리'
+      ]
+    },
+    ch3: {
+      badge: 'CHAPTER 3 · VICE CITY',
+      title: '챕터 3 · 바이스 시티 진입 & 금고·습격 핵심 팁',
+      saveWarn: '미션 #30 The Cartel Heist(챕터 3 대형 습격) 진입 전 탄약·방탄복 보급 및 수동 저장',
+      points: [
+        '바이스 시티 이동 후 드레콴·부비·라울 연계 임무 진행',
+        '미션 #24 The Missing Link 중 몬티의 1992년형 피스톨(기간 한정 전설 권총) 회수',
+        '미션 #25 Safe Word 완료로 루시아 금고 따기 기술 해금 후 일반 금고 파밍 확장'
+      ]
+    },
+    ch4: {
+      badge: 'CHAPTER 4 · OCEAN BEACH',
+      title: '챕터 4 · 오션 비치 거점 & 대형 작전 핵심 팁',
+      saveWarn: '미션 #26 Starting From Zero(챕터 4 종료 Point of No Return) 전 별도 슬롯 수동 저장',
+      points: [
+        '오션 비치 Y 호텔 스위트 이동 및 기간 한정 선택 미션 Pool Day 점검',
+        'Power Play(장갑차 강도) 및 VCIA Takedown(대형 습격) 전 장비 보급·수동 저장'
+      ]
+    },
+    ch5: {
+      badge: 'CHAPTER 5 · FINALE',
+      title: '챕터 5 · 최종장 분기 & 엔딩 대비 핵심 팁',
+      saveWarn: '미션 #7 Protective Custody(최종 Point of No Return) 수락 전 별도 슬롯 수동 저장',
+      points: [
+        '미션 #3 VC Baby에서 마티아 긴급 요청 수락/거절 선택 전 저장',
+        '미션 #6 Honest Abe에서 BuckMe로 $150,000 송금 전 가족 저축·관계도·범죄 프로필 점검',
+        'Protective Custody 전 더 탐색하려면 Postpone 선택, 미션 #8 The End of the Road 이후 자유 탐색 복귀 가능'
+      ]
+    }
+  };
+
+  function ensureSubTreeUi() {
+    const mBtn = document.getElementById('missionTabBtn');
+    const mPanel = document.getElementById('missionGuidePanel');
+    const mainEl = document.querySelector('main') || document.body;
+    if (!mBtn || !mPanel || !mainEl) return;
+
+    let treeBar = document.getElementById('missionSubTreeBar');
+    if (!treeBar) {
+      treeBar = document.createElement('div');
+      treeBar.id = 'missionSubTreeBar';
+      treeBar.style.cssText =
+        'display:none;max-width:1152px;margin:10px auto 0;padding:8px 12px;' +
+        'border-radius:14px;border:1px solid rgba(34,211,238,0.28);' +
+        'background:rgba(10,15,28,0.92);gap:6px;flex-wrap:wrap;align-items:center;';
+
+      const items = [
+        { key: 'all', label: '📋 전체 미션(기존)' },
+        { key: 'ch1', label: '⚡ 챕터 1 & 팁' },
+        { key: 'ch2', label: '⚡ 챕터 2 & 팁' },
+        { key: 'ch3', label: '⚡ 챕터 3 & 팁' },
+        { key: 'ch4', label: '⚡ 챕터 4 & 팁' },
+        { key: 'ch5', label: '⚡ 챕터 5 & 팁' }
+      ];
+
+      items.forEach((it, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.subtreeKey = it.key;
+        b.textContent = it.label;
+        b.style.cssText =
+          'padding:6px 11px;border-radius:10px;font-size:11.5px;font-weight:800;' +
+          'cursor:pointer;white-space:nowrap;border:1px solid ' +
+          (idx === 0 ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)') +
+          ';background:' +
+          (idx === 0 ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)') +
+          ';color:' +
+          (idx === 0 ? '#67e8f9' : '#e2e8f0') + ';';
+
+        b.addEventListener('click', function () {
+          selectSubTree(it.key);
+        });
+        treeBar.appendChild(b);
+      });
+
+      const header = document.querySelector('header');
+      if (header && header.parentElement) {
+        header.parentElement.insertBefore(treeBar, header.nextSibling);
+      } else {
+        mainEl.insertBefore(treeBar, mainEl.firstChild);
+      }
+    }
+
+    let tipBox = document.getElementById('missionChapterTipView');
+    if (!tipBox) {
+      tipBox = document.createElement('section');
+      tipBox.id = 'missionChapterTipView';
+      tipBox.style.cssText =
+        'display:none;max-width:1152px;margin:14px auto 44px;padding:16px;' +
+        'border-radius:18px;border:1px solid rgba(251,191,36,0.3);' +
+        'background:rgba(15,23,42,0.92);';
+      mainEl.appendChild(tipBox);
+    }
+
+    function paintSubTreeButtons(activeKey) {
+      treeBar.querySelectorAll('[data-subtree-key]').forEach(btn => {
+        const on = btn.dataset.subtreeKey === activeKey;
+        btn.style.borderColor = on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)';
+        btn.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)';
+        btn.style.color = on ? '#67e8f9' : '#e2e8f0';
+      });
+    }
+
+    function selectSubTree(key) {
+      paintSubTreeButtons(key);
+      treeBar.style.display = 'flex';
+      document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
+      const statusSec = document.querySelector('main > section');
+      if (statusSec) statusSec.style.display = 'none';
+      const fPanel = document.getElementById('farmingHubPanel');
+      if (fPanel) fPanel.style.display = 'none';
+      ['extraTipPanel-ch3', 'extraTipPanel-ch4', 'extraTipPanel-ch5', 'ch2To5AutoGuideBox'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+
+      if (key === 'all') {
+        tipBox.style.display = 'none';
+        mPanel.style.display = 'block';
+        if (typeof renderMissionPanel === 'function') renderMissionPanel();
+      } else {
+        mPanel.style.display = 'none';
+        const info = CHAPTER_TIPS_DATA[key];
+        if (info) {
+          const lis = info.points.map(p => '<li style="margin-top:6px;">' + p + '</li>').join('');
+          tipBox.innerHTML =
+            '<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;">' + info.badge + '</div>' +
+            '<h2 style="margin:4px 0 0;font-size:17px;font-weight:900;color:#ffffff;">' + info.title + '</h2>' +
+            '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);font-size:12px;color:#fda4af;font-weight:700;">' +
+              '💾 ' + info.saveWarn +
+            '</div>' +
+            '<ul style="margin:10px 0 0 18px;padding:0;font-size:12.5px;color:#e2e8f0;line-height:1.55;">' + lis + '</ul>';
+        }
+        tipBox.style.display = 'block';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (!mBtn.dataset.subtreeBound) {
+      mBtn.dataset.subtreeBound = '1';
+      mBtn.addEventListener('click', function () {
+        setTimeout(() => selectSubTree('all'), 30);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn, #goHomeBtn, #farmingHubTabBtn, [id^="extraTipTabBtn-"]').forEach(el => {
+      if (el.dataset.subtreeHideBound) return;
+      el.dataset.subtreeHideBound = '1';
+      el.addEventListener('click', function () {
+        if (treeBar) treeBar.style.display = 'none';
+        if (tipBox) tipBox.style.display = 'none';
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(ensureSubTreeUi, 180));
+  } else {
+    setTimeout(ensureSubTreeUi, 180);
+  }
+  window.addEventListener('load', () => setTimeout(ensureSubTreeUi, 400));
+})();
+/* === MISSION_SUBTREE_MENU_END === */
+</script>
 </body>
 </html>
