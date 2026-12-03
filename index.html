@@ -1273,7 +1273,7 @@
     btn.type = 'button';
     btn.textContent = '📖 챕터별 미션';
     btn.style.cssText = 'padding:8px 12px;border-radius:12px;border:1px solid rgba(34,211,238,0.35);background:rgba(34,211,238,0.1);color:#67e8f9;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;';
-    if (existingTab && existingTab.nextSibling) { tabBar.insertBefore(btn, existingTab.nextSibling); } else { tabBar.appendChild(btn); }
+    const targetIdx = 2; const children = Array.from(tabBar.children); if (children[targetIdx]) { tabBar.insertBefore(btn, children[targetIdx]); } else { const targetIdx = 2; const children = Array.from(tabBar.children); if (children[targetIdx]) { tabBar.insertBefore(btn, children[targetIdx]); } else { tabBar.appendChild(btn); } }
 
     const panel = document.createElement('section');
     panel.id = 'missionGuidePanel';
@@ -1527,7 +1527,7 @@
     btn.type = 'button';
     btn.textContent = '🎒 통합 파밍·히든';
     btn.style.cssText = 'padding:8px 12px;border-radius:12px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.12);color:#6ee7b7;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;';
-    tabBar.appendChild(btn);
+    const targetIdx = 2; const children = Array.from(tabBar.children); if (children[targetIdx]) { tabBar.insertBefore(btn, children[targetIdx]); } else { tabBar.appendChild(btn); }
 
     const panel = document.createElement('section');
     panel.id = 'farmingHubPanel';
@@ -1681,5 +1681,43 @@
   /* === CH2_5_CHECK_TIPS_END === */
 </script>
 
+
+<script>
+/* === TAB_ORDER_FIX_START === */
+(function () {
+  const DESIRED_TABS = ["오늘의 뉴스","통합 파밍·히든","챕터별 미션","챕터 1 체크","전술 지도","전설 무기 18","금고 & 수집","GTABase·Odelun 도감","챕터 2 & 팁"];
+
+  function applyDesiredTabOrder() {
+    const candidates = Array.from(document.querySelectorAll('button, [role="tab"]'));
+    const tabButtons = candidates.filter(el => {
+      const txt = (el.textContent || '').replace(/s+/g, ' ').trim();
+      return DESIRED_TABS.some(name => txt.indexOf(name) !== -1);
+    });
+    if (tabButtons.length < 2) return;
+
+    const bar = tabButtons[0].parentElement;
+    if (!bar) return;
+
+    const ordered = [];
+    DESIRED_TABS.forEach(name => {
+      const found = tabButtons.find(btn => {
+        const txt = (btn.textContent || '').replace(/s+/g, ' ').trim();
+        return txt.indexOf(name) !== -1 && ordered.indexOf(btn) === -1;
+      });
+      if (found) ordered.push(found);
+    });
+
+    ordered.forEach(btn => bar.appendChild(btn));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(applyDesiredTabOrder, 80));
+  } else {
+    setTimeout(applyDesiredTabOrder, 80);
+  }
+  window.addEventListener('load', () => setTimeout(applyDesiredTabOrder, 160));
+})();
+/* === TAB_ORDER_FIX_END === */
+</script>
 </body>
 </html>
