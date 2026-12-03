@@ -454,7 +454,7 @@
         <p class="mt-1 text-xs text-slate-400">획득 후 집 또는 옷가게 탈의실 액세서리에서 착용 가능하며 제이슨/루시아 전용이 구분됩니다.</p>
         <div class="mt-3 grid gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
           <div class="rounded-xl border border-white/10 bg-[#0b101f] p-3"><strong class="text-white">1. 금 다이아 롤렉스 (제이슨)</strong><p class="mt-1 text-slate-400">바이스 시티 서쪽 총포상 옆집 로봇 <strong class="text-amber-300">R2→R1</strong> 상호작용 (+$1,400 물품)</p></div>
-          <div class="rounded-xl border border-white/10 bg-[#0b101f] p-3"><strong class="text-white">2. 올블랙 AP</strong><p class="mt-1 text-slate-400">공항 중앙 터미널 2·3 왼쪽 분실물 센터 데스크</p></div>
+          <div class="rounded-xl border border-white/10 bg-[#0b101f] p-3"><div class="flex items-center justify-between gap-1"><strong class="text-white">2. 올블랙 AP</strong><a href="https://www.youtube.com/watch?v=yD_I4owPQBc" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-cyan-300 underline">쇼츠 ↗</a></div><p class="mt-1 text-slate-400">VCIA 공항 E3 진입 → 좌회전 Lost &amp; Found 데스크 · 차 탈취 후 오른쪽 점프대 탈출</p></div>
           <div class="rounded-xl border border-white/10 bg-[#0b101f] p-3"><strong class="text-white">3. 파텍 노틸러스 (제이슨)</strong><p class="mt-1 text-slate-400">서쪽 카프리(Capri) 집 침실 (노박 로랑 아르고너트)</p></div>
           <div class="rounded-xl border border-white/10 bg-[#0b101f] p-3"><strong class="text-white">4. 풀 다이아 시계 (루시아)</strong><p class="mt-1 text-slate-400">햄릿 동쪽 섬 저택 차 밟고 지붕 → 반대쪽 발코니</p></div>
           <div class="rounded-xl border border-white/10 bg-[#0b101f] p-3"><strong class="text-white">5. 롤렉스 데이데이트</strong><p class="mt-1 text-slate-400">바이스 시티 동쪽 위 십자가 섬 2층 TV 선반 (+금고 $500)</p></div>
@@ -494,6 +494,19 @@
     const STORAGE_KEY = 'gta6_master_guide_v7';
 
     const NEWS_DATA = [
+      {
+        id: 'n0_1203',
+        badge: '12/03 신규 공략',
+        date: '2026-12-03 15:00 업데이트',
+        title: '교도소 비밀 터널(Kalinga .50)·유탄발사기 GLR40 & 올블랙 AP 상세 루트 (v13)',
+        summary: '아가릿TV의 공항 올블랙 AP 쇼츠(12/02)와 IGN·RetroBroker의 12/03 신규 공략(고유 유탄발사기, 교도소 북쪽 헛간 탈출 터널, 챕터 3 탱크 벙커 코드)을 반영했습니다.',
+        points: [
+          '올블랙 AP 시계 상세 루트: VCIA 공항 중앙 터미널 E3 진입 후 좌회전해 Lost & Found 데스크에서 회수, 차량 탈취 후 오른쪽 점프대로 탈출합니다. (출처: 아가릿TV https://www.youtube.com/watch?v=yD_I4owPQBc)',
+          '유일한 고유 유탄발사기 Deever Tech GLR40(6발)은 테퀘스타 Sunrise Motel 안뜰 차고(남쪽 진입, 휴지 뒤)에서, 고유 권총 Convict Kalinga .50은 교도소 북쪽 붉은 헛간(단독 접근 필수) 지하 터널에서 획득합니다. (출처: IGN https://www.ign.com/wikis/gta-6/Launchers · RetroBroker https://retrobroker.com/en-US/us/blog/gta-6-hauners-ridgway-tank-unlock-guide)',
+          '고유 무기 변형(127종)은 노란색 아이콘으로 표시되며 한 번 획득 시 제이슨·루시아 모두 공유됩니다. (출처: IGN https://www.ign.com/wikis/gta-6/Unique_Weapon_Variants)'
+        ],
+        sourceNote: '출처: 아가릿TV · IGN · RetroBroker · 2026-12-03 15:00 반영'
+      },
       {
         id: 'n0_1202',
         badge: '12/02 신규 공략',
@@ -601,7 +614,9 @@
       { id: 'wp15', name: '채석장 전설 중기관총 (w14)', loc: 'NW Quarry 최하단', note: '고화력 제압 무기' },
       { id: 'wp16', name: '포트 겔혼 전설 샷건 (w15)', loc: 'Port Gellhorn 폐선박', note: '8단계 파밍 종점 인근' },
       { id: 'wp17', name: '발세로 전설 리볼버 (w16)', loc: 'Balsero 목장 헛간', note: '높은 단발 대미지' },
-      { id: 'wp18', name: '햄릿 전설 기관단총 (w17)', loc: 'Hamlet 지하 창고', note: '17종 섬 한 바퀴 완주' }
+      { id: 'wp18', name: '햄릿 전설 기관단총 (w17)', loc: 'Hamlet 지하 창고', note: '17종 섬 한 바퀴 완주' },
+      { id: 'wp19', name: 'Deever Tech GLR40 (유탄발사기)', loc: 'Vice-Dale 테퀘스타 Sunrise Motel 안뜰 차고', note: 'IGN 12/03 · 유일한 고유 회전식 유탄발사기(6발), 남쪽 진입 휴지 뒤' },
+      { id: 'wp20', name: 'Fairview Convict Kalinga .50', loc: '레오니다 교도소 북쪽 붉은 헛간 지하 터널', note: 'RetroBroker 12/03 · 제이슨/루시아 단독 접근 필수 · 레드닷·손전등 기본' }
     ];
 
     const SAFES_LIST = [
@@ -634,7 +649,10 @@
       { title: 'The Thirsty Wolf 바이커 아지트', code: '1982', loc: 'Final Chapter 클럽하우스 현금 금고' },
       { title: '스토리 미션 Lab Fees (Artist Village)', code: '0420 / 7700', loc: '문스톤 부티크 뒷방 0420 · Brian 보관소 7700' },
       { title: 'Yasmani 보석상 3곳 고정 코드', code: '6815 / 1680 / 0104', loc: 'Richardson(6815) · Casa de Empeño(1680) · Donovan(0104)' },
-      { title: '라 카스카라 모텔 (Port Gellhorn)', code: '6969', loc: '해안 폐모텔 최상층 · 브룩스 보트웍스 벽 지도' }
+      { title: '라 카스카라 모텔 (Port Gellhorn)', code: '6969', loc: '해안 폐모텔 최상층 · 브룩스 보트웍스 벽 지도' },
+      { title: "Anthony's Auto Repair 차고 (Frogwater)", code: '120113', loc: '교도소 북쪽 붉은 헛간 침수 터널 단서 · Emancipator Stallion (RetroBroker)' },
+      { title: 'Sharktooth Island 벙커 #1 & 금고 (Ch.3)', code: '010317 / 2975', loc: 'President Russo 퀘스트 · Russo 1922 권총 (RetroBroker)' },
+      { title: 'Big Pine 나무 키패드 벙커 #2 (Ch.3)', code: '085355', loc: 'Cold War 556 + Hauners Ridgway 탱크 해금 (RetroBroker)' }
     ];
 
     const BOOKS_LIST = [
@@ -661,7 +679,9 @@
       { title: '켈리 카운티 명상 포인트 3곳', tag: '치유 · 스탯', desc: '3곳 순회 시 집중력 게이지 회복 효율 상승 및 전설 무기 w13 연계.' },
       { title: '플로리다 맨 라디오 생방송 사건', tag: '이벤트 · 랜덤', desc: '특정 주유소·도로변 기행 이벤트를 목격하면 라디오 뉴스에 즉시 보도됨.' },
       { title: '불탄 제이슨 집 마룻바닥 비밀 공간', tag: '챕터 2 · 자산', desc: '챕터 2 진입 후 복귀 시 마룻바닥 아래 비상금 $5,000 별도 회수 가능.' },
-      { title: '악어 농장 탈출 이벤트', tag: 'Odelun · 야생', desc: '암브로시아 외곽 농장 울타리 파손 시 도심까지 악어가 출몰하는 돌발 이벤트.' }
+      { title: '악어 농장 탈출 이벤트', tag: 'Odelun · 야생', desc: '암브로시아 외곽 농장 울타리 파손 시 도심까지 악어가 출몰하는 돌발 이벤트.' },
+      { title: '교도소 북쪽 붉은 헛간 탈출 터널 & Emancipator Stallion', tag: 'RetroBroker 12/03 · 비밀', desc: '단독 캐릭터로 헛간 옆문 진입 → 침수 터널서 Kalinga .50 및 코드 120113 획득 → 해치 판자 사격 탈출 후 Frogwater 차고 해금.' },
+      { title: '고유 무기 변형(127종) 공유 규칙 & Vaccerine 카드', tag: 'IGN 12/03 · 수집', desc: '노란 아이콘 고유 무기는 커스텀 불가 대신 제이슨·루시아 자동 공유. 카프리 미용실 뒤 노란 지붕에서 Ed Universe 카드(Vaccerine - Orange) 획득.' }
     ];
 
     let state = {
