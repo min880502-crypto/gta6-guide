@@ -155,7 +155,7 @@
       <nav id="mainTabs" class="tab-scroll mt-3.5 flex gap-2 overflow-x-auto pb-1">
         <button data-tab="news" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">📰 오늘의 뉴스</button>
         <button data-tab="map" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🗺️ 전술 지도</button>
-        <button data-tab="ch1" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">✅ 챕터 1 체크</button>
+        <button data-tab="ch1" class="tab-btn hidden" style="display:none;">✅ 챕터 1 체크</button>
         <button data-tab="weapons" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🔫 전설 무기 18</button>
         <button data-tab="safes" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🔐 금고 & 수집</button>
         <button data-tab="codex" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">📚 GTABase·Odelun 도감</button>
@@ -2124,6 +2124,316 @@
   window.addEventListener('load', () => setTimeout(wireMasterSubTree, 700));
 })();
 /* === MASTER_SUBTREE_CLEAN_FIX_END === */
+</script>
+
+<script>
+/* === SUBTREE_CHECKS_TIPS_MISSIONS_START === */
+(function () {
+  const PROG_KEY = 'gta6_mission_progress_v1';
+  const LEGACY_KEY = 'gta6_master_guide_v7';
+  const BUNDLE = {"ch1":{"badge":"CHAPTER 1 · JUST LIKE PARADISE","title":"챕터 1 · 「살림 마련」(아기 침대 조립) & 팁·체크","saveWarn":"메인 미션 「관광사기(Tourist Trap)」 진입 전 별도 슬롯 수동 저장 필수","checks":[{"id":"chk_save","label":"관광사기(Tourist Trap) 시작 전 수동 저장 슬롯 분리 완료","useLegacy":true},{"id":"chk_buckme","label":"BuckMe 가족 저축 계좌에 이월 한도 $5,000 입금 완료","useLegacy":true},{"id":"chk_books","label":"제이슨 집 안팎 기간 한정 서적/잡지 5권 모두 회수 완료","useLegacy":true},{"id":"chk_shirley","label":"기간 한정 서브 퀘스트(셜리 퀘스트·Clock Out·분실 약물 등) 정리","useLegacy":true},{"id":"chk_weapons","label":"챕터 1 전설 무기(도니 H&L .38·보트/습지 무기 등) 회수 완료","useLegacy":true},{"id":"chk_no_car_waste","label":"제이슨 차량 과도한 개조 지출 자제 (이월 불가)","useLegacy":true}],"tips":["아기 침대 조립 및 방 안팎 상호작용 완료 후 집 안팎 서적 5권(침대 옆·거실 2곳·창고·뒷데크 아령 옆)을 챙기세요.","Down to Earth 다음 날 아침 주방 대화 → 발코니 명상 트로피, Day Release 후 오후 4시 전 Clock Out 전화 확인이 중요합니다.","게 연구소($10,000 마킹 지폐 가방)는 Swamped 이전에 도니 공구 상자에 넣어 환전하고, Don Gone 차량 파괴 전 트렁크 전설 권총(.38)과 욕실 선글라스를 회수하세요."]},"ch2":{"badge":"CHAPTER 2 · PARADISE LOST","title":"챕터 2 · 포트 겔혼 루트, PS5 단축키 & 팁·체크","saveWarn":"실종자 사건 소프트락 주의 및 미션 #18 Checking Out(바이스 시티 이동) 전 별도 슬롯 수동 저장 권장","checks":[{"id":"ch2_chk_coffee","label":"Coffee Break 완료로 제이슨·루시아 자유 전환 해금 확인"},{"id":"ch2_chk_floor","label":"불탄 제이슨 집 마룻바닥 재방문으로 $5,000 비상금 회수"},{"id":"ch2_chk_bug_save","label":"실종자 사건 진행 전 별도 수동 저장 슬롯 확보"},{"id":"ch2_chk_kelly","label":"Kelly County 명상 포인트 3곳 & 포트 겔혼 한정 활동 정리"},{"id":"ch2_chk_watches","label":"무료 명품 시계 7종(롤렉스·AP·노틸러스·데이토나 등) 위치 확인 및 착용"}],"tips":["⚠️ 실종자 사건 소프트락 주의: 단서 조사 순서가 꼬이지 않도록 진입 전 수동 저장을 분리하세요.","🎮 PS5 Slim 단축키: 좀빅스(체력) L1+□ / 방탄복 L1+R3 / 시동 유지 하차 △ 두 번 / 포커스 모드 L3+R3(초록=현금, 보라=마약, 금색=보석, 노랑=수집·무기).","⌚ 무료 명품 시계 7종: 금 다이아 롤렉스(서쪽 총포상 옆 로봇 R2→R1), 올블랙 AP(공항 분실물 센터), 파텍 노틸러스(카프리 침실), 풀 다이아 시계(햄릿 동쪽 섬 지붕·발코니), 롤렉스 데이데이트(십자가 섬 2층), AP 로열 오크·무지개 데이토나(인접 저택 2층)."]},"ch3":{"badge":"CHAPTER 3 · BAYSIDE & VICE CITY","title":"챕터 3 · 바이스 시티 거점, 한정 회수 & 팁·체크","saveWarn":"미션 #30 The Cartel Heist 및 챕터 4 Ocean Beach 진입 전 별도 슬롯 수동 저장 필수","checks":[{"id":"ch3_chk_vanessa","label":"바네사 아파트 단서(Muffins·Queen·15) 확인 후 La Perle 차고(92665) Growler 회수"},{"id":"ch3_chk_bricked","label":"Bricked Up/거래 동선에서 테이블 끝 빨간 가방($3,500) 회수 및 차고 밖 주차"},{"id":"ch3_chk_monty","label":"미션 #24 The Missing Link 중 몬티의 1992년형 피스톨 회수"},{"id":"ch3_chk_safe_skill","label":"미션 #25 Safe Word 연습 금고 특수 권총 확인 및 금고 따기 해금"},{"id":"ch3_chk_heist_save","label":"미션 #30 The Cartel Heist 진입 전 탄약·방탄복 보급 및 수동 저장"}],"tips":["챕터 4 Ocean Beach 진입 전에 바네사 Growler 회수와 Dubious Provenance의 Halifax 관련 연락·정리를 마치는 편이 좋습니다.","The Cartel Heist 진입 전 방탄복과 탄약을 꽉 채우고 별도 저장 슬롯을 남겨두세요."]},"ch4":{"badge":"CHAPTER 4 · OCEAN BEACH & VCIA","title":"챕터 4 · 오션 비치 거점, 한정 의뢰·무기 & 팁·체크","saveWarn":"Power Play / VCIA Takedown / Sunset·Starting From Zero 진입 전 별도 슬롯 수동 저장 필수","checks":[{"id":"ch4_chk_felipe","label":"Power Play 시작 전 Bad Driver!(Find Felipe) 완료 및 분기 처리"},{"id":"ch4_chk_shayna","label":"Shayna 픽업(This Is a Free Call From...) 모래시계 만료 전 루시아로 진행"},{"id":"ch4_chk_lmg6","label":"VCIA Takedown 막바지 추락 트럭 인근에서 Francisco's LMG 6 회수"},{"id":"ch4_chk_buckme_freeze","label":"Sunset 진입 전 BuckMe 자금 확인(이후 구간 계좌 동결 주의) 및 수동 저장"},{"id":"ch4_chk_zero_save","label":"미션 #26 Starting From Zero 시작 전 별도 슬롯 수동 저장"}],"tips":["VCIA Takedown 막바지 차량 탑승 전에 고속도로 아래 추락 트럭 인근 Francisco's LMG 6을 먼저 챙기세요.","Starting From Zero ~ Operation Savage Glory 구간 중 BuckMe 계좌 동결이 발생하므로 Sunset 전에 자금 계획을 점검하세요."]},"ch5":{"badge":"CHAPTER 5 · FINALE & ENDINGS","title":"챕터 5 · 최종장 분기, 저장 슬롯 & 팁·체크","saveWarn":"미션 리플레이 불가 · Protective Custody / Meet Abe 전과 The End of the Road 전 별도 슬롯 수동 저장 필수","checks":[{"id":"ch5_chk_vc_baby","label":"미션 #3 VC Baby 선택지(마티아 요청 수락/거절) 전 저장 확인"},{"id":"ch5_chk_honest_abe","label":"미션 #6 Honest Abe 거래 조건 확인 전 당좌 잔고·가족 저축·장비 점검"},{"id":"ch5_chk_custody_save","label":"미션 #7 Protective Custody 수락 전 별도 슬롯 수동 저장"},{"id":"ch5_chk_ending_save","label":"미션 #8 The End of the Road 전 저장 확인 (엔딩 후 자유 탐색 복귀 가능)"}],"tips":["GTA 6는 미션 재시작(리플레이) 기능이 없으므로 최종장 분기마다 저장 슬롯을 분리해 두는 것이 안전합니다.","Protective Custody는 아베의 전화로 시작되므로 자유 탐색이 더 필요할 때는 서두르지 않고 정비한 뒤 진행하세요."]}};
+
+  function getMissionProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function setMissionProg(map) {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function getLegacyState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{}');
+      return Object.assign({ checks: {}, weapons: {}, buckme: 0, farm: 0 }, raw);
+    } catch (e) {
+      return { checks: {}, weapons: {}, buckme: 0, farm: 0 };
+    }
+  }
+  function setLegacyChecks(checks) {
+    const cur = getLegacyState();
+    cur.checks = checks;
+    try { localStorage.setItem(LEGACY_KEY, JSON.stringify(cur)); } catch (e) {}
+    if (typeof state === 'object' && state) {
+      state.checks = checks;
+      if (typeof updateCounters === 'function') updateCounters();
+      if (typeof renderChecklistsAndLists === 'function') renderChecklistsAndLists();
+    }
+  }
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+  function enc(s) { return encodeURIComponent(s || ''); }
+
+  function ensureSubTreeDom() {
+    const mBtn = document.getElementById('missionTabBtn');
+    const mPanel = document.getElementById('missionGuidePanel');
+    const mainEl = document.querySelector('main') || document.body;
+    if (!mBtn || !mPanel || !mainEl) return null;
+
+    let treeBar = document.getElementById('missionSubTreeBar');
+    if (!treeBar) {
+      treeBar = document.createElement('div');
+      treeBar.id = 'missionSubTreeBar';
+      treeBar.style.cssText =
+        'display:none;max-width:1152px;margin:10px auto 0;padding:8px 12px;' +
+        'border-radius:14px;border:1px solid rgba(34,211,238,0.28);' +
+        'background:rgba(10,15,28,0.92);gap:6px;flex-wrap:wrap;align-items:center;';
+
+      const defs = [
+        { key: 'all', label: '📋 전체 미션(기존)' },
+        { key: 'ch1', label: '✅ 챕터 1 & 팁·체크' },
+        { key: 'ch2', label: '⚡ 챕터 2 & 팁·체크' },
+        { key: 'ch3', label: '⚡ 챕터 3 & 팁·체크' },
+        { key: 'ch4', label: '⚡ 챕터 4 & 팁·체크' },
+        { key: 'ch5', label: '⚡ 챕터 5 & 팁·체크' }
+      ];
+
+      defs.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.subtreeKey = d.key;
+        b.textContent = d.label;
+        b.style.cssText =
+          'padding:6px 11px;border-radius:10px;font-size:11.5px;font-weight:800;' +
+          'cursor:pointer;white-space:nowrap;border:1px solid rgba(255,255,255,0.14);' +
+          'background:rgba(255,255,255,0.05);color:#e2e8f0;';
+        treeBar.appendChild(b);
+      });
+
+      const header = document.querySelector('header');
+      if (header && header.parentElement) {
+        header.parentElement.insertBefore(treeBar, header.nextSibling);
+      } else {
+        mainEl.insertBefore(treeBar, mainEl.firstChild);
+      }
+    }
+
+    let viewBox = document.getElementById('missionChapterTipView');
+    if (!viewBox) {
+      viewBox = document.createElement('section');
+      viewBox.id = 'missionChapterTipView';
+      viewBox.style.cssText =
+        'display:none;max-width:1152px;margin:14px auto 44px;padding:16px;' +
+        'border-radius:18px;border:1px solid rgba(251,191,36,0.3);' +
+        'background:rgba(15,23,42,0.92);';
+      mainEl.appendChild(viewBox);
+    }
+
+    return { mBtn, mPanel, treeBar, viewBox };
+  }
+
+  function paintButtons(treeBar, activeKey) {
+    if (!treeBar) return;
+    treeBar.querySelectorAll('[data-subtree-key]').forEach(b => {
+      const on = b.dataset.subtreeKey === activeKey;
+      b.style.borderColor = on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)';
+      b.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)';
+      b.style.color = on ? '#67e8f9' : '#e2e8f0';
+    });
+  }
+
+  function openAllMissions(ctx) {
+    paintButtons(ctx.treeBar, 'all');
+    ctx.treeBar.style.display = 'flex';
+    document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
+    const statusSec = document.querySelector('main > section');
+    if (statusSec) statusSec.style.display = 'none';
+    const fPanel = document.getElementById('farmingHubPanel');
+    if (fPanel) fPanel.style.display = 'none';
+    ctx.viewBox.style.display = 'none';
+    ctx.mPanel.style.display = 'block';
+    if (typeof renderMissionPanel === 'function') renderMissionPanel();
+  }
+
+  function openChapterSubView(ctx, chKey) {
+    paintButtons(ctx.treeBar, chKey);
+    ctx.treeBar.style.display = 'flex';
+    document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
+    const statusSec = document.querySelector('main > section');
+    if (statusSec) statusSec.style.display = 'none';
+    const fPanel = document.getElementById('farmingHubPanel');
+    if (fPanel) fPanel.style.display = 'none';
+    ctx.mPanel.style.display = 'none';
+
+    const info = BUNDLE[chKey];
+    const chNum = Number(String(chKey || '').replace('ch', ''));
+    const chObj = (typeof MISSION_CHAPTERS !== 'undefined' && Array.isArray(MISSION_CHAPTERS))
+      ? MISSION_CHAPTERS.find(c => Number(c.chapterNum) === chNum)
+      : null;
+
+    const mProg = getMissionProg();
+    const leg = getLegacyState();
+
+    // 1. 해당 챕터 체크리스트 렌더링
+    const checks = (info && info.checks) ? info.checks : [];
+    const chkDone = checks.filter(item => item.useLegacy ? !!leg.checks[item.id] : !!mProg[item.id]).length;
+    const checksHtml = checks.map(item => {
+      const isChecked = item.useLegacy ? !!leg.checks[item.id] : !!mProg[item.id];
+      return (
+        '<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid ' +
+        (isChecked ? 'rgba(16,185,129,0.35)' : 'rgba(255,255,255,0.09)') +
+        ';background:' + (isChecked ? 'rgba(16,185,129,0.08)' : 'rgba(2,6,23,0.72)') + ';cursor:pointer;margin-top:6px;">' +
+          '<input type="checkbox" data-ch-chk-id="' + esc(item.id) + '" data-ch-chk-leg="' + (item.useLegacy ? '1' : '0') + '" ' +
+          (isChecked ? 'checked' : '') + ' style="margin-top:2px;width:16px;height:16px;accent-color:#10b981;">' +
+          '<span style="font-size:12px;font-weight:700;color:' + (isChecked ? '#86efac' : '#f1f5f9') + ';' +
+          (isChecked ? 'text-decoration:line-through;opacity:0.8;' : '') + '">' + esc(item.label) + '</span>' +
+        '</label>'
+      );
+    }).join('');
+
+    const checkBoxHtml =
+      '<div style="margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(16,185,129,0.25);background:rgba(15,23,42,0.85);">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<div style="font-size:13px;font-weight:900;color:#6ee7b7;">✅ 챕터 ' + chNum + ' 필수 체크리스트</div>' +
+          '<span style="font-size:11px;font-weight:800;color:#6ee7b7;">체크 ' + chkDone + ' / ' + checks.length + '</span>' +
+        '</div>' +
+        checksHtml +
+      '</div>';
+
+    // 2. 해당 챕터 팁 렌더링
+    const tipLis = (info && info.tips ? info.tips : []).map(t => '<li style="margin-top:5px;">' + esc(t) + '</li>').join('');
+    const tipBoxHtml =
+      '<div style="margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(34,211,238,0.22);background:rgba(2,6,23,0.72);">' +
+        '<div style="font-size:13px;font-weight:800;color:#67e8f9;">💡 챕터 ' + chNum + ' 핵심 팁 & 주의사항</div>' +
+        '<ul style="margin:7px 0 0 18px;padding:0;font-size:12px;color:#e2e8f0;line-height:1.55;">' + tipLis + '</ul>' +
+      '</div>';
+
+    // 3. 해당 챕터 미션 목록 렌더링
+    let missionsHtml = '';
+    if (chObj) {
+      const mList = (chObj.missions || []).slice().sort((a, b) => (a.num || 999) - (b.num || 999));
+      const mDone = mList.filter(m => mProg[m.id]).length;
+      const cards = mList.map(m => {
+        const checked = !!mProg[m.id];
+        const badges = [
+          m.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
+          m.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장 필수</span>' : ''
+        ].filter(Boolean).join(' ');
+
+        const qKey = m.enTitle || m.title;
+        const ytHref = m.yt || ('https://www.youtube.com/results?search_query=' + enc('GTA 6 ' + qKey + ' walkthrough 공략'));
+        const koHref = 'https://www.google.com/search?q=' + enc('GTA 6 ' + qKey + ' 공략');
+
+        return (
+          '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' +
+          (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.78)') + ';">' +
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
+              '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">' +
+                '<input type="checkbox" data-sub-mchk="' + esc(m.id) + '" ' + (checked ? 'checked' : '') +
+                ' style="margin-top:3px;width:16px;height:16px;accent-color:#22d3ee;">' +
+                '<div>' +
+                  '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' +
+                  (checked ? 'text-decoration:line-through;' : '') + '">#' + m.num + ' · ' + esc(m.title) + '</div>' +
+                  (m.enTitle && m.enTitle !== m.title ? '<div style="font-size:11px;color:#94a3b8;">' + esc(m.enTitle) + '</div>' : '') +
+                '</div>' +
+              '</label>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;">' + badges + '</div>' +
+            '</div>' +
+            (m.summary ? '<p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">' + esc(m.summary) + '</p>' : '') +
+            (m.tips ? '<div style="margin-top:6px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + esc(m.tips) + '</div>' : '') +
+            '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
+              '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
+              '<a href="' + koHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#bae6fd;font-size:10px;font-weight:700;text-decoration:none;">🔍 한글 검색 ↗</a>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      missionsHtml =
+        '<div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+            '<div style="font-size:14px;font-weight:900;color:#ffffff;">📋 ' + esc(chObj.title) + ' 미션 목록</div>' +
+            '<span style="font-size:11px;font-weight:800;color:#67e8f9;">완료 ' + mDone + ' / ' + mList.length + '</span>' +
+          '</div>' +
+          cards +
+        '</div>';
+    }
+
+    ctx.viewBox.innerHTML =
+      '<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;">' + esc(info ? info.badge : '') + '</div>' +
+      '<h2 style="margin:4px 0 0;font-size:17px;font-weight:900;color:#ffffff;">' + esc(info ? info.title : ('챕터 ' + chNum)) + '</h2>' +
+      (info && info.saveWarn
+        ? '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);font-size:12px;color:#fda4af;font-weight:700;">💾 ' + esc(info.saveWarn) + '</div>'
+        : '') +
+      checkBoxHtml +
+      tipBoxHtml +
+      missionsHtml;
+
+    ctx.viewBox.style.display = 'block';
+
+    // 체크리스트 이벤트 바인딩
+    ctx.viewBox.querySelectorAll('[data-ch-chk-id]').forEach(cb => {
+      cb.addEventListener('change', function () {
+        const id = this.dataset.chChkId;
+        const isLeg = this.dataset.chChkLeg === '1';
+        if (isLeg) {
+          const cur = getLegacyState();
+          cur.checks[id] = this.checked;
+          setLegacyChecks(cur.checks);
+        } else {
+          const p = getMissionProg();
+          p[id] = this.checked;
+          setMissionProg(p);
+        }
+        openChapterSubView(ctx, chKey);
+      });
+    });
+
+    // 미션 체크박스 양방향 이벤트 바인딩
+    ctx.viewBox.querySelectorAll('[data-sub-mchk]').forEach(cb => {
+      cb.addEventListener('change', function () {
+        const p = getMissionProg();
+        p[this.dataset.subMchk] = this.checked;
+        setMissionProg(p);
+        openChapterSubView(ctx, chKey);
+        if (typeof renderMissionListOnly === 'function') renderMissionListOnly();
+      });
+    });
+  }
+
+  function initSubTree() {
+    const ctx = ensureSubTreeDom();
+    if (!ctx) return;
+
+    if (!ctx.mBtn.dataset.sub2Bound) {
+      ctx.mBtn.dataset.sub2Bound = '1';
+      ctx.mBtn.addEventListener('click', function () {
+        setTimeout(() => openAllMissions(ctx), 30);
+      });
+    }
+
+    ctx.treeBar.querySelectorAll('[data-subtree-key]').forEach(btn => {
+      if (btn.dataset.sub2BtnBound) return;
+      btn.dataset.sub2BtnBound = '1';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const key = this.dataset.subtreeKey;
+        if (key === 'all') openAllMissions(ctx);
+        else if (key && key.indexOf('ch') === 0) openChapterSubView(ctx, key);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, true);
+    });
+
+    document.querySelectorAll('.tab-btn, #goHomeBtn, #farmingHubTabBtn').forEach(el => {
+      if (el.dataset.sub2HideBound) return;
+      el.dataset.sub2HideBound = '1';
+      el.addEventListener('click', function () {
+        ctx.treeBar.style.display = 'none';
+        ctx.viewBox.style.display = 'none';
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initSubTree, 260));
+  } else {
+    setTimeout(initSubTree, 260);
+  }
+  window.addEventListener('load', () => setTimeout(initSubTree, 520));
+})();
+/* === SUBTREE_CHECKS_TIPS_MISSIONS_END === */
 </script>
 </body>
 </html>
