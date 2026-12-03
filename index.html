@@ -1928,447 +1928,19 @@
 /* === UI_SYNC_CLEAN_END === */
 </script>
 
-<script>
-/* === CH3_5_TIP_TABS_START === */
-(function () {
-  const EXTRA_TABS = [
-    {
-      id: 'ch3',
-      label: '⚡ 챕터 3 & 팁',
-      badge: 'CHAPTER 3 · VICE CITY',
-      title: '챕터 3 · 바이스 시티 진입 & 금고·습격 핵심 팁',
-      savePoint: 'The Cartel Heist (챕터 3 대형 습격)',
-      bullets: [
-        '바이스 시티 진입 및 드레콴·부비·라울 연계 임무 진행',
-        '미션 #24 The Missing Link 중 몬티의 1992년형 피스톨(기간 한정 전설 권총) 회수',
-        '미션 #25 Safe Word 완료로 루시아 금고 따기 기술 해금 후 일반 금고 파밍 확장',
-        '미션 #30 The Cartel Heist 진입 전 탄약·방탄복 최대 보급 및 별도 슬롯 수동 저장'
-      ]
-    },
-    {
-      id: 'ch4',
-      label: '⚡ 챕터 4 & 팁',
-      badge: 'CHAPTER 4 · OCEAN BEACH',
-      title: '챕터 4 · 오션 비치 거점 & 대형 작전 핵심 팁',
-      savePoint: 'Starting From Zero (챕터 4 종료 Point of No Return)',
-      bullets: [
-        '오션 비치 Y 호텔 스위트 거점 이동 및 기간 한정 선택 미션 Pool Day 점검',
-        'Power Play(장갑차 강도) 및 VCIA Takedown(대형 습격) 전 장비 보급·수동 저장',
-        '미션 #26 Starting From Zero 시작 전 별도 슬롯에 수동 저장 필수'
-      ]
-    },
-    {
-      id: 'ch5',
-      label: '⚡ 챕터 5 & 팁',
-      badge: 'CHAPTER 5 · FINALE',
-      title: '챕터 5 · 최종장 분기 & 엔딩 대비 핵심 팁',
-      savePoint: 'Protective Custody (최종 Point of No Return)',
-      bullets: [
-        '미션 #3 VC Baby에서 마티아 긴급 요청 수락/거절 선택 전 저장',
-        '미션 #6 Honest Abe에서 BuckMe로 $150,000 송금 전 가족 저축·관계도·범죄 프로필 점검',
-        '미션 #7 Protective Custody 수락 전 별도 슬롯 수동 저장(자유 탐색 더 필요 시 Postpone 선택)',
-        '미션 #8 The End of the Road 완료 후에도 자유 탐색으로 복귀 가능'
-      ]
-    }
-  ];
-
-  function mountCh3To5Tabs() {
-    const mainEl = document.querySelector('main') || document.body;
-    const sampleBtn = document.querySelector('#mainTabs button, nav button, header button');
-    const tabBar = sampleBtn ? sampleBtn.parentElement : null;
-    if (!mainEl || !tabBar) return;
-
-    const panels = {};
-
-    EXTRA_TABS.forEach(cfg => {
-      const panelId = 'extraTipPanel-' + cfg.id;
-      const btnId = 'extraTipTabBtn-' + cfg.id;
-
-      let panel = document.getElementById(panelId);
-      if (!panel) {
-        panel = document.createElement('section');
-        panel.id = panelId;
-        panel.style.cssText = 'display:none;max-width:1152px;margin:16px auto 40px;padding:16px;border-radius:18px;border:1px solid rgba(251,191,36,0.28);background:rgba(15,23,42,0.9);';
-        const items = cfg.bullets.map(b => '<li style="margin-top:6px;">' + b + '</li>').join('');
-        panel.innerHTML =
-          '<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;">' + cfg.badge + '</div>' +
-          '<h2 style="margin:4px 0 0;font-size:17px;font-weight:900;color:#ffffff;">' + cfg.title + '</h2>' +
-          '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);font-size:12px;color:#fda4af;font-weight:700;">' +
-            '💾 주의 분기: ' + cfg.savePoint + ' 전 별도 수동 저장 권장' +
-          '</div>' +
-          '<ul style="margin:10px 0 0 18px;padding:0;font-size:12.5px;color:#e2e8f0;line-height:1.55;">' + items + '</ul>';
-        mainEl.appendChild(panel);
-      }
-      panels[cfg.id] = panel;
-
-      let btn = document.getElementById(btnId);
-      if (!btn) {
-        btn = document.createElement('button');
-        btn.id = btnId;
-        btn.type = 'button';
-        btn.textContent = cfg.label;
-        btn.style.cssText = 'padding:8px 12px;border-radius:12px;border:1px solid rgba(251,191,36,0.3);background:rgba(251,191,36,0.08);color:#fde68a;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;';
-        tabBar.appendChild(btn);
-      }
-
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
-        ['missionGuidePanel', 'farmingHubPanel', 'ch2To5AutoGuideBox'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.style.display = 'none';
-        });
-        Object.keys(panels).forEach(k => {
-          panels[k].style.display = (k === cfg.id) ? 'block' : 'none';
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    document.querySelectorAll('.tab-btn, #goHomeBtn, #missionTabBtn, #farmingHubTabBtn').forEach(b => {
-      b.addEventListener('click', function () {
-        Object.keys(panels).forEach(k => {
-          panels[k].style.display = 'none';
-        });
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(mountCh3To5Tabs, 150));
-  } else {
-    setTimeout(mountCh3To5Tabs, 150);
-  }
-  window.addEventListener('load', () => setTimeout(mountCh3To5Tabs, 350));
-})();
-/* === CH3_5_TIP_TABS_END === */
-</script>
 
 <script>
-/* === MISSION_SUBTREE_MENU_START === */
-(function () {
-  const CHAPTER_TIPS_DATA = {
-    ch1: {
-      badge: 'CHAPTER 1 · JUST LIKE PARADISE',
-      title: '챕터 1 · 「살림 마련」(아기 침대 조립) & 관광사기 전 핵심 팁',
-      saveWarn: '메인 미션 「관광사기(Tourist Trap)」 진입 전 별도 슬롯 수동 저장 필수',
-      points: [
-        '아기 침대 조립 및 집 안팎 상호작용(모빌·서랍장·페인트 등) + 집 안팎 기간 한정 서적 5권 회수',
-        'Down to Earth 이후 아침 주방 대화 → 발코니 명상 트로피, Day Release 이후 Clock Out(오후 4시 전 1회 전화) 확인',
-        '게 연구소($10,000 마킹 지폐 가방)는 Swamped 이전에 도니 공구 상자에 넣어 환전 후 BuckMe 가족 저축 $5,000 입금',
-        'Don Gone 차량 파괴 전 트렁크 전설 권총(도니 H&L .38)과 욕실 선글라스 회수, 제이슨 차량 과도한 개조 지출 자제'
-      ]
-    },
-    ch2: {
-      badge: 'CHAPTER 2 · PARADISE LOST',
-      title: '챕터 2 · 포트 겔혼 거점 & 자유 전환 핵심 팁',
-      saveWarn: '미션 #18 Checking Out(챕터 2 종료 / 바이스 시티 이동) 전 별도 슬롯 수동 저장 권장',
-      points: [
-        '미션 #15 Coffee Break 완료로 제이슨·루시아 자유 전환 해금',
-        '자유 전환 개방 후 Key Lento 이전 집터 마룻바닥 재방문으로 $5,000 비상금 회수',
-        '실종자 사건 소프트락 버그 주의 및 포트 겔혼 기간 한정 활동·켈리 카운티 명상 3곳 정리'
-      ]
-    },
-    ch3: {
-      badge: 'CHAPTER 3 · VICE CITY',
-      title: '챕터 3 · 바이스 시티 진입 & 금고·습격 핵심 팁',
-      saveWarn: '미션 #30 The Cartel Heist(챕터 3 대형 습격) 진입 전 탄약·방탄복 보급 및 수동 저장',
-      points: [
-        '바이스 시티 이동 후 드레콴·부비·라울 연계 임무 진행',
-        '미션 #24 The Missing Link 중 몬티의 1992년형 피스톨(기간 한정 전설 권총) 회수',
-        '미션 #25 Safe Word 완료로 루시아 금고 따기 기술 해금 후 일반 금고 파밍 확장'
-      ]
-    },
-    ch4: {
-      badge: 'CHAPTER 4 · OCEAN BEACH',
-      title: '챕터 4 · 오션 비치 거점 & 대형 작전 핵심 팁',
-      saveWarn: '미션 #26 Starting From Zero(챕터 4 종료 Point of No Return) 전 별도 슬롯 수동 저장',
-      points: [
-        '오션 비치 Y 호텔 스위트 이동 및 기간 한정 선택 미션 Pool Day 점검',
-        'Power Play(장갑차 강도) 및 VCIA Takedown(대형 습격) 전 장비 보급·수동 저장'
-      ]
-    },
-    ch5: {
-      badge: 'CHAPTER 5 · FINALE',
-      title: '챕터 5 · 최종장 분기 & 엔딩 대비 핵심 팁',
-      saveWarn: '미션 #7 Protective Custody(최종 Point of No Return) 수락 전 별도 슬롯 수동 저장',
-      points: [
-        '미션 #3 VC Baby에서 마티아 긴급 요청 수락/거절 선택 전 저장',
-        '미션 #6 Honest Abe에서 BuckMe로 $150,000 송금 전 가족 저축·관계도·범죄 프로필 점검',
-        'Protective Custody 전 더 탐색하려면 Postpone 선택, 미션 #8 The End of the Road 이후 자유 탐색 복귀 가능'
-      ]
-    }
-  };
-
-  function ensureSubTreeUi() {
-    const mBtn = document.getElementById('missionTabBtn');
-    const mPanel = document.getElementById('missionGuidePanel');
-    const mainEl = document.querySelector('main') || document.body;
-    if (!mBtn || !mPanel || !mainEl) return;
-
-    let treeBar = document.getElementById('missionSubTreeBar');
-    if (!treeBar) {
-      treeBar = document.createElement('div');
-      treeBar.id = 'missionSubTreeBar';
-      treeBar.style.cssText =
-        'display:none;max-width:1152px;margin:10px auto 0;padding:8px 12px;' +
-        'border-radius:14px;border:1px solid rgba(34,211,238,0.28);' +
-        'background:rgba(10,15,28,0.92);gap:6px;flex-wrap:wrap;align-items:center;';
-
-      const items = [
-        { key: 'all', label: '📋 전체 미션(기존)' },
-        { key: 'ch1', label: '⚡ 챕터 1 & 팁' },
-        { key: 'ch2', label: '⚡ 챕터 2 & 팁' },
-        { key: 'ch3', label: '⚡ 챕터 3 & 팁' },
-        { key: 'ch4', label: '⚡ 챕터 4 & 팁' },
-        { key: 'ch5', label: '⚡ 챕터 5 & 팁' }
-      ];
-
-      items.forEach((it, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.dataset.subtreeKey = it.key;
-        b.textContent = it.label;
-        b.style.cssText =
-          'padding:6px 11px;border-radius:10px;font-size:11.5px;font-weight:800;' +
-          'cursor:pointer;white-space:nowrap;border:1px solid ' +
-          (idx === 0 ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)') +
-          ';background:' +
-          (idx === 0 ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)') +
-          ';color:' +
-          (idx === 0 ? '#67e8f9' : '#e2e8f0') + ';';
-
-        b.addEventListener('click', function () {
-          selectSubTree(it.key);
-        });
-        treeBar.appendChild(b);
-      });
-
-      const header = document.querySelector('header');
-      if (header && header.parentElement) {
-        header.parentElement.insertBefore(treeBar, header.nextSibling);
-      } else {
-        mainEl.insertBefore(treeBar, mainEl.firstChild);
-      }
-    }
-
-    let tipBox = document.getElementById('missionChapterTipView');
-    if (!tipBox) {
-      tipBox = document.createElement('section');
-      tipBox.id = 'missionChapterTipView';
-      tipBox.style.cssText =
-        'display:none;max-width:1152px;margin:14px auto 44px;padding:16px;' +
-        'border-radius:18px;border:1px solid rgba(251,191,36,0.3);' +
-        'background:rgba(15,23,42,0.92);';
-      mainEl.appendChild(tipBox);
-    }
-
-    function paintSubTreeButtons(activeKey) {
-      treeBar.querySelectorAll('[data-subtree-key]').forEach(btn => {
-        const on = btn.dataset.subtreeKey === activeKey;
-        btn.style.borderColor = on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)';
-        btn.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)';
-        btn.style.color = on ? '#67e8f9' : '#e2e8f0';
-      });
-    }
-
-    function selectSubTree(key) {
-      paintSubTreeButtons(key);
-      treeBar.style.display = 'flex';
-      document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
-      const statusSec = document.querySelector('main > section');
-      if (statusSec) statusSec.style.display = 'none';
-      const fPanel = document.getElementById('farmingHubPanel');
-      if (fPanel) fPanel.style.display = 'none';
-      ['extraTipPanel-ch3', 'extraTipPanel-ch4', 'extraTipPanel-ch5', 'ch2To5AutoGuideBox'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-
-      if (key === 'all') {
-        tipBox.style.display = 'none';
-        mPanel.style.display = 'block';
-        if (typeof renderMissionPanel === 'function') renderMissionPanel();
-      } else {
-        mPanel.style.display = 'none';
-        const info = CHAPTER_TIPS_DATA[key];
-        if (info) {
-          const lis = info.points.map(p => '<li style="margin-top:6px;">' + p + '</li>').join('');
-          tipBox.innerHTML =
-            '<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;">' + info.badge + '</div>' +
-            '<h2 style="margin:4px 0 0;font-size:17px;font-weight:900;color:#ffffff;">' + info.title + '</h2>' +
-            '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);font-size:12px;color:#fda4af;font-weight:700;">' +
-              '💾 ' + info.saveWarn +
-            '</div>' +
-            '<ul style="margin:10px 0 0 18px;padding:0;font-size:12.5px;color:#e2e8f0;line-height:1.55;">' + lis + '</ul>';
-        }
-        tipBox.style.display = 'block';
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    if (!mBtn.dataset.subtreeBound) {
-      mBtn.dataset.subtreeBound = '1';
-      mBtn.addEventListener('click', function () {
-        setTimeout(() => selectSubTree('all'), 30);
-      });
-    }
-
-    document.querySelectorAll('.tab-btn, #goHomeBtn, #farmingHubTabBtn, [id^="extraTipTabBtn-"]').forEach(el => {
-      if (el.dataset.subtreeHideBound) return;
-      el.dataset.subtreeHideBound = '1';
-      el.addEventListener('click', function () {
-        if (treeBar) treeBar.style.display = 'none';
-        if (tipBox) tipBox.style.display = 'none';
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(ensureSubTreeUi, 180));
-  } else {
-    setTimeout(ensureSubTreeUi, 180);
-  }
-  window.addEventListener('load', () => setTimeout(ensureSubTreeUi, 400));
-})();
-/* === MISSION_SUBTREE_MENU_END === */
-</script>
-
-<script>
-/* === CHAPTER_MISSION_BINDING_START === */
-(function () {
-  const STORAGE_KEY = 'gta6_mission_progress_v1';
-
-  function getProgress() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
-    catch (e) { return {}; }
-  }
-  function setProgress(map) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
-  }
-  function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-  function enc(s) { return encodeURIComponent(s || ''); }
-
-  function renderChapterMissionsSection(chKey, tipBox) {
-    if (!tipBox || typeof MISSION_CHAPTERS === 'undefined' || !Array.isArray(MISSION_CHAPTERS)) return;
-    const chNum = Number(String(chKey || '').replace('ch', ''));
-    if (!chNum) return;
-
-    const chObj = MISSION_CHAPTERS.find(c => Number(c.chapterNum) === chNum);
-    if (!chObj) return;
-
-    const prog = getProgress();
-    const missions = (chObj.missions || []).slice().sort((a, b) => (a.num || 999) - (b.num || 999));
-    const doneCnt = missions.filter(m => prog[m.id]).length;
-
-    let wrap = tipBox.querySelector('[data-bound-chapter-missions="' + chKey + '"]');
-    if (!wrap) {
-      wrap = document.createElement('div');
-      wrap.setAttribute('data-bound-chapter-missions', chKey);
-      wrap.style.cssText = 'margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);';
-      tipBox.appendChild(wrap);
-    }
-
-    const cards = missions.map(m => {
-      const checked = !!prog[m.id];
-      const badges = [
-        m.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
-        m.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장 필수</span>' : ''
-      ].filter(Boolean).join(' ');
-
-      const stepsHtml = (Array.isArray(m.steps) && m.steps.length > 0)
-        ? '<ol style="margin:6px 0 0 18px;padding:0;font-size:11.5px;color:#e2e8f0;line-height:1.5;">' +
-            m.steps.map(st => '<li style="margin-top:2px;">' + esc(st) + '</li>').join('') +
-          '</ol>'
-        : '';
-
-      const qKey = m.enTitle || m.title;
-      const ytHref = m.yt || ('https://www.youtube.com/results?search_query=' + enc('GTA 6 ' + qKey + ' walkthrough 공략'));
-      const koHref = 'https://www.google.com/search?q=' + enc('GTA 6 ' + qKey + ' 공략');
-
-      return (
-        '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.78)') + ';">' +
-          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
-            '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">' +
-              '<input type="checkbox" data-bound-mchk="' + esc(m.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:#22d3ee;">' +
-              '<div>' +
-                '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' + (checked ? 'text-decoration:line-through;' : '') + '">#' + m.num + ' · ' + esc(m.title) + '</div>' +
-                (m.enTitle && m.enTitle !== m.title ? '<div style="font-size:11px;color:#94a3b8;">' + esc(m.enTitle) + '</div>' : '') +
-              '</div>' +
-            '</label>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;">' + badges + '</div>' +
-          '</div>' +
-          (m.summary ? '<p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">' + esc(m.summary) + '</p>' : '') +
-          stepsHtml +
-          (m.tips ? '<div style="margin-top:6px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + esc(m.tips) + '</div>' : '') +
-          '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
-            '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
-            '<a href="' + koHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#bae6fd;font-size:10px;font-weight:700;text-decoration:none;">🔍 한글 검색 ↗</a>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
-
-    wrap.innerHTML =
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
-        '<div style="font-size:14px;font-weight:900;color:#ffffff;">📋 ' + esc(chObj.title) + ' 미션 목록</div>' +
-        '<span style="font-size:11px;font-weight:800;color:#67e8f9;">완료 ' + doneCnt + ' / ' + missions.length + '</span>' +
-      '</div>' +
-      cards;
-
-    wrap.querySelectorAll('[data-bound-mchk]').forEach(cb => {
-      cb.addEventListener('change', function () {
-        const map = getProgress();
-        map[this.dataset.boundMchk] = this.checked;
-        setProgress(map);
-        renderChapterMissionsSection(chKey, tipBox);
-      });
-    });
-  }
-
-  function hookChapterSubTree() {
-    const treeBar = document.getElementById('missionSubTreeBar');
-    const tipBox = document.getElementById('missionChapterTipView');
-    if (!treeBar || !tipBox) return;
-
-    treeBar.querySelectorAll('[data-subtree-key]').forEach(btn => {
-      if (btn.dataset.chBindHooked) return;
-      btn.dataset.chBindHooked = '1';
-      btn.addEventListener('click', function () {
-        const key = this.dataset.subtreeKey;
-        if (key && key.indexOf('ch') === 0) {
-          setTimeout(() => renderChapterMissionsSection(key, tipBox), 40);
-        }
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(hookChapterSubTree, 260));
-  } else {
-    setTimeout(hookChapterSubTree, 260);
-  }
-  window.addEventListener('load', () => setTimeout(hookChapterSubTree, 500));
-})();
-/* === CHAPTER_MISSION_BINDING_END === */
-</script>
-</body>
-</html>
-<script>
-/* === FINAL_SUBTREE_TIPS_MISSIONS_START === */
+/* === MASTER_SUBTREE_CLEAN_FIX_START === */
 (function () {
   const PROG_KEY = 'gta6_mission_progress_v1';
-  const TIPS_MAP = {"ch1":{"badge":"CHAPTER 1 · JUST LIKE PARADISE","title":"챕터 1 · 「살림 마련」(아기 침대 조립) & 관광사기 전 핵심 팁","saveWarn":"메인 미션 「관광사기(Tourist Trap)」 진입 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"현재 구간(아기 침대 조립) ~ 챕터 1 필수 체크","items":["관광사기(Tourist Trap) 시작 전 수동 저장 슬롯 분리 완료","아기 침대 조립 및 방 안팎 상호작용(모빌·서랍장·페인트 등) + 집 안팎 기간 한정 서적/잡지 5권(침대 옆·거실 2곳·창고·뒷데크 아령 옆) 회수","Down to Earth 완료 후 다음 날 아침 주방 대화 → 발코니 명상 트로피 획득","Day Release 완료 후 오후 4시 전 1회 걸려오는 루시아 퇴근 픽업(Clock Out) 전화 수락","게 연구소($10,000 마킹 지폐 가방)는 Swamped 이전에 도니 공구 상자에 넣어 환전 후 BuckMe 가족 저축 $5,000 입금","Don Gone 차량 파괴 전 트렁크 전설 권총(도니 H&L .38)과 트레일러 욕실 선글라스 회수","제이슨 차량 과도한 개조 지출 자제(이월 불가) 및 잔여 현금은 무기·의상·문신에 소비"]},{"heading":"챕터 2 이월 자산 vs 챕터 1 종료 소실 자산","items":["유지: BuckMe 가족 저축 계좌(최대 $5,000 이월), 전설 무기(노란 아이콘) 및 구매 무기·부착물·의상·문신, 챕터 2 불탄 집 마룻바닥 $5,000 비상금 별도 회수","소실: 미저축 소지 현금·일반 계좌·마룻바닥 은닉금, 제이슨 차량 개조 비용, 미회수 서적 5권, 기간 한정 서브 퀘스트(셜리 퀘스트·분실 약물 찾기 등)"]}]},"ch2":{"badge":"CHAPTER 2 · PARADISE LOST","title":"챕터 2 · 포트 겔혼 루트, PS5 단축키 & 명품 시계·한정 보상","saveWarn":"실종자 사건 소프트락 주의 및 미션 #18 Checking Out(바이스 시티 이동) 전 별도 슬롯 수동 저장 권장","sections":[{"heading":"⚠️ 챕터 2 실종자 사건 소프트락 버그 주의","items":["챕터 2 서브 이벤트 「실종자 사건」 진행 중 단서 조사 순서가 꼬이면 다음 단계 트리거가 멈추는 소프트락 사례가 보고되어 있으므로 진입 직전 반드시 수동 저장 슬롯을 분리해 두세요."]},{"heading":"챕터 2 초반 골든 루트 & PS5 Slim 필수 단축키","items":["1. Coffee Break 클리어: 제이슨·루시아 실시간 교체 해금","2. 불탄 제이슨 집 마룻바닥 확인: 이월 자산 및 $5,000 비상금 회수","3. 게 연구소 & Black Eagle 잔여 금고($15,000+) 정리","좀빅스(체력) 즉시 회복: L1 + □ / 방탄복 즉시 착용: L1 + R3 / 시동 켠 채 하차(빠른 도주): △ 두 번(연타)","포커스 모드(L3+R3) 색상: 초록=현금 · 보라=마약 · 금색=보석 · 노랑=수집/무기","차량 트렁크 의상 교체: 옷장에서 □(트렁크 추가) 최대 5벌 → 수배 시 L1→R1 환복"]},{"heading":"⌚ 무료 명품 시계 7종 위치 (획득 후 집 또는 옷가게 탈의실 액세서리 착용)","items":["1. 금 다이아 롤렉스 (제이슨): 바이스 시티 서쪽 총포상 옆집 로봇 R2→R1 상호작용 (+$1,400 물품)","2. 올블랙 AP: 공항 중앙 터미널 2·3 왼쪽 분실물 센터 데스크","3. 파텍 노틸러스 (제이슨): 서쪽 카프리(Capri) 집 침실 (노박 로랑 아르고너트)","4. 풀 다이아 시계 (루시아): 햄릿 동쪽 섬 저택 차 밟고 지붕 → 반대쪽 발코니","5. 롤렉스 데이데이트: 바이스 시티 동쪽 위 십자가 섬 2층 TV 선반 (+금고 $500)","6·7. AP 로열 오크 & 무지개 데이토나: 5번 우측 아래·옆 동네 같은 구조 저택 2층 탁자"]},{"heading":"💎 챕터 1·2 놓치기 쉬운 한정 보상 & 초반 돈벌이","items":["Macizo Cigars: Pipework 미션 중 맨디가 바닥에 던진 시가 회수","Tomas 목걸이 ($475): Feng Shui 후 키 렌토 남서쪽 The Siren's Chest","한정 의상·선글라스: Day Release 요트 커플 / Don Gone 욕실·트렁크(.38) / Home Sweet Home 은신 탈출(Andy 재킷) / Ring the Bell!(Rusty Anchor 셔츠·모자)","잠수 보물 3곳 (~$2,600): Island Dreams 후 Kenton 문자 → L1 금속탐지기","추락 비행기 잔해: Key Lento→Hamlet 다리 남쪽 들판 연기 (도니에게 마약 판매)","챕터 2 한정 씬: Girls' Trip 직후 Delights 방문 시 Vicki 무대 댄스 + Starlet Motel 카드 3종·서적 2권"]}]},"ch3":{"badge":"CHAPTER 3 · BAYSIDE & VICE CITY","title":"챕터 3 · 바이스 시티 거점, 한정 회수 & 습격 전 핵심 팁","saveWarn":"미션 #30 The Cartel Heist(챕터 3 피날레) 및 챕터 4 Ocean Beach 진입 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"⚠️ 챕터 3 놓치기 쉬운 한정 아이템·이벤트","items":["바네사 아파트 단서(Muffins · Queen · 15) 확인 후 La Perle 차고 키패드(92665) 입력 → 바네사 Growler 차량 회수 (챕터 4 Ocean Beach 시작 전 완료 권장)","Bricked Up 진행 중 방을 떠나기 전 테이블 끝 빨간 가방 회수($3,500 보상) 및 차고 구역 밖 주차","Dubious Provenance에서 Halifax 관련 연락·추적 마무리 및 Race Against Yago 모래시계 이벤트 우선 진행"]},{"heading":"🔫 무기·금고 & 챕터 3 마무리 체크","items":["The Missing Link 진행 중 몬티의 1992년형 피스톨 회수","Safe Word 연습 금고 내 특수 권총 확인 및 금고 따기 해금 후 일반 금고 파밍 확장","The Cartel Heist 진입 전 방탄복·탄약 보급 및 수동 저장 완료"]}]},"ch4":{"badge":"CHAPTER 4 · OCEAN BEACH & VCIA","title":"챕터 4 · 오션 비치 거점, 한정 의뢰·무기 & 분기 전 핵심 팁","saveWarn":"Power Play / VCIA Takedown / Sunset·Starting From Zero 진입 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"⚠️ 챕터 4 기간 한정 이벤트 & 무기","items":["Power Play 시작 전 Bad Driver!(Find Felipe) 완료 및 분기 처리","Shayna 픽업(This Is a Free Call From...)은 루시아로 전환해 모래시계 만료 전 바로 진행","VCIA Takedown 막바지 고속도로 아래 추락 트럭 인근에서 Francisco's LMG 6 회수(차량 탑승 전 챙길 것)"]},{"heading":"💰 자금·저장 주의사항","items":["Sunset 진입 전 BuckMe 자금 점검(Starting From Zero ~ Operation Savage Glory 구간 중 BuckMe 계좌 동결 주의)","That's Where the Money Is... 이후 8개 대형 은행 금고는 엔딩 이후에도 진행 가능하므로 분기 저장 후 스토리 진행 가능"]}]},"ch5":{"badge":"CHAPTER 5 · FINALE & ENDINGS","title":"챕터 5 · 최종장 분기, 저장 슬롯 & 엔딩 대비 핵심 팁","saveWarn":"미션 재시작(리플레이) 불가 · Protective Custody / Meet Abe 전과 The End of the Road 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"💾 최종장 수동 저장 & 진행 주의사항","items":["GTA 6는 미션 리플레이 기능이 없으므로 Protective Custody / Meet Abe 전과 The End of the Road 전에 각각 별도 수동 저장 슬롯을 남겨두세요.","Honest Abe에서 에이브의 거래 조건 확인 시 당좌 잔고 및 가족 저축(Family Savings) 이동·소비 계획을 먼저 점검하세요."]},{"heading":"🎬 엔딩 & 자유 탐색 복귀","items":["VC Baby 선택지 및 Operation Savage Glory를 거쳐 Honest Abe 이후 아베의 전화로 Protective Custody가 시작됩니다.","자유 탐색과 서브 콘텐츠를 더 진행하고 싶다면 서두르지 말고 정비한 뒤 진행하며, 엔딩 크레딧 이후 자유 탐색으로 복귀할 수 있습니다."]}]}};
+  const TIPS = {"ch1":{"badge":"CHAPTER 1 · JUST LIKE PARADISE","title":"챕터 1 · 「살림 마련」(아기 침대 조립) & 관광사기 전 핵심 팁","saveWarn":"메인 미션 「관광사기(Tourist Trap)」 진입 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"현재 구간(아기 침대 조립) ~ 챕터 1 필수 체크","items":["관광사기(Tourist Trap) 시작 전 수동 저장 슬롯 분리 완료","아기 침대 조립 및 방 안팎 상호작용(모빌·서랍장·페인트 등) + 집 안팎 기간 한정 서적/잡지 5권(침대 옆·거실 2곳·창고·뒷데크 아령 옆) 회수","Down to Earth 완료 후 다음 날 아침 주방 대화 → 발코니 명상 트로피 획득","Day Release 완료 후 오후 4시 전 1회 걸려오는 루시아 퇴근 픽업(Clock Out) 전화 수락","게 연구소($10,000 마킹 지폐 가방)는 Swamped 이전에 도니 공구 상자에 넣어 환전 후 BuckMe 가족 저축 $5,000 입금","Don Gone 차량 파괴 전 트렁크 전설 권총(도니 H&L .38)과 트레일러 욕실 선글라스 회수","제이슨 차량 과도한 개조 지출 자제(이월 불가) 및 잔여 현금은 무기·의상·문신에 소비"]},{"heading":"챕터 2 이월 자산 vs 챕터 1 종료 소실 자산","items":["유지: BuckMe 가족 저축 계좌(최대 $5,000 이월), 전설 무기(노란 아이콘) 및 구매 무기·부착물·의상·문신, 챕터 2 불탄 집 마룻바닥 $5,000 비상금 별도 회수","소실: 미저축 소지 현금·일반 계좌·마룻바닥 은닉금, 제이슨 차량 개조 비용, 미회수 서적 5권, 기간 한정 서브 퀘스트(셜리 퀘스트·분실 약물 찾기 등)"]}]},"ch2":{"badge":"CHAPTER 2 · PARADISE LOST","title":"챕터 2 · 포트 겔혼 루트, PS5 단축키 & 명품 시계·한정 보상","saveWarn":"실종자 사건 소프트락 주의 및 미션 #18 Checking Out(바이스 시티 이동) 전 별도 슬롯 수동 저장 권장","sections":[{"heading":"⚠️ 챕터 2 실종자 사건 소프트락 버그 주의","items":["챕터 2 서브 이벤트 「실종자 사건」 진행 중 단서 조사 순서가 꼬이면 다음 단계 트리거가 멈추는 소프트락 사례가 보고되어 있으므로 진입 직전 반드시 수동 저장 슬롯을 분리해 두세요."]},{"heading":"챕터 2 초반 골든 루트 & PS5 Slim 필수 단축키","items":["1. Coffee Break 클리어: 제이슨·루시아 실시간 교체 해금","2. 불탄 제이슨 집 마룻바닥 확인: 이월 자산 및 $5,000 비상금 회수","3. 게 연구소 & Black Eagle 잔여 금고($15,000+) 정리","좀빅스(체력) 즉시 회복: L1 + □ / 방탄복 즉시 착용: L1 + R3 / 시동 켠 채 하차(빠른 도주): △ 두 번(연타)","포커스 모드(L3+R3) 색상: 초록=현금 · 보라=마약 · 금색=보석 · 노랑=수집/무기","차량 트렁크 의상 교체: 옷장에서 □(트렁크 추가) 최대 5벌 → 수배 시 L1→R1 환복"]},{"heading":"⌚ 무료 명품 시계 7종 위치 (획득 후 집 또는 옷가게 탈의실 액세서리 착용)","items":["1. 금 다이아 롤렉스 (제이슨): 바이스 시티 서쪽 총포상 옆집 로봇 R2→R1 상호작용 (+$1,400 물품)","2. 올블랙 AP: 공항 중앙 터미널 2·3 왼쪽 분실물 센터 데스크","3. 파텍 노틸러스 (제이슨): 서쪽 카프리(Capri) 집 침실 (노박 로랑 아르고너트)","4. 풀 다이아 시계 (루시아): 햄릿 동쪽 섬 저택 차 밟고 지붕 → 반대쪽 발코니","5. 롤렉스 데이데이트: 바이스 시티 동쪽 위 십자가 섬 2층 TV 선반 (+금고 $500)","6·7. AP 로열 오크 & 무지개 데이토나: 5번 우측 아래·옆 동네 같은 구조 저택 2층 탁자"]},{"heading":"💎 챕터 1·2 놓치기 쉬운 한정 보상 & 초반 돈벌이","items":["Macizo Cigars: Pipework 미션 중 맨디가 바닥에 던진 시가 회수","Tomas 목걸이 ($475): Feng Shui 후 키 렌토 남서쪽 The Siren's Chest","한정 의상·선글라스: Day Release 요트 커플 / Don Gone 욕실·트렁크(.38) / Home Sweet Home 은신 탈출(Andy 재킷) / Ring the Bell!(Rusty Anchor 셔츠·모자)","잠수 보물 3곳 (~$2,600): Island Dreams 후 Kenton 문자 → L1 금속탐지기","추락 비행기 잔해: Key Lento→Hamlet 다리 남쪽 들판 연기 (도니에게 마약 판매)","챕터 2 한정 씬: Girls' Trip 직후 Delights 방문 시 Vicki 무대 댄스 + Starlet Motel 카드 3종·서적 2권"]}]},"ch3":{"badge":"CHAPTER 3 · BAYSIDE & VICE CITY","title":"챕터 3 · 바이스 시티 거점, 한정 회수 & 습격 전 핵심 팁","saveWarn":"미션 #30 The Cartel Heist(챕터 3 피날레) 및 챕터 4 Ocean Beach 진입 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"⚠️ 챕터 3 놓치기 쉬운 한정 아이템·이벤트","items":["바네사 아파트 단서(Muffins · Queen · 15) 확인 후 La Perle 차고 키패드(92665) 입력 → 바네사 Growler 차량 회수 (챕터 4 Ocean Beach 시작 전 완료 권장)","Bricked Up 진행 중 방을 떠나기 전 테이블 끝 빨간 가방 회수($3,500 보상) 및 차고 구역 밖 주차","Dubious Provenance에서 Halifax 관련 연락·추적 마무리 및 Race Against Yago 모래시계 이벤트 우선 진행"]},{"heading":"🔫 무기·금고 & 챕터 3 마무리 체크","items":["The Missing Link 진행 중 몬티의 1992년형 피스톨 회수","Safe Word 연습 금고 내 특수 권총 확인 및 금고 따기 해금 후 일반 금고 파밍 확장","The Cartel Heist 진입 전 방탄복·탄약 보급 및 수동 저장 완료"]}]},"ch4":{"badge":"CHAPTER 4 · OCEAN BEACH & VCIA","title":"챕터 4 · 오션 비치 거점, 한정 의뢰·무기 & 분기 전 핵심 팁","saveWarn":"Power Play / VCIA Takedown / Sunset·Starting From Zero 진입 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"⚠️ 챕터 4 기간 한정 이벤트 & 무기","items":["Power Play 시작 전 Bad Driver!(Find Felipe) 완료 및 분기 처리","Shayna 픽업(This Is a Free Call From...)은 루시아로 전환해 모래시계 만료 전 바로 진행","VCIA Takedown 막바지 고속도로 아래 추락 트럭 인근에서 Francisco's LMG 6 회수(차량 탑승 전 챙길 것)"]},{"heading":"💰 자금·저장 주의사항","items":["Sunset 진입 전 BuckMe 자금 점검(Starting From Zero ~ Operation Savage Glory 구간 중 BuckMe 계좌 동결 주의)","That's Where the Money Is... 이후 8개 대형 은행 금고는 엔딩 이후에도 진행 가능하므로 분기 저장 후 스토리 진행 가능"]}]},"ch5":{"badge":"CHAPTER 5 · FINALE & ENDINGS","title":"챕터 5 · 최종장 분기, 저장 슬롯 & 엔딩 대비 핵심 팁","saveWarn":"미션 재시작(리플레이) 불가 · Protective Custody / Meet Abe 전과 The End of the Road 전 별도 슬롯 수동 저장 필수","sections":[{"heading":"💾 최종장 수동 저장 & 진행 주의사항","items":["GTA 6는 미션 리플레이 기능이 없으므로 Protective Custody / Meet Abe 전과 The End of the Road 전에 각각 별도 수동 저장 슬롯을 남겨두세요.","Honest Abe에서 에이브의 거래 조건 확인 시 당좌 잔고 및 가족 저축(Family Savings) 이동·소비 계획을 먼저 점검하세요."]},{"heading":"🎬 엔딩 & 자유 탐색 복귀","items":["VC Baby 선택지 및 Operation Savage Glory를 거쳐 Honest Abe 이후 아베의 전화로 Protective Custody가 시작됩니다.","자유 탐색과 서브 콘텐츠를 더 진행하고 싶다면 서두르지 말고 정비한 뒤 진행하며, 엔딩 크레딧 이후 자유 탐색으로 복귀할 수 있습니다."]}]}};
 
-  function getProg() {
+  function readP() {
     try { return JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); }
     catch (e) { return {}; }
   }
-  function setProg(map) {
-    try { localStorage.setItem(PROG_KEY, JSON.stringify(map)); } catch (e) {}
+  function writeP(m) {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(m)); } catch (e) {}
   }
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({
@@ -2377,47 +1949,73 @@
   }
   function enc(s) { return encodeURIComponent(s || ''); }
 
-  function pruneStaleTabs() {
-    ['extraTipTabBtn-ch3', 'extraTipTabBtn-ch4', 'extraTipTabBtn-ch5'].forEach(id => {
-      const b = document.getElementById(id);
-      if (b) b.remove();
+  function cleanStrayButtons() {
+    // 헤더 영역에 잘못 붙은 챕터 3~5 팁 버튼 제거
+    document.querySelectorAll('header button').forEach(b => {
+      const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^⚡\s*챕터\s*[2-5]\s*&\s*팁$/.test(t)) {
+        b.remove();
+      }
     });
+    // 메인 탭 바의 기존 '챕터 2 & 팁' 버튼 숨김
     document.querySelectorAll('.tab-btn[data-tab="ch2"]').forEach(b => {
       b.style.display = 'none';
     });
-    const autoBox = document.getElementById('ch2To5AutoGuideBox');
-    if (autoBox) autoBox.remove();
+    const extraBox = document.getElementById('ch2To5AutoGuideBox');
+    if (extraBox) extraBox.remove();
   }
 
-  function renderChapterDetailAndMissions(chKey) {
+  function styleSubButtons(activeKey) {
+    const bar = document.getElementById('missionSubTreeBar');
+    if (!bar) return;
+    bar.querySelectorAll('[data-subtree-key]').forEach(b => {
+      const on = b.dataset.subtreeKey === activeKey;
+      b.style.borderColor = on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)';
+      b.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)';
+      b.style.color = on ? '#67e8f9' : '#e2e8f0';
+    });
+  }
+
+  function showAllMissionsTab() {
+    styleSubButtons('all');
+    const bar = document.getElementById('missionSubTreeBar');
     const tipBox = document.getElementById('missionChapterTipView');
     const mPanel = document.getElementById('missionGuidePanel');
-    const treeBar = document.getElementById('missionSubTreeBar');
-    if (!tipBox || !mPanel) return;
-
-    if (treeBar) {
-      treeBar.querySelectorAll('[data-subtree-key]').forEach(b => {
-        const on = b.dataset.subtreeKey === chKey;
-        b.style.borderColor = on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)';
-        b.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)';
-        b.style.color = on ? '#67e8f9' : '#e2e8f0';
-      });
-    }
-
+    const fPanel = document.getElementById('farmingHubPanel');
+    if (bar) bar.style.display = 'flex';
     document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
     const statusSec = document.querySelector('main > section');
     if (statusSec) statusSec.style.display = 'none';
-    const fPanel = document.getElementById('farmingHubPanel');
     if (fPanel) fPanel.style.display = 'none';
-    mPanel.style.display = 'none';
+    if (tipBox) tipBox.style.display = 'none';
+    if (mPanel) {
+      mPanel.style.display = 'block';
+      if (typeof renderMissionPanel === 'function') renderMissionPanel();
+    }
+  }
 
-    const tipData = TIPS_MAP[chKey];
+  function showChapterTipAndMissions(chKey) {
+    styleSubButtons(chKey);
+    const bar = document.getElementById('missionSubTreeBar');
+    const tipBox = document.getElementById('missionChapterTipView');
+    const mPanel = document.getElementById('missionGuidePanel');
+    const fPanel = document.getElementById('farmingHubPanel');
+    if (!tipBox) return;
+
+    if (bar) bar.style.display = 'flex';
+    document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
+    const statusSec = document.querySelector('main > section');
+    if (statusSec) statusSec.style.display = 'none';
+    if (fPanel) fPanel.style.display = 'none';
+    if (mPanel) mPanel.style.display = 'none';
+
+    const info = TIPS[chKey];
     const chNum = Number(String(chKey || '').replace('ch', ''));
     const chObj = (typeof MISSION_CHAPTERS !== 'undefined' && Array.isArray(MISSION_CHAPTERS))
       ? MISSION_CHAPTERS.find(c => Number(c.chapterNum) === chNum)
       : null;
 
-    const secsHtml = tipData ? (tipData.sections || []).map(sec => {
+    const secsHtml = info ? (info.sections || []).map(sec => {
       const lis = (sec.items || []).map(it => '<li style="margin-top:5px;">' + it + '</li>').join('');
       return (
         '<div style="margin-top:12px;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,0.1);background:rgba(2,6,23,0.72);">' +
@@ -2427,13 +2025,13 @@
       );
     }).join('') : '';
 
-    let missionsHtml = '';
+    let mListHtml = '';
     if (chObj) {
-      const prog = getProg();
-      const list = (chObj.missions || []).slice().sort((a, b) => (a.num || 999) - (b.num || 999));
-      const doneCnt = list.filter(m => prog[m.id]).length;
+      const prog = readP();
+      const items = (chObj.missions || []).slice().sort((a, b) => (a.num || 999) - (b.num || 999));
+      const done = items.filter(m => prog[m.id]).length;
 
-      const cards = list.map(m => {
+      const cards = items.map(m => {
         const checked = !!prog[m.id];
         const badges = [
           m.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
@@ -2448,7 +2046,7 @@
           '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.78)') + ';">' +
             '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
               '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">' +
-                '<input type="checkbox" data-final-mchk="' + esc(m.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:#22d3ee;">' +
+                '<input type="checkbox" data-master-chk="' + esc(m.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:#22d3ee;">' +
                 '<div>' +
                   '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' + (checked ? 'text-decoration:line-through;' : '') + '">#' + m.num + ' · ' + esc(m.title) + '</div>' +
                   (m.enTitle && m.enTitle !== m.title ? '<div style="font-size:11px;color:#94a3b8;">' + esc(m.enTitle) + '</div>' : '') +
@@ -2466,75 +2064,66 @@
         );
       }).join('');
 
-      missionsHtml =
+      mListHtml =
         '<div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
             '<div style="font-size:14px;font-weight:900;color:#ffffff;">📋 ' + esc(chObj.title) + ' 미션 목록</div>' +
-            '<span style="font-size:11px;font-weight:800;color:#67e8f9;">완료 ' + doneCnt + ' / ' + list.length + '</span>' +
+            '<span style="font-size:11px;font-weight:800;color:#67e8f9;">완료 ' + done + ' / ' + items.length + '</span>' +
           '</div>' +
           cards +
         '</div>';
     }
 
     tipBox.innerHTML =
-      (tipData
-        ? ('<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;">' + tipData.badge + '</div>' +
-           '<h2 style="margin:4px 0 0;font-size:17px;font-weight:900;color:#ffffff;">' + tipData.title + '</h2>' +
-           '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);font-size:12px;color:#fda4af;font-weight:700;">💾 ' + tipData.saveWarn + '</div>' +
+      (info
+        ? ('<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#fbbf24;">' + info.badge + '</div>' +
+           '<h2 style="margin:4px 0 0;font-size:17px;font-weight:900;color:#ffffff;">' + info.title + '</h2>' +
+           '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);font-size:12px;color:#fda4af;font-weight:700;">💾 ' + info.saveWarn + '</div>' +
            secsHtml)
         : '') +
-      missionsHtml;
+      mListHtml;
 
     tipBox.style.display = 'block';
 
-    tipBox.querySelectorAll('[data-final-mchk]').forEach(cb => {
+    tipBox.querySelectorAll('[data-master-chk]').forEach(cb => {
       cb.addEventListener('change', function () {
-        const p = getProg();
-        p[this.dataset.finalMchk] = this.checked;
-        setProg(p);
-        renderChapterDetailAndMissions(chKey);
+        const p = readP();
+        p[this.dataset.masterChk] = this.checked;
+        writeP(p);
+        showChapterTipAndMissions(chKey);
         if (typeof renderMissionListOnly === 'function') renderMissionListOnly();
       });
     });
   }
 
-  function bindAllSubTree() {
-    pruneStaleTabs();
-    const treeBar = document.getElementById('missionSubTreeBar');
-    const tipBox = document.getElementById('missionChapterTipView');
-    const mPanel = document.getElementById('missionGuidePanel');
-    if (!treeBar || !tipBox || !mPanel) return;
+  function wireMasterSubTree() {
+    cleanStrayButtons();
+    const bar = document.getElementById('missionSubTreeBar');
+    if (!bar) return;
 
-    treeBar.querySelectorAll('[data-subtree-key]').forEach(btn => {
+    bar.querySelectorAll('[data-subtree-key]').forEach(btn => {
       btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
         const key = this.dataset.subtreeKey;
         if (key === 'all') {
-          e.stopImmediatePropagation();
-          treeBar.querySelectorAll('[data-subtree-key]').forEach(b => {
-            const on = b.dataset.subtreeKey === 'all';
-            b.style.borderColor = on ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.14)';
-            b.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.05)';
-            b.style.color = on ? '#67e8f9' : '#e2e8f0';
-          });
-          tipBox.style.display = 'none';
-          mPanel.style.display = 'block';
-          if (typeof renderMissionPanel === 'function') renderMissionPanel();
+          showAllMissionsTab();
         } else if (key && key.indexOf('ch') === 0) {
-          e.stopImmediatePropagation();
-          renderChapterDetailAndMissions(key);
+          showChapterTipAndMissions(key);
         }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }, true);
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(bindAllSubTree, 320));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(wireMasterSubTree, 400));
   } else {
-    setTimeout(bindAllSubTree, 320);
+    setTimeout(wireMasterSubTree, 400);
   }
-  window.addEventListener('load', () => setTimeout(bindAllSubTree, 550));
+  window.addEventListener('load', () => setTimeout(wireMasterSubTree, 700));
 })();
-/* === FINAL_SUBTREE_TIPS_MISSIONS_END === */
+/* === MASTER_SUBTREE_CLEAN_FIX_END === */
 </script>
 </body>
 </html>
