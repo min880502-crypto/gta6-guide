@@ -2676,5 +2676,64 @@
 })();
 /* === CHAPTER_MISSION_BINDER_END === */
 </script>
+
+<script>
+/* === BIDIRECTIONAL_CHECK_SYNC_START === */
+(function(){
+  var P_KEY="gta6_mission_progress_v1";
+  var L_KEY="gta6_master_guide_v7";
+  function readProg(){try{return JSON.parse(localStorage.getItem(P_KEY)||"{}");}catch(e){return {};}}
+  function writeProg(m){try{localStorage.setItem(P_KEY,JSON.stringify(m));}catch(e){}}
+  function refreshAllMissionUIs(){
+    var p=readProg();
+    document.querySelectorAll("[data-mission-check]").forEach(function(cb){
+      var id=cb.getAttribute("data-mission-check");
+      if(id) cb.checked=!!p[id];
+    });
+    if(typeof renderMissionListOnly==="function"){
+      try{renderMissionListOnly();}catch(e){}
+    }
+    var subSec=document.getElementById("missionChapterTipView");
+    if(subSec&&subSec.style.display!=="none"){
+      var activeBtn=document.querySelector("#missionSubTreeBar [data-sub-key]");
+      var curKey=null;
+      document.querySelectorAll("#missionSubTreeBar [data-sub-key]").forEach(function(b){
+        if(b.style.color==="rgb(103, 232, 249)"||b.style.color==="#67e8f9") curKey=b.getAttribute("data-sub-key");
+      });
+      if(curKey&&curKey.indexOf("ch")===0){
+        subSec.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+          var lbl=cb.closest("label");
+          if(!lbl)return;
+          var sp=lbl.querySelector("span");
+          if(sp){
+            sp.style.color=cb.checked?"#86efac":"#f1f5f9";
+            sp.style.textDecoration=cb.checked?"line-through":"none";
+          }
+        });
+      }
+    }
+  }
+  document.addEventListener("change",function(e){
+    var t=e.target;
+    if(!t||t.tagName!=="INPUT"||t.type!=="checkbox")return;
+    var mId=t.getAttribute("data-mission-check");
+    if(mId){
+      var p=readProg();
+      p[mId]=!!t.checked;
+      writeProg(p);
+      setTimeout(refreshAllMissionUIs,20);
+    }
+  },true);
+  window.addEventListener("storage",function(e){
+    if(e.key===P_KEY||e.key===L_KEY){refreshAllMissionUIs();}
+  });
+  var origSetItem=localStorage.setItem.bind(localStorage);
+  localStorage.setItem=function(k,v){
+    origSetItem(k,v);
+    if(k===P_KEY){setTimeout(refreshAllMissionUIs,15);}
+  };
+})();
+/* === BIDIRECTIONAL_CHECK_SYNC_END === */
+</script>
 </body>
 </html>
