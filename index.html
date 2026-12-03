@@ -1805,7 +1805,17 @@
 <script>
 /* === UI_SYNC_CLEAN_START === */
 (function () {
-  const ORDER = ["오늘의 뉴스","통합 파밍·히든","챕터별 미션","챕터 1 체크","전술 지도","전설 무기 18","금고 & 수집","GTABase·Odelun 도감","챕터 2 & 팁"];
+  const ORDER = [
+    "오늘의 뉴스",
+    "통합 파밍·히든",
+    "챕터별 미션",
+    "챕터 1 체크",
+    "전술 지도",
+    "전설 무기 18",
+    "금고 & 수집",
+    "GTABase·Odelun 도감",
+    "챕터 2 & 팁"
+  ];
 
   function norm(s) {
     return (s || '').replace(/\s+/g, ' ').trim();
@@ -1826,14 +1836,6 @@
       if (hit) sorted.push(hit);
     });
     sorted.forEach(b => bar.appendChild(b));
-  }
-
-  function hideNewsInsideMissionPanel() {
-    const panel = document.getElementById('missionGuidePanel');
-    if (!panel) return;
-    panel.querySelectorAll('[id*="news"], [class*="news"], [data-news-container]').forEach(el => {
-      if (el.id !== 'missionGuidePanel') el.style.display = 'none';
-    });
   }
 
   function renderCh2To5Guides() {
@@ -1866,18 +1868,62 @@
     targetParent.appendChild(box);
   }
 
+  function bindExclusiveOverlayTabs() {
+    const mBtn = document.getElementById('missionTabBtn');
+    const fBtn = document.getElementById('farmingHubTabBtn');
+    const mPanel = document.getElementById('missionGuidePanel');
+    const fPanel = document.getElementById('farmingHubPanel');
+
+    function hideAllMainViews() {
+      document.querySelectorAll('[id^="view-"]').forEach(v => v.classList.add('hidden'));
+      const statusSec = document.querySelector('main > section');
+      if (statusSec) statusSec.style.display = 'none';
+    }
+
+    function showAllMainViews() {
+      const statusSec = document.querySelector('main > section');
+      if (statusSec) statusSec.style.display = '';
+    }
+
+    if (mBtn && mPanel) {
+      mBtn.addEventListener('click', function () {
+        hideAllMainViews();
+        if (fPanel) fPanel.style.display = 'none';
+        mPanel.style.display = 'block';
+        if (typeof renderMissionPanel === 'function') renderMissionPanel();
+      }, true);
+    }
+
+    if (fBtn && fPanel) {
+      fBtn.addEventListener('click', function () {
+        hideAllMainViews();
+        if (mPanel) mPanel.style.display = 'none';
+        fPanel.style.display = 'block';
+        if (typeof renderFarmingPanel === 'function') renderFarmingPanel();
+      }, true);
+    }
+
+    document.querySelectorAll('.tab-btn, #goHomeBtn').forEach(b => {
+      b.addEventListener('click', function () {
+        showAllMainViews();
+        if (mPanel) mPanel.style.display = 'none';
+        if (fPanel) fPanel.style.display = 'none';
+      });
+    });
+  }
+
   function runAll() {
     reorderTabs();
-    hideNewsInsideMissionPanel();
     renderCh2To5Guides();
+    bindExclusiveOverlayTabs();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(runAll, 100));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(runAll, 120));
   } else {
-    setTimeout(runAll, 100);
+    setTimeout(runAll, 120);
   }
-  window.addEventListener('load', () => setTimeout(runAll, 250));
+  window.addEventListener('load', () => setTimeout(runAll, 300));
 })();
 /* === UI_SYNC_CLEAN_END === */
 </script>
