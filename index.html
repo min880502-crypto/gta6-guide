@@ -2040,5 +2040,67 @@ window.GTA6_DEC04_UPDATES = [
 ];
 /* === DEC04_2026_UPDATES_END === */
 </script>
+
+<script id="gta6AutoCardBridge">
+/* === GTA6_AUTO_CARD_BRIDGE_START === */
+(function(){
+  function collectItems(){
+    var list = [];
+    if (Array.isArray(window.GTA6_DEC04_UPDATES)) list = list.concat(window.GTA6_DEC04_UPDATES);
+    if (Array.isArray(window.GTA6_DAILY_UPDATES)) list = list.concat(window.GTA6_DAILY_UPDATES);
+    var seen = {};
+    return list.filter(function(item){
+      if (!item || !item.id) return true;
+      if (seen[item.id]) return false;
+      seen[item.id] = true;
+      return true;
+    });
+  }
+  function renderAutoUpdateCards(){
+    var items = collectItems();
+    var main = document.querySelector("main") || document.body;
+    if (!main) return;
+    var host = document.getElementById("gta6AutoUpdateCardsSection");
+    if (!items.length) { if (host) host.style.display = "none"; return; }
+    if (!host) {
+      host = document.createElement("section");
+      host.id = "gta6AutoUpdateCardsSection";
+      var header = document.querySelector("header");
+      if (header && header.parentElement) header.parentElement.insertBefore(host, header.nextSibling);
+      else main.insertBefore(host, main.firstChild);
+    }
+    host.style.cssText = "max-width:1152px;margin:12px auto 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(34,211,238,0.35);background:rgba(15,23,42,0.92);display:block;";
+    var cardsHtml = items.map(function(it){
+      var codeBadge = (Array.isArray(it.codes) && it.codes.length) ? ("<span style=\"display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:rgba(244,63,94,0.18);color:#fda4af;font-size:11px;font-weight:800;\">암호: " + it.codes.join(" / ") + "</span>") : "";
+      var stepsHtml = Array.isArray(it.steps) && it.steps.length ? ("<ol style=\"margin:8px 0 0 18px;padding:0;font-size:12px;color:#e2e8f0;line-height:1.5;\">" + it.steps.map(function(st){ return "<li style=\"margin-top:3px;\">" + st + "</li>"; }).join("") + "</ol>") : "";
+      var tipHtml = it.tip ? ("<div style=\"margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.28);font-size:11.5px;color:#fde68a;\">💡 " + it.tip + "</div>") : "";
+      return "<div style=\"margin-top:10px;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,0.1);background:rgba(2,6,23,0.75);\">" +
+        "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;\">" +
+          "<span style=\"padding:2px 8px;border-radius:999px;background:rgba(34,211,238,0.16);color:#67e8f9;font-size:11px;font-weight:800;\">" + (it.category || "신규 업데이트") + "</span>" +
+          (it.chapter ? ("<span style=\"padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.15);color:#6ee7b7;font-size:11px;font-weight:800;\">챕터 " + it.chapter + "</span>") : "") +
+          codeBadge +
+        "</div>" +
+        "<div style=\"margin-top:6px;font-size:14px;font-weight:900;color:#ffffff;\">" + (it.title || "") + "</div>" +
+        (it.location ? ("<div style=\"margin-top:3px;font-size:11.5px;color:#94a3b8;\">위치: " + it.location + "</div>") : "") +
+        (it.summary ? ("<p style=\"margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;\">" + it.summary + "</p>") : "") +
+        stepsHtml +
+        tipHtml +
+      "</div>";
+    }).join("");
+    host.innerHTML = "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;\">" +
+      "<div style=\"font-size:13px;font-weight:900;color:#67e8f9;\">📌 신규 반영 공략·암호·파밍 카드 (" + items.length + "건)</div>" +
+      "<span style=\"font-size:11px;color:#94a3b8;\">자동 반영 연동</span>" +
+    "</div>" + cardsHtml;
+  }
+  window.renderAutoUpdateCards = renderAutoUpdateCards;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderAutoUpdateCards, 120); });
+  } else {
+    setTimeout(renderAutoUpdateCards, 120);
+  }
+  window.addEventListener("load", function(){ setTimeout(renderAutoUpdateCards, 300); });
+})();
+/* === GTA6_AUTO_CARD_BRIDGE_END === */
+</script><!-- /gta6AutoCardBridge -->
 </body>
 </html>
