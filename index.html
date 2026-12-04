@@ -2041,67 +2041,7 @@ window.GTA6_DEC04_UPDATES = [
 /* === DEC04_2026_UPDATES_END === */
 </script>
 
-<script id="gta6AutoCardBridge">
-/* === GTA6_AUTO_CARD_BRIDGE_START === */
-(function(){
-  function collectItems(){
-    var list = [];
-    if (Array.isArray(window.GTA6_DEC04_UPDATES)) list = list.concat(window.GTA6_DEC04_UPDATES);
-    if (Array.isArray(window.GTA6_DAILY_UPDATES)) list = list.concat(window.GTA6_DAILY_UPDATES);
-    var seen = {};
-    return list.filter(function(item){
-      if (!item || !item.id) return true;
-      if (seen[item.id]) return false;
-      seen[item.id] = true;
-      return true;
-    });
-  }
-  function renderAutoUpdateCards(){
-    var items = collectItems();
-    var main = document.querySelector("main") || document.body;
-    if (!main) return;
-    var host = document.getElementById("gta6AutoUpdateCardsSection");
-    if (!items.length) { if (host) host.style.display = "none"; return; }
-    if (!host) {
-      host = document.createElement("section");
-      host.id = "gta6AutoUpdateCardsSection";
-      var header = document.querySelector("header");
-      if (header && header.parentElement) header.parentElement.insertBefore(host, header.nextSibling);
-      else main.insertBefore(host, main.firstChild);
-    }
-    host.style.cssText = "max-width:1152px;margin:12px auto 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(34,211,238,0.35);background:rgba(15,23,42,0.92);display:block;";
-    var cardsHtml = items.map(function(it){
-      var codeBadge = (Array.isArray(it.codes) && it.codes.length) ? ("<span style=\"display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:rgba(244,63,94,0.18);color:#fda4af;font-size:11px;font-weight:800;\">암호: " + it.codes.join(" / ") + "</span>") : "";
-      var stepsHtml = Array.isArray(it.steps) && it.steps.length ? ("<ol style=\"margin:8px 0 0 18px;padding:0;font-size:12px;color:#e2e8f0;line-height:1.5;\">" + it.steps.map(function(st){ return "<li style=\"margin-top:3px;\">" + st + "</li>"; }).join("") + "</ol>") : "";
-      var tipHtml = it.tip ? ("<div style=\"margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.28);font-size:11.5px;color:#fde68a;\">💡 " + it.tip + "</div>") : "";
-      return "<div style=\"margin-top:10px;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,0.1);background:rgba(2,6,23,0.75);\">" +
-        "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;\">" +
-          "<span style=\"padding:2px 8px;border-radius:999px;background:rgba(34,211,238,0.16);color:#67e8f9;font-size:11px;font-weight:800;\">" + (it.category || "신규 업데이트") + "</span>" +
-          (it.chapter ? ("<span style=\"padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.15);color:#6ee7b7;font-size:11px;font-weight:800;\">챕터 " + it.chapter + "</span>") : "") +
-          codeBadge +
-        "</div>" +
-        "<div style=\"margin-top:6px;font-size:14px;font-weight:900;color:#ffffff;\">" + (it.title || "") + "</div>" +
-        (it.location ? ("<div style=\"margin-top:3px;font-size:11.5px;color:#94a3b8;\">위치: " + it.location + "</div>") : "") +
-        (it.summary ? ("<p style=\"margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;\">" + it.summary + "</p>") : "") +
-        stepsHtml +
-        tipHtml +
-      "</div>";
-    }).join("");
-    host.innerHTML = "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;\">" +
-      "<div style=\"font-size:13px;font-weight:900;color:#67e8f9;\">📌 신규 반영 공략·암호·파밍 카드 (" + items.length + "건)</div>" +
-      "<span style=\"font-size:11px;color:#94a3b8;\">자동 반영 연동</span>" +
-    "</div>" + cardsHtml;
-  }
-  window.renderAutoUpdateCards = renderAutoUpdateCards;
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderAutoUpdateCards, 120); });
-  } else {
-    setTimeout(renderAutoUpdateCards, 120);
-  }
-  window.addEventListener("load", function(){ setTimeout(renderAutoUpdateCards, 300); });
-})();
-/* === GTA6_AUTO_CARD_BRIDGE_END === */
-</script><!-- /gta6AutoCardBridge -->
+
 
 <script id="gta6DailyUpdatesData">
 /* === GTA6_DAILY_UPDATES_START === */
@@ -2182,5 +2122,130 @@ window.GTA6_DAILY_UPDATES = [
 if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.renderAutoUpdateCards, 150); }
 /* === GTA6_DAILY_UPDATES_END === */
 </script>
+
+<script id="gta6AutoCardBridge">
+/* === GTA6_AUTO_CARD_BRIDGE_START === */
+(function(){
+  var CHK_KEY = "gta6_daily_cards_done_v1";
+  function getDone(){ try { return JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch(e){ return {}; } }
+  function setDone(map){ try { localStorage.setItem(CHK_KEY, JSON.stringify(map)); } catch(e){} }
+  function collectAll(){
+    var raw = [];
+    if (Array.isArray(window.GTA6_DAILY_UPDATES)) raw = raw.concat(window.GTA6_DAILY_UPDATES);
+    if (Array.isArray(window.GTA6_DEC04_UPDATES)) raw = raw.concat(window.GTA6_DEC04_UPDATES);
+    var seenTitle = {};
+    var seenId = {};
+    return raw.filter(function(it){
+      if (!it) return false;
+      if (it.id && seenId[it.id]) return false;
+      var normT = String(it.title || "").replace(/\s+/g, "").trim();
+      if (normT && seenTitle[normT]) return false;
+      if (it.id) seenId[it.id] = true;
+      if (normT) seenTitle[normT] = true;
+      return true;
+    });
+  }
+  function isMissionItem(it){
+    var cat = String(it.category || "");
+    return /미션|동선|챕터/i.test(cat);
+  }
+  function buildCardListHtml(items, doneMap, rerenderFnName){
+    return items.map(function(it){
+      var id = it.id || it.title;
+      var checked = !!doneMap[id];
+      var codeBadge = (Array.isArray(it.codes) && it.codes.length) ? ("<span style=\"padding:2px 7px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10.5px;font-weight:800;\">암호: " + it.codes.join(" / ") + "</span>") : "";
+      var stepsHtml = (Array.isArray(it.steps) && it.steps.length) ? ("<ol style=\"margin:7px 0 0 18px;padding:0;font-size:11.5px;color:#e2e8f0;line-height:1.5;\">" + it.steps.map(function(st){ return "<li style=\"margin-top:2px;\">" + st + "</li>"; }).join("") + "</ol>") : "";
+      var tipHtml = it.tip ? ("<div style=\"margin-top:7px;padding:6px 9px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.26);font-size:11px;color:#fde68a;\">💡 " + it.tip + "</div>") : "";
+      return "<div style=\"margin-top:9px;padding:11px 12px;border-radius:13px;border:1px solid " + (checked ? "rgba(16,185,129,0.35)" : "rgba(255,255,255,0.1)") + ";background:" + (checked ? "rgba(16,185,129,0.08)" : "rgba(2,6,23,0.78)") + ";\">" +
+        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:8px;\">" +
+          "<label style=\"display:flex;align-items:flex-start;gap:8px;cursor:pointer;\">" +
+            "<input type=\"checkbox\" data-daily-chk=\"" + String(id).replace(/"/g, "&quot;") + "\" " + (checked ? "checked" : "") + " style=\"margin-top:3px;width:16px;height:16px;accent-color:#10b981;\">" +
+            "<div>" +
+              "<div style=\"font-size:13.5px;font-weight:900;color:" + (checked ? "#86efac" : "#ffffff") + ";" + (checked ? "text-decoration:line-through;opacity:0.8;" : "") + "\">" + (it.title || "") + "</div>" +
+              (it.location ? ("<div style=\"margin-top:2px;font-size:11px;color:#94a3b8;\">위치: " + it.location + "</div>") : "") +
+            "</div>" +
+          "</label>" +
+          "<div style=\"display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;shrink:0;\">" +
+            "<span style=\"padding:2px 7px;border-radius:999px;background:rgba(34,211,238,0.16);color:#67e8f9;font-size:10.5px;font-weight:800;\">" + (it.category || "추가 공략") + "</span>" +
+            (it.chapter ? ("<span style=\"padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:10.5px;font-weight:800;\">Ch." + it.chapter + "</span>") : "") +
+            codeBadge +
+          "</div>" +
+        "</div>" +
+        (it.summary ? ("<p style=\"margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;\">" + it.summary + "</p>") : "") +
+        stepsHtml +
+        tipHtml +
+      "</div>";
+    }).join("");
+  }
+  function bindCheckboxes(root){
+    if (!root) return;
+    root.querySelectorAll("[data-daily-chk]").forEach(function(cb){
+      if (cb.dataset.bound) return;
+      cb.dataset.bound = "1";
+      cb.addEventListener("change", function(){
+        var map = getDone();
+        map[cb.dataset.dailyChk] = cb.checked;
+        setDone(map);
+        renderAutoUpdateCards();
+      });
+    });
+  }
+  function mountToPanel(panelEl, boxId, heading, items){
+    if (!panelEl) return;
+    var box = document.getElementById(boxId);
+    if (!items.length){ if (box) box.remove(); return; }
+    if (!box){
+      box = document.createElement("div");
+      box.id = boxId;
+      panelEl.insertBefore(box, panelEl.firstChild);
+    }
+    var doneMap = getDone();
+    var doneCnt = items.filter(function(x){ return !!doneMap[x.id || x.title]; }).length;
+    box.style.cssText = "margin:0 0 14px;padding:13px 14px;border-radius:16px;border:1px solid rgba(34,211,238,0.34);background:rgba(15,23,42,0.92);";
+    box.innerHTML = "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;\">" +
+      "<div style=\"font-size:13.5px;font-weight:900;color:#67e8f9;\">" + heading + "</div>" +
+      "<span style=\"font-size:11px;font-weight:800;color:#6ee7b7;\">완료 " + doneCnt + " / " + items.length + "</span>" +
+    "</div>" + buildCardListHtml(items, doneMap);
+    bindCheckboxes(box);
+  }
+  function renderAutoUpdateCards(){
+    // 1. 메인(오늘의 뉴스) 상단 고정 박스는 제거해 뉴스 탭 본연의 역할 유지
+    var legacyTop = document.getElementById("gta6AutoUpdateCardsSection");
+    if (legacyTop) legacyTop.remove();
+    var all = collectAll();
+    if (!all.length) return;
+    var farmingItems = all.filter(function(it){ return !isMissionItem(it); });
+    var missionItems = all.filter(function(it){ return isMissionItem(it); });
+    // 2. 통합 파밍·히든 탭 내부에 누적 배치
+    var fPanel = document.getElementById("farmingHubPanel") || document.getElementById("view-farm");
+    mountToPanel(fPanel, "gta6RoutedFarmingBox", "🎒 일일 추가 파밍·전설무기·암호 누적 (" + farmingItems.length + "건)", farmingItems);
+    // 3. 챕터별 미션 탭(전체 미션 및 해당 챕터 뷰) 내부에 누적 배치
+    var mPanel = document.getElementById("missionGuidePanel");
+    mountToPanel(mPanel, "gta6RoutedMissionAllBox", "📖 일일 추가 챕터·동선 체크 누적 (" + missionItems.length + "건)", missionItems);
+    var chView = document.getElementById("missionChapterTipView");
+    if (chView && chView.style.display !== "none"){
+      var h2 = chView.querySelector("h2");
+      var chMatch = h2 ? (h2.textContent || "").match(/챕터\s*([1-5])/) : null;
+      var curCh = chMatch ? Number(chMatch[1]) : 1;
+      var chFiltered = all.filter(function(it){ return Number(it.chapter || 1) === curCh; });
+      mountToPanel(chView, "gta6RoutedChapterBox", "📌 챕터 " + curCh + " 추가 공략·암호·파밍 체크 (" + chFiltered.length + "건)", chFiltered);
+    }
+  }
+  window.renderAutoUpdateCards = renderAutoUpdateCards;
+  document.addEventListener("click", function(e){
+    if (e.target && e.target.closest("button, [role=\"tab\"]")){
+      setTimeout(renderAutoUpdateCards, 60);
+      setTimeout(renderAutoUpdateCards, 180);
+    }
+  }, true);
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderAutoUpdateCards, 150); });
+  } else {
+    setTimeout(renderAutoUpdateCards, 150);
+  }
+  window.addEventListener("load", function(){ setTimeout(renderAutoUpdateCards, 350); });
+})();
+/* === GTA6_AUTO_CARD_BRIDGE_END === */
+</script><!-- /gta6AutoCardBridge -->
 </body>
 </html>
