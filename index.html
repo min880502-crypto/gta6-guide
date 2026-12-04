@@ -2123,127 +2123,126 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
 /* === GTA6_DAILY_UPDATES_END === */
 </script>
 
+
+
 <script id="gta6AutoCardBridge">
 /* === GTA6_AUTO_CARD_BRIDGE_START === */
 (function(){
-  var CHK_KEY = "gta6_daily_cards_done_v1";
-  function getDone(){ try { return JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch(e){ return {}; } }
-  function setDone(map){ try { localStorage.setItem(CHK_KEY, JSON.stringify(map)); } catch(e){} }
-  function collectAll(){
+  function mapCategory(cat){
+    var s = String(cat || "");
+    if (/무기|장비/.test(s)) return "gear";
+    if (/암호|금고|벙커/.test(s)) return "safe";
+    if (/시계|수집|서적|명상/.test(s)) return "collectible";
+    if (/자금|돈|수익/.test(s)) return "money";
+    if (/차량|이동/.test(s)) return "vehicle";
+    return "hidden";
+  }
+  function collectDailyItems(){
     var raw = [];
     if (Array.isArray(window.GTA6_DAILY_UPDATES)) raw = raw.concat(window.GTA6_DAILY_UPDATES);
     if (Array.isArray(window.GTA6_DEC04_UPDATES)) raw = raw.concat(window.GTA6_DEC04_UPDATES);
-    var seenTitle = {};
-    var seenId = {};
+    var seen = {};
     return raw.filter(function(it){
-      if (!it) return false;
-      if (it.id && seenId[it.id]) return false;
-      var normT = String(it.title || "").replace(/\s+/g, "").trim();
-      if (normT && seenTitle[normT]) return false;
-      if (it.id) seenId[it.id] = true;
-      if (normT) seenTitle[normT] = true;
+      if (!it || !it.title) return false;
+      var key = String(it.title).replace(/\s+/g, "").trim();
+      if (seen[key]) return false;
+      seen[key] = true;
       return true;
     });
   }
-  function isMissionItem(it){
-    var cat = String(it.category || "");
-    return /미션|동선|챕터/i.test(cat);
-  }
-  function buildCardListHtml(items, doneMap, rerenderFnName){
-    return items.map(function(it){
-      var id = it.id || it.title;
-      var checked = !!doneMap[id];
-      var codeBadge = (Array.isArray(it.codes) && it.codes.length) ? ("<span style=\"padding:2px 7px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10.5px;font-weight:800;\">암호: " + it.codes.join(" / ") + "</span>") : "";
-      var stepsHtml = (Array.isArray(it.steps) && it.steps.length) ? ("<ol style=\"margin:7px 0 0 18px;padding:0;font-size:11.5px;color:#e2e8f0;line-height:1.5;\">" + it.steps.map(function(st){ return "<li style=\"margin-top:2px;\">" + st + "</li>"; }).join("") + "</ol>") : "";
-      var tipHtml = it.tip ? ("<div style=\"margin-top:7px;padding:6px 9px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.26);font-size:11px;color:#fde68a;\">💡 " + it.tip + "</div>") : "";
-      return "<div style=\"margin-top:9px;padding:11px 12px;border-radius:13px;border:1px solid " + (checked ? "rgba(16,185,129,0.35)" : "rgba(255,255,255,0.1)") + ";background:" + (checked ? "rgba(16,185,129,0.08)" : "rgba(2,6,23,0.78)") + ";\">" +
-        "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:8px;\">" +
-          "<label style=\"display:flex;align-items:flex-start;gap:8px;cursor:pointer;\">" +
-            "<input type=\"checkbox\" data-daily-chk=\"" + String(id).replace(/"/g, "&quot;") + "\" " + (checked ? "checked" : "") + " style=\"margin-top:3px;width:16px;height:16px;accent-color:#10b981;\">" +
-            "<div>" +
-              "<div style=\"font-size:13.5px;font-weight:900;color:" + (checked ? "#86efac" : "#ffffff") + ";" + (checked ? "text-decoration:line-through;opacity:0.8;" : "") + "\">" + (it.title || "") + "</div>" +
-              (it.location ? ("<div style=\"margin-top:2px;font-size:11px;color:#94a3b8;\">위치: " + it.location + "</div>") : "") +
-            "</div>" +
-          "</label>" +
-          "<div style=\"display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;shrink:0;\">" +
-            "<span style=\"padding:2px 7px;border-radius:999px;background:rgba(34,211,238,0.16);color:#67e8f9;font-size:10.5px;font-weight:800;\">" + (it.category || "추가 공략") + "</span>" +
-            (it.chapter ? ("<span style=\"padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:10.5px;font-weight:800;\">Ch." + it.chapter + "</span>") : "") +
-            codeBadge +
-          "</div>" +
-        "</div>" +
-        (it.summary ? ("<p style=\"margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;\">" + it.summary + "</p>") : "") +
-        stepsHtml +
-        tipHtml +
-      "</div>";
-    }).join("");
-  }
-  function bindCheckboxes(root){
-    if (!root) return;
-    root.querySelectorAll("[data-daily-chk]").forEach(function(cb){
-      if (cb.dataset.bound) return;
-      cb.dataset.bound = "1";
-      cb.addEventListener("change", function(){
-        var map = getDone();
-        map[cb.dataset.dailyChk] = cb.checked;
-        setDone(map);
-        renderAutoUpdateCards();
-      });
+  function hideNewsSections(){
+    document.querySelectorAll("main > section, [id^=\"view-\"]").forEach(function(el){
+      if (el.id === "farmingHubPanel" || el.id === "missionGuidePanel" || el.id === "missionChapterTipView") return;
+      el.style.display = "none";
     });
+    var newsBox = document.getElementById("dailyNewsAutoContainer");
+    if (newsBox && newsBox.parentElement) newsBox.parentElement.style.display = "none";
   }
-  function mountToPanel(panelEl, boxId, heading, items){
-    if (!panelEl) return;
-    var box = document.getElementById(boxId);
-    if (!items.length){ if (box) box.remove(); return; }
-    if (!box){
-      box = document.createElement("div");
-      box.id = boxId;
-      panelEl.insertBefore(box, panelEl.firstChild);
+  function restoreNewsSections(){
+    var newsView = document.getElementById("view-news") || document.querySelector("main > section");
+    if (newsView && newsView.id !== "farmingHubPanel" && newsView.id !== "missionGuidePanel" && newsView.id !== "missionChapterTipView") {
+      newsView.style.display = "";
     }
-    var doneMap = getDone();
-    var doneCnt = items.filter(function(x){ return !!doneMap[x.id || x.title]; }).length;
-    box.style.cssText = "margin:0 0 14px;padding:13px 14px;border-radius:16px;border:1px solid rgba(34,211,238,0.34);background:rgba(15,23,42,0.92);";
-    box.innerHTML = "<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;\">" +
-      "<div style=\"font-size:13.5px;font-weight:900;color:#67e8f9;\">" + heading + "</div>" +
-      "<span style=\"font-size:11px;font-weight:800;color:#6ee7b7;\">완료 " + doneCnt + " / " + items.length + "</span>" +
-    "</div>" + buildCardListHtml(items, doneMap);
-    bindCheckboxes(box);
+    var newsBox = document.getElementById("dailyNewsAutoContainer");
+    if (newsBox && newsBox.parentElement) newsBox.parentElement.style.display = "";
   }
-  function renderAutoUpdateCards(){
-    // 1. 메인(오늘의 뉴스) 상단 고정 박스는 제거해 뉴스 탭 본연의 역할 유지
-    var legacyTop = document.getElementById("gta6AutoUpdateCardsSection");
-    if (legacyTop) legacyTop.remove();
-    var all = collectAll();
-    if (!all.length) return;
-    var farmingItems = all.filter(function(it){ return !isMissionItem(it); });
-    var missionItems = all.filter(function(it){ return isMissionItem(it); });
-    // 2. 통합 파밍·히든 탭 내부에 누적 배치
-    var fPanel = document.getElementById("farmingHubPanel") || document.getElementById("view-farm");
-    mountToPanel(fPanel, "gta6RoutedFarmingBox", "🎒 일일 추가 파밍·전설무기·암호 누적 (" + farmingItems.length + "건)", farmingItems);
-    // 3. 챕터별 미션 탭(전체 미션 및 해당 챕터 뷰) 내부에 누적 배치
+  function openFarmingTabClean(){
+    hideNewsSections();
     var mPanel = document.getElementById("missionGuidePanel");
-    mountToPanel(mPanel, "gta6RoutedMissionAllBox", "📖 일일 추가 챕터·동선 체크 누적 (" + missionItems.length + "건)", missionItems);
     var chView = document.getElementById("missionChapterTipView");
-    if (chView && chView.style.display !== "none"){
-      var h2 = chView.querySelector("h2");
-      var chMatch = h2 ? (h2.textContent || "").match(/챕터\s*([1-5])/) : null;
-      var curCh = chMatch ? Number(chMatch[1]) : 1;
-      var chFiltered = all.filter(function(it){ return Number(it.chapter || 1) === curCh; });
-      mountToPanel(chView, "gta6RoutedChapterBox", "📌 챕터 " + curCh + " 추가 공략·암호·파밍 체크 (" + chFiltered.length + "건)", chFiltered);
+    var subBar = document.getElementById("missionSubTreeBar");
+    if (mPanel) mPanel.style.display = "none";
+    if (chView) chView.style.display = "none";
+    if (subBar) subBar.style.display = "none";
+    var fPanel = document.getElementById("farmingHubPanel");
+    if (fPanel) {
+      fPanel.style.display = "block";
+      // 1) 기존 35건 통합 파밍·히든 도감 UI가 비어 있으면 먼저 렌더링
+      if (typeof renderFarmingPanel === "function" && !document.getElementById("farmingSearchInput")) {
+        renderFarmingPanel();
+      }
+      // 2) 일일 추가 파밍·무기·암호 항목을 상단 별도 띠가 아닌 도감 안으로 자연스럽게 표시
+      var items = collectDailyItems().filter(function(it){ return !/미션|동선|챕터/i.test(String(it.category || "")); });
+      var listHost = document.getElementById("farmingHubList") || fPanel;
+      var oldBox = document.getElementById("gta6RoutedFarmingBox");
+      if (oldBox) oldBox.remove();
+      if (items.length) {
+        var wrap = document.createElement("div");
+        wrap.id = "gta6RoutedFarmingBox";
+        wrap.style.cssText = "margin:12px 0 6px;padding:12px 14px;border-radius:14px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.07);";
+        var doneMap = {};
+        try { doneMap = JSON.parse(localStorage.getItem("gta6_farming_hub_v1") || "{}"); } catch(e){}
+        wrap.innerHTML = "<div style=\"font-size:13px;font-weight:900;color:#6ee7b7;margin-bottom:6px;\">🆕 일일 신규 합류 파밍·무기·암호 (" + items.length + "건)</div>" + items.map(function(it){
+          var id = it.id || it.title;
+          var chk = !!doneMap[id];
+          var codeBadge = (Array.isArray(it.codes) && it.codes.length) ? (" <span style=\"padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.22);color:#e9d5ff;font-size:10px;font-weight:800;\">🔑 " + it.codes.join(" / ") + "</span>") : "";
+          var steps = (Array.isArray(it.steps) && it.steps.length) ? ("<ol style=\"margin:5px 0 0 18px;padding:0;font-size:11.5px;color:#cbd5e1;\">" + it.steps.map(function(s){ return "<li>" + s + "</li>"; }).join("") + "</ol>") : "";
+          return "<div style=\"margin-top:7px;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,0.09);background:rgba(15,23,42,0.85);\">" +
+            "<label style=\"display:flex;align-items:flex-start;gap:8px;cursor:pointer;\">" +
+              "<input type=\"checkbox\" data-fhub-sync=\"" + String(id).replace(/"/g, "&quot;") + "\" " + (chk ? "checked" : "") + " style=\"margin-top:3px;width:16px;height:16px;accent-color:#10b981;\">" +
+              "<div><div style=\"font-size:13px;font-weight:800;color:" + (chk ? "#86efac" : "#ffffff") + ";" + (chk ? "text-decoration:line-through;" : "") + "\">" + it.title + codeBadge + "</div>" +
+              (it.location ? ("<div style=\"font-size:11px;color:#94a3b8;margin-top:2px;\">📍 " + it.location + "</div>") : "") + "</div>" +
+            "</label>" + steps +
+            (it.tip ? ("<div style=\"margin-top:5px;font-size:11px;color:#fde68a;\">💡 " + it.tip + "</div>") : "") +
+          "</div>";
+        }).join("");
+        listHost.insertBefore(wrap, listHost.firstChild);
+        wrap.querySelectorAll("[data-fhub-sync]").forEach(function(cb){
+          cb.addEventListener("change", function(){
+            var m = {};
+            try { m = JSON.parse(localStorage.getItem("gta6_farming_hub_v1") || "{}"); } catch(e){}
+            m[cb.dataset.fhubSync] = cb.checked;
+            try { localStorage.setItem("gta6_farming_hub_v1", JSON.stringify(m)); } catch(e){}
+            openFarmingTabClean();
+          });
+        });
+      }
     }
   }
-  window.renderAutoUpdateCards = renderAutoUpdateCards;
+  window.renderAutoUpdateCards = function(){
+    var fPanel = document.getElementById("farmingHubPanel");
+    if (fPanel && fPanel.style.display === "block") openFarmingTabClean();
+  };
   document.addEventListener("click", function(e){
-    if (e.target && e.target.closest("button, [role=\"tab\"]")){
-      setTimeout(renderAutoUpdateCards, 60);
-      setTimeout(renderAutoUpdateCards, 180);
+    var btn = e.target && e.target.closest("button, [role=\"tab\"]");
+    if (!btn) return;
+    var txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+    if (btn.id === "farmingHubTabBtn" || txt.indexOf("통합 파밍") !== -1) {
+      setTimeout(openFarmingTabClean, 10);
+      setTimeout(openFarmingTabClean, 120);
+    } else if (btn.id === "missionTabBtn" || txt.indexOf("챕터별 미션") !== -1) {
+      setTimeout(hideNewsSections, 10);
+      setTimeout(hideNewsSections, 120);
+    } else if (txt.indexOf("오늘의 뉴스") !== -1 || btn.id === "goHomeBtn") {
+      var fPanel = document.getElementById("farmingHubPanel");
+      if (fPanel) fPanel.style.display = "none";
+      setTimeout(restoreNewsSections, 20);
+    } else if (txt.indexOf("전술 지도") !== -1 || txt.indexOf("전설 무기") !== -1 || txt.indexOf("금고") !== -1 || txt.indexOf("도감") !== -1) {
+      var fPanel2 = document.getElementById("farmingHubPanel");
+      if (fPanel2) fPanel2.style.display = "none";
+      setTimeout(hideNewsSections, 20);
     }
   }, true);
-  if (document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderAutoUpdateCards, 150); });
-  } else {
-    setTimeout(renderAutoUpdateCards, 150);
-  }
-  window.addEventListener("load", function(){ setTimeout(renderAutoUpdateCards, 350); });
 })();
 /* === GTA6_AUTO_CARD_BRIDGE_END === */
 </script><!-- /gta6AutoCardBridge -->
