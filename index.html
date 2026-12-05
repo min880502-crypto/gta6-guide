@@ -2246,5 +2246,50 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
 })();
 /* === GTA6_AUTO_CARD_BRIDGE_END === */
 </script><!-- /gta6AutoCardBridge -->
+
+<script>
+/* === DAILY_PACK_2026_12_05_START === */
+(function(){
+  window.GTA6_DAILY_PACK_1205 = {"date":"2026-12-05","news":[{"id":"news_2026_12_05_patch","title":"월요일 패치 리듬 속 12/07 차기 패치 전망 & 비네트·의상 버그 이슈","badge":"PATCH & ISSUE","date":"2026-12-05","summary":"11월 23일·11월 30일 월요일 패치 흐름에 따라 12월 7일 전후 안정화 패치 가능성이 주목받고 있으며, 화면 가장자리 비네트 효과와 저장 의상·방탄복 겹침, 관계도 감소 피드백이 이어지고 있습니다.","points":["기존 패치 기조상 신규 콘텐츠보다 안정성 및 기존 버그 수정 중심일 가능성이 높음","비네트 효과는 아트 디렉션 의도 및 과도한 강도 버그 수정 이력이 있으며 옵션 요청이 지속됨","중요 분기 및 미션 전 별도 수동 저장 슬롯 분리가 여전히 가장 안전함"]},{"id":"news_2026_12_05_pc_store","title":"비공식 포트 조치 공지 속 공식 PC 버전 언급 & 12/03 락스타 스토어 신규 굿즈","badge":"COMMUNITY & STORE","date":"2026-12-05","summary":"비공식 포팅 프로젝트 관련 저작권 조치 공지에서 상용 PC 출시 전 무단 빌드 배포를 지적하는 문구가 화제가 되었고, 12월 3일 락스타 스토어에 신규 GTA 6 컬렉션 상품이 추가되었습니다.","points":["공식 PC 출시 여부에 대한 커뮤니티 관심이 재점화됨","12월 3일 락스타 스토어 신규 굿즈 라인업 업데이트","공식 앨범(Deluxe Edition) 발매 이후 사운드트랙·굿즈 관련 소식 지속"]}],"tips":["[무기 운용] 고유/전설 변종 무기는 파츠·도색 개조가 제한되므로, 커스터마이징은 일반 총기 구매 후 진행하고 고유 무기는 1회 습득으로 등록·보관함 정리 기준으로 활용하세요.","[챕터 1~2 무기·파밍] 도니 H&L .38(Don Gone 차량 파괴 전 트렁크) 외에도 Hamlet Storage 뒤 Hobo \"Marabunta Grande\", Balsero Black Eagle 창고 옆 M306 TMR, Tequesta Sunrise Motel 차고 Cockroach Xtreme 556, Brooks Boatworks 2층 Clunker 556 위치를 체크하세요.","[초반 자금 배분] BuckMe 은행 계좌 개설 후 Moreland 850·Duke 556·Laird 350 등 핵심 총기를 우선 확보하고, 챕터 3 Cooties 완료 시 Bae-Luxe's Bat 등 미션 보상 무기도 놓치지 마세요."],"chapters":[{"id":"ch1","chapterNum":1,"title":"챕터 1 · Just Like Paradise","spoilerLocked":false,"missions":[{"id":"ch1_unique_hobo_sh","num":91,"title":"무료 고유 샷건 · Hobo \"Marabunta Grande\" (햄릿 창고 뒤)","enTitle":"Hobo Marabunta Grande Shotgun","hidden":true,"missable":false,"saveWarn":false,"summary":"햄릿 전당포 뒤 Hamlet Storage 구역 바닥의 열린 무기 케이스에서 회수할 수 있는 고유 샷건입니다.","steps":["Hamlet Storage 구역 진입","전당포 뒤편 바닥의 열린 건케이스 확인","회수하여 무기 보관함/트렁크 등록"],"tips":"챕터 1 자유 탐색 구간에서도 회수 가능한 무료 고유 무기입니다.","yt":"","updatedAt":"2026-12-05"}]},{"id":"ch3","chapterNum":3,"title":"챕터 3 · Bayside & Vice City","spoilerLocked":true,"missions":[{"id":"ch3_cooties_bat","num":92,"title":"미션 완료 보상 · Bae-Luxe's Bat (Cooties)","enTitle":"Bae-Luxe Bat","hidden":true,"missable":false,"saveWarn":false,"summary":"챕터 3 미션 Cooties 완료 시 획득할 수 있는 고유 근접 무기입니다.","steps":["챕터 3 미션 Cooties 진행 및 완료","보상으로 지급되는 Bae-Luxe's Bat 확인"],"tips":"고유 변종은 개조 불가이므로 기본 사양 그대로 보관함·컬렉션에 반영됩니다.","yt":"","updatedAt":"2026-12-05"}]}]};
+  function renderDaily1205(){
+    var mainEl = document.querySelector("main") || document.body;
+    if (!mainEl || document.getElementById("dailyPack1205Card")) return;
+    var box = document.createElement("section");
+    box.id = "dailyPack1205Card";
+    box.style.cssText = "max-width:1152px;margin:14px auto;padding:14px 16px;border-radius:16px;border:1px solid rgba(34,211,238,0.3);background:rgba(15,23,42,0.92);";
+    var h = document.createElement("div");
+    h.style.cssText = "font-size:12px;font-weight:900;color:#67e8f9;letter-spacing:0.05em;";
+    h.textContent = "오늘(" + pack.date + ") 자동 반영 뉴스 · 무기 · 공략 요약";
+    box.appendChild(h);
+    (pack.news || []).forEach(function(n){
+      var card = document.createElement("div");
+      card.style.cssText = "margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(2,6,23,0.75);border:1px solid rgba(255,255,255,0.08);";
+      var t = document.createElement("div");
+      t.style.cssText = "font-size:13px;font-weight:800;color:#ffffff;";
+      t.textContent = "[" + n.badge + "] " + n.title;
+      var p = document.createElement("p");
+      p.style.cssText = "margin:4px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;";
+      p.textContent = n.summary;
+      card.appendChild(t); card.appendChild(p); box.appendChild(card);
+    });
+    var ul = document.createElement("ul");
+    ul.style.cssText = "margin:10px 0 0 18px;padding:0;font-size:12px;color:#e2e8f0;line-height:1.55;";
+    (pack.tips || []).forEach(function(tip){
+      var li = document.createElement("li");
+      li.style.marginTop = "4px";
+      li.textContent = tip;
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var firstSec = mainEl.querySelector("section");
+    if (firstSec && firstSec.parentElement) firstSec.parentElement.insertBefore(box, firstSec);
+    else mainEl.insertBefore(box, mainEl.firstChild);
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", renderDaily1205); }
+  else { renderDaily1205(); }
+})();
+/* === DAILY_PACK_2026_12_05_END === */
+</script>
+</script>
 </body>
 </html>
