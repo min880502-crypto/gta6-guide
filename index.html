@@ -3461,5 +3461,54 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderCarsPanel, 260); }); else setTimeout(renderCarsPanel, 260);
 })();
 </script><!-- /gta6HiddenCars19Panel -->
+
+<script id="gta6WatchesPanel">
+(function(){
+  var STORAGE_WT = "gta6_watches_v1";
+  /* === WATCHES_DATA_START === */
+  var WATCHES_LIST = [{"id":"wt_patek_capri","ch":1,"name":"파텍 필립 노틸러스 — 노박 로랑 아르고너트 (Novak Laurent Argonaut)","loc":"맵 서쪽 카프리(Capri) 주택 · 좌측 강제 진입 후 우측 꺾어 좌측 침실 침대 위","wear":"탈의실 · 거점 액세서리 메뉴","tip":"집 정면에서 좌측으로 돌아 강제 진입(내부 NPC 무시 또는 제압) 후 침대 위에서 무료 획득.","yt":"https://www.youtube.com/results?search_query=GTA+6+Patek+Philippe+Nautilus+Capri+watch"},{"id":"wt_gold_rolex_ap","ch":1,"name":"아가릿TV 소개 명품 시계 라인업 (금 롤렉스 · 올블랙 AP 등)","loc":"카프리·바이스 시티 일대 주택 침실/서랍장 및 상점/액세서리 슬롯","wear":"탈의실 · 시계/액세서리 슬롯","tip":"인게임 상표명은 실제 브랜드와 다르게 표기되므로 위치·외형·액세서리 메뉴에서 확인하세요.","yt":"https://www.youtube.com/results?search_query=GTA+6+%EB%AA%85%ED%92%88+%EC%8B%9C%EA%B3%84+%ED%8C%8C%EB%B0%8D"},{"id":"wt_gold_clock_icon","ch":1,"name":"미니맵 황금 시계 아이콘 & 시간대 한정 시계/이벤트 기믹","loc":"레오니다 전역 탐색 중 미니맵 황금 시계 표시 지점","wear":"탐색 단서 · 시간대 확인","tip":"근처 접근 시 미니맵에 황금 시계 아이콘이 뜨면 시간대 조건이 걸린 이벤트·단서이므로 시각을 맞춰 확인하세요.","yt":"https://www.youtube.com/results?search_query=GTA+6+golden+clock+icon+time+event"},{"id":"wt_safehouse_wardrobe","ch":1,"name":"세이프하우스 옷장 · 액세서리 착용 및 챕터 전환 전 점검","loc":"Ch.1 제이슨 집 → Ch.2 스탈렛 모텔 → Ch.3 베이사이드 → Ch.4 Y 호텔 → Ch.5 펜트하우스","wear":"거점 옷장 / 액세서리","tip":"획득한 시계·액세서리는 세이프하우스 옷장이나 액세서리 메뉴에서 바로 착용할 수 있습니다.","yt":"https://www.youtube.com/results?search_query=GTA+6+change+watch+accessories+wardrobe"}];
+  /* === WATCHES_DATA_END === */
+  function loadWt(){ try { return JSON.parse(localStorage.getItem(STORAGE_WT) || "{}"); } catch(e){ return {}; } }
+  function saveWt(v){ try { localStorage.setItem(STORAGE_WT, JSON.stringify(v)); } catch(e){} }
+  function mk(tag, css, txt){ var el = document.createElement(tag); if (css) el.style.cssText = css; if (txt !== undefined) el.textContent = txt; return el; }
+  function renderWatchesPanel(){
+    var fPanel = document.getElementById("farmingHubPanel");
+    if (!fPanel) return;
+    var box = document.getElementById("watchesPanelWrapper");
+    if (!box) {
+      box = mk("div", "margin-top:14px;padding:14px;border-radius:16px;border:1px solid rgba(251,191,36,0.42);background:rgba(15,23,42,0.95);");
+      box.id = "watchesPanelWrapper";
+      fPanel.appendChild(box);
+    }
+    box.innerHTML = "";
+    var wMap = loadWt();
+    var done = WATCHES_LIST.filter(function(w){ return !!wMap[w.id]; }).length;
+    var top = mk("div", "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;");
+    top.appendChild(mk("div", "font-size:15px;font-weight:900;color:#fcd34d;", "⌚ 명품 시계 & 시계 기믹 도감 (" + WATCHES_LIST.length + "건)"));
+    top.appendChild(mk("span", "padding:3px 10px;border-radius:999px;background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);color:#fef08a;font-size:11.5px;font-weight:800;", done + " / " + WATCHES_LIST.length + " 확인"));
+    box.appendChild(top);
+    box.appendChild(mk("div", "font-size:11px;color:#94a3b8;margin-bottom:10px;line-height:1.45;", "• 신규 시계·액세서리 공략이 발견되면 매일 오전 9시 자동 업데이트 시 이 도감과 오늘의 뉴스 요약에 함께 반영됩니다."));
+    var list = mk("div", "display:grid;gap:7px;");
+    WATCHES_LIST.forEach(function(w){
+      var chk = !!wMap[w.id];
+      var row = mk("div", "padding:9px 11px;border-radius:11px;border:1px solid " + (chk?"rgba(16,185,129,0.42)":"rgba(255,255,255,0.09)") + ";background:" + (chk?"rgba(6,78,59,0.2)":"rgba(2,6,23,0.78)") + ";display:flex;align-items:flex-start;gap:8px;");
+      var cb = mk("input", "margin-top:3px;width:15px;height:15px;accent-color:#fbbf24;cursor:pointer;flex-shrink:0;"); cb.type = "checkbox"; cb.checked = chk;
+      cb.onchange = function(){ var m = loadWt(); m[w.id] = cb.checked; saveWt(m); renderWatchesPanel(); };
+      var body = mk("div", "flex:1;min-width:0;");
+      var head = mk("div", "display:flex;flex-wrap:wrap;align-items:center;gap:5px;");
+      head.appendChild(mk("span", "padding:1px 6px;border-radius:6px;background:rgba(251,191,36,0.16);color:#fcd34d;font-size:10px;font-weight:800;", w.wear));
+      head.appendChild(mk("span", "font-size:12px;font-weight:800;color:" + (chk?"#94a3b8;text-decoration:line-through;":"#fff;"), w.name));
+      var a = mk("a", "padding:2px 7px;border-radius:6px;background:rgba(244,63,94,0.2);border:1px solid rgba(244,63,94,0.45);color:#fecdd3;font-size:10px;font-weight:800;text-decoration:none;", "▶ 유튜브 ↗"); a.href = w.yt; a.target = "_blank"; a.rel = "noopener noreferrer"; head.appendChild(a);
+      body.appendChild(head);
+      body.appendChild(mk("div", "margin-top:3px;font-size:11px;color:#cbd5e1;font-weight:700;", "📍 " + w.loc));
+      body.appendChild(mk("div", "margin-top:2px;font-size:11px;color:#94a3b8;line-height:1.4;", w.tip));
+      row.appendChild(cb); row.appendChild(body); list.appendChild(row);
+    });
+    box.appendChild(list);
+  }
+  document.addEventListener("click", function(e){ var b = e.target && e.target.closest("button,[role=tab]"); if (b && (b.id==="farmingHubTabBtn" || (b.textContent||"").indexOf("통합 파밍")!==-1)) setTimeout(renderWatchesPanel, 90); }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderWatchesPanel, 280); }); else setTimeout(renderWatchesPanel, 280);
+})();
+</script><!-- /gta6WatchesPanel -->
 </body>
 </html>
