@@ -156,7 +156,7 @@
         <button data-tab="news" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">📰 오늘의 뉴스</button>
         <button data-tab="map" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🗺️ 전술 지도</button>
         <button data-tab="ch1" class="tab-btn hidden" style="display:none;">챕터 1 체크</button>
-        <button data-tab="weapons" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🔫 전설 무기 18</button>
+        <button data-tab="weapons" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🔫 전설 무기</button>
         <button data-tab="safes" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">🔐 금고 & 수집</button>
         <button data-tab="codex" class="tab-btn rounded-xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-slate-300 transition hover:text-white">📚 GTABase·Odelun 도감</button>
         <button data-tab="ch2" class="tab-btn hidden" style="display:none;">챕터 2 &amp; 팁</button>
@@ -566,10 +566,10 @@
         badge: '공략 · 패치 동향',
         date: '2026-12-01 21:39 기준',
         title: 'PS5 Slim 챕터 1~2 안정성 점검: 관광사기 전 수동 저장 & 턴트 리퍼 38 반영 완료',
-        summary: '아가릿TV 및 GTABase·Odelun 최신 검증 데이터 기준으로 챕터 1 파밍 8단계($15,634)와 전설 무기 18종(턴트 리퍼 38 포함) 위치가 공략집에 동기화되었습니다.',
+        summary: '아가릿TV 및 GTABase·Odelun 최신 검증 데이터 기준으로 챕터 1 파밍 8단계($15,634)와 전설 무기종(턴트 리퍼 38 포함) 위치가 공략집에 동기화되었습니다.',
         points: [
           '챕터 1 메인 미션 「관광사기(Tourist Trap)」 시작 전 BuckMe 계좌 $5,000 한도 저축이 필수입니다.',
-          '전설 무기 18종은 챕터 2로 전원 이월되므로 챕터 1에서 미리 회수해 두면 전투 난이도가 크게 낮아집니다.',
+          '전설 무기종은 챕터 2로 전원 이월되므로 챕터 1에서 미리 회수해 두면 전투 난이도가 크게 낮아집니다.',
           '매일 오전 뉴스와 오후 3시(15:00) 유튜브·공략 DB 신규 내용이 반영됩니다.'
         ],
         sourceNote: '출처: 아가릿TV · GTABase · Odelun 통합 공략 검증'
@@ -2468,7 +2468,7 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     document.body.appendChild(overlay);
   }
 
-  // 4) 전설 무기 18 탭 유튜브 공략 링크 자동 부착
+  // 4) 전설 무기 탭 유튜브 공략 링크 자동 부착
   var YT_KW_MAP = [
     { kw: /assassin|nipper\s*\.38|소음\s*권총/i, url: "https://www.youtube.com/watch?v=MlR8H64kuNM&t=77s" },
     { kw: /smuggler|gorse|ghost\s*4/i, url: "https://www.youtube.com/watch?v=MlR8H64kuNM&t=117s" },
@@ -2505,7 +2505,7 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     });
   }
 
-  // 5) 전설 무기 18 / 금고 탭 <-> 통합 파밍·히든 탭 전체 연동 규칙 + 겹침 배지 표시
+  // 5) 전설 무기 / 금고 탭 <-> 통합 파밍·히든 탭 전체 연동 규칙 + 겹침 배지 표시
   var SYNC_RULES = [
     { farmId: "f_ch1_gear_donnie", kw: /donnie|h&l\s*\.38|도니의\s*h/i, bundle: false, tag: "전설 무기" },
     { farmId: "f_ch1_gear_turnt", kw: /turnt|턴트\s*리퍼/i, bundle: false, tag: "전설 무기" },
@@ -2543,7 +2543,7 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     try { fMap = JSON.parse(localStorage.getItem("gta6_farming_hub_v1") || "{}"); } catch(e){}
     var masterCbs = getMasterCheckboxes();
 
-    // A) 전설 무기 18 / 금고 탭 카드에 🔗 파밍 연동 배지 부착
+    // A) 전설 무기 / 금고 탭 카드에 🔗 파밍 연동 배지 부착
     masterCbs.forEach(function(cb){
       var card = cb.closest("div, li, article") || cb.closest("label");
       if (!card) return;
@@ -2706,11 +2706,11 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
   }
 
   function updateTabLabelAndHideLegacy(host){
-    // 상단 탭 버튼명: 전설 무기 18 -> 전설 무기 47
+    // 상단 탭 버튼명: 전설 무기 -> 전설 무기 47
     document.querySelectorAll("button, [role=\"tab\"]").forEach(function(b){
       var t = (b.textContent || "").trim();
       if (/전설s*무기s*18/.test(t)) {
-        b.innerHTML = b.innerHTML.replace(/전설\s*무기\s*18/g, "전설 무기 " + WEAPONS_47.length);
+        b.innerHTML = b.innerHTML.replace(/전설\s*무기\s*18/g, "전설 무기");
       }
     });
     if (!host) return;
@@ -2874,36 +2874,46 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
 })();
 </script><!-- /gta6Legendary47Panel -->
 
+
+
 <script id="gta6TacticalMapV8Module">
 (function(){
   /* === TACTICAL_MAP_EXTRA_PINS_START === */
-  var EXTRA_MAP_PINS = [{"id":"mp_sh1","mode":"safehouse","ch":1,"label":"H1","x":42,"y":88,"title":"세이프하우스 1/5 — 제이슨의 집","region":"Key Lento · Peach Palm Dr","code":"","reward":"무료 헬스장·부두·서적 5권","tip":"Ch.1 시작 거점. Tourist Trap 이후 영구 출입 불가이므로 서적 5권·운동·뱀 돌로레스 완료 필수.","yt":"https://www.youtube.com/results?search_query=GTA+6+Jason+House+Key+Lento+safehouse","farmId":"f_ch1_safehouse_keys","weaponId":""},{"id":"mp_sh2","mode":"safehouse","ch":2,"label":"H2","x":34,"y":39,"title":"세이프하우스 2/5 — 스탈렛 모텔 & 차고 8곳 해금","region":"Port Gellhorn (Ch.2)","code":"","reward":"수집 카드 2장 · 차고 8곳 앱 해금","tip":"Ch.2 Just Moved In 해금. Checking Out 이후 불가. Daily Driver 후 부동산 앱에서 차고 8곳 구매 가능.","yt":"https://www.youtube.com/results?search_query=GTA+6+Starlet+Motel+safehouse","farmId":"f_ch2_safehouse_starlet","weaponId":""},{"id":"mp_sh3","mode":"safehouse","ch":3,"label":"H3","x":66,"y":45,"title":"세이프하우스 3/5 — 베이사이드 아파트 201호","region":"Bayside · North Vice City (Ch.3)","code":"92665","reward":"La Perle 비밀 차고 암호 92665","tip":"실내 노트북에서 비밀 차고 암호 92665 확인. The Cartel Heist 후 복귀 시 Ch.4 강제 전환 주의.","yt":"https://www.youtube.com/results?search_query=GTA+6+Bayside+Apartment+92665","farmId":"f_ch3_safehouse_bayside","weaponId":""},{"id":"mp_sh4","mode":"safehouse","ch":4,"label":"H4","x":73,"y":55,"title":"세이프하우스 4/5 — Y 호텔 701호 스위트","region":"Ocean Beach · Vice Beach (Ch.4)","code":"","reward":"발렛·컨시어지·Zenith Gym","tip":"정문 발렛 및 차량 호출, Santino 미션, Zenith Gym 멤버십 이용 가능.","yt":"https://www.youtube.com/results?search_query=GTA+6+Y+Hotel+Room+701","farmId":"f_ch4_safehouse_yhotel","weaponId":""},{"id":"mp_sh5","mode":"safehouse","ch":5,"label":"H5","x":64,"y":60,"title":"세이프하우스 5/5 — 페가시 타워 펜트하우스","region":"Tequesta Retreat · South Vice City (Ch.5)","code":"","reward":"3대 대형 차고 · 최종 거점","tip":"Operation Savage Glory 완료 시 해금. 엔딩 후에도 자유 탐색 거점으로 유지.","yt":"https://www.youtube.com/results?search_query=GTA+6+Pegassi+Towers+Penthouse","farmId":"f_ch5_safehouse_pegassi","weaponId":""},{"id":"mp_bk1","mode":"safehouse","ch":1,"label":"B1","x":29,"y":78,"title":"숨겨진 벙커 #1 — Sharktooth Island (별 6개 해제)","region":"Sharktooth Island (남서쪽 섬)","code":"010317 / 2975","reward":"별 6개 즉시 해제 + Russo's 1922","tip":"출입문 010317, 내부 금고 2975. 대통령 기념비 남성 대화→리틀 쿠바 집 조사 후 이용.","yt":"https://www.youtube.com/results?search_query=GTA+6+Sharktooth+Island+bunker+010317","farmId":"f_ch1_gear_russo1922","weaponId":"lw39_12"},{"id":"mp_bk2","mode":"safehouse","ch":1,"label":"B2","x":46,"y":65,"title":"숨겨진 벙커 #2 — Grassrivers 숲속 해치","region":"Grassrivers 숲속","code":"085355","reward":"별 6개 수배 즉시 해제","tip":"해치 암호 085355. 수배 별 6개 상태 진입 전 수동 저장 권장.","yt":"https://www.youtube.com/results?search_query=GTA+6+Grassrivers+bunker+085355","farmId":"","weaponId":""},{"id":"mp_gr1","mode":"safehouse","ch":3,"label":"G","x":62,"y":52,"title":"La Perle 비밀 차고 (바네사 Growler 특수 차량)","region":"Del Rio Blvd Garage · Vice City","code":"92665","reward":"특수 차량 바네사 Growler","tip":"Ch.3 베이사이드 아파트 노트북 단서(92665)로 키패드 개방.","yt":"https://www.youtube.com/results?search_query=GTA+6+La+Perle+secret+garage+92665","farmId":"f_ch3_safehouse_bayside","weaponId":""},{"id":"mp_sf_crab","mode":"bank","ch":1,"label":"S1","x":62,"y":60,"title":"게 연구소(Crab Lab) 금고 & 보트하우스","region":"Gullet Marsh / Pelican Valley","code":"0072 / 0212","reward":"$10,000 마킹 지폐 + Crabshack VF5","tip":"발전기 가동 → 집 안 금고 0072 → 뒤쪽 보트하우스 문 0212.","yt":"https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s","farmId":"f_ch1_money_crab","weaponId":"lw39_07"},{"id":"mp_sf_be","mode":"bank","ch":1,"label":"S2","x":65,"y":40,"title":"Black Eagle 사무실 금고 & 총포상 창고","region":"Balsero (북동쪽)","code":"789987 / 031462","reward":"Kalinga .50 + M306 TMR","tip":"옆 건물 문 키패드 789987 → 내부 금고 031462.","yt":"https://www.youtube.com/watch?v=VgVvGjVgclE&t=477s","farmId":"f_ch1_safe_blackeagle","weaponId":"lw47_42"},{"id":"mp_sf_kingpin","mode":"bank","ch":1,"label":"S3","x":58,"y":44,"title":"킹핀 볼링장 금고 & Gutterball Moreland 850","region":"Port Gellhorn / Ambrosia","code":"0300","reward":"$1,404 + 전설 샷건(Ch.2)","tip":"금고 코드 0300. 경찰 순찰 시야 주의.","yt":"https://www.youtube.com/watch?v=gOwfumkRkEk","farmId":"f_ch1_safe_town3","weaponId":"lw39_15"},{"id":"mp_sf_delight","mode":"bank","ch":1,"label":"S4","x":66,"y":50,"title":"딜라이츠 카바레(Delights) 금고","region":"Vice City 중심부","code":"2008","reward":"현금 다발","tip":"사무실 금고 코드 2008.","yt":"","farmId":"f_ch1_safe_town3","weaponId":""},{"id":"mp_sf_vamos","mode":"bank","ch":1,"label":"S5","x":68,"y":48,"title":"바모스 차고(Vamos Garage) 금고","region":"Vice City","code":"2727","reward":"$1,350 + 파츠","tip":"금고 코드 2727.","yt":"","farmId":"f_ch1_safe_town3","weaponId":""},{"id":"mp_bk_vc","mode":"bank","ch":4,"label":"🏦","x":69,"y":53,"title":"대형 은행 금고 8곳 루트 (바이스 시티 · 전역)","region":"Vice City / Ocean Beach / Port Gellhorn / Ambrosia","code":"","reward":"고액 자금 (가족 저축 $200만 대비)","tip":"Ch.4 후반 본격 개방. 강도 성공 후 숨겨진 벙커(B1/B2)로 수배 해제 후 BuckMe 가족 저축 입금 추천.","yt":"https://www.youtube.com/results?search_query=GTA+6+all+8+bank+vaults+robbery+guide","farmId":"f_ch4_money_banks8","weaponId":""},{"id":"mp_sf_biker","mode":"bank","ch":5,"label":"S6","x":54,"y":37,"title":"바이커 바(The Thirsty Wolf) 금고 & Ride Free H&L .38","region":"Ambrosia (조기 획득 가능)","code":"1982","reward":"금고 자금 + Ride Free H&L .38","tip":"바 뒤 금고 암호 1982, 뒤 사무실 책상에서 전설 권총 회수.","yt":"https://www.youtube.com/watch?v=BjP0MjkZ6YI","farmId":"","weaponId":"lw39_37"}];
+  var EXTRA_MAP_PINS = [{"id":"mp_sh1","mode":"safehouse","ch":1,"label":"H1 제이슨집","x":43,"y":89,"title":"세이프하우스 1/5 — 제이슨의 집","region":"Key Lento · Peach Palm Dr","code":"","reward":"무료 헬스장·부두·서적 5권","tip":"Ch.1 시작 거점. Tourist Trap 이후 영구 출입 불가이므로 서적 5권·운동·뱀 돌로레스 완료 필수.","yt":"https://www.youtube.com/results?search_query=GTA+6+Jason+House+Key+Lento+safehouse","farmId":"f_ch1_safehouse_keys","weaponId":""},{"id":"mp_sh2","mode":"safehouse","ch":2,"label":"H2 스탈렛","x":39,"y":37,"title":"세이프하우스 2/5 — 스탈렛 모텔 & 차고 8곳","region":"Port Gellhorn (Ch.2)","code":"","reward":"수집 카드 2장 · 차고 8곳 앱 해금","tip":"Ch.2 Just Moved In 해금. Checking Out 이후 불가. Daily Driver 후 부동산 앱에서 차고 8곳 구매 가능.","yt":"https://www.youtube.com/results?search_query=GTA+6+Starlet+Motel+safehouse","farmId":"f_ch2_safehouse_starlet","weaponId":""},{"id":"mp_sh3","mode":"safehouse","ch":3,"label":"H3 베이사이드","x":63,"y":47,"title":"세이프하우스 3/5 — 베이사이드 아파트 201호","region":"Bayside · North Vice City (Ch.3)","code":"92665","reward":"비밀 차고 암호 92665","tip":"실내 노트북에서 비밀 차고 암호 92665 확인. The Cartel Heist 후 복귀 시 Ch.4 강제 전환 주의.","yt":"https://www.youtube.com/results?search_query=GTA+6+Bayside+Apartment+92665","farmId":"f_ch3_safehouse_bayside","weaponId":""},{"id":"mp_sh4","mode":"safehouse","ch":4,"label":"H4 Y호텔","x":66,"y":55,"title":"세이프하우스 4/5 — Y 호텔 701호 스위트","region":"Ocean Beach · Vice Beach (Ch.4)","code":"","reward":"발렛·컨시어지·Zenith Gym","tip":"정문 발렛 및 차량 호출, Santino 미션, Zenith Gym 멤버십 이용 가능.","yt":"https://www.youtube.com/results?search_query=GTA+6+Y+Hotel+Room+701","farmId":"f_ch4_safehouse_yhotel","weaponId":""},{"id":"mp_sh5","mode":"safehouse","ch":5,"label":"H5 펜트하우스","x":61,"y":61,"title":"세이프하우스 5/5 — 페가시 타워 펜트하우스","region":"Tequesta Retreat · South Vice City (Ch.5)","code":"","reward":"3대 대형 차고 · 최종 거점","tip":"Operation Savage Glory 완료 시 해금. 엔딩 후에도 자유 탐색 거점으로 유지.","yt":"https://www.youtube.com/results?search_query=GTA+6+Pegassi+Towers+Penthouse","farmId":"f_ch5_safehouse_pegassi","weaponId":""},{"id":"mp_bk1","mode":"safehouse","ch":1,"label":"B1 샤크투스","x":40,"y":80,"title":"숨겨진 벙커 #1 — Sharktooth Island (별 6개 해제)","region":"Sharktooth Island (남서쪽 섬)","code":"010317 / 2975","reward":"별 6개 즉시 해제 + Russo's 1922","tip":"출입문 010317, 내부 금고 2975. 대통령 기념비 남성 대화→리틀 쿠바 집 조사 후 이용.","yt":"https://www.youtube.com/results?search_query=GTA+6+Sharktooth+Island+bunker+010317","farmId":"f_ch1_gear_russo1922","weaponId":"lw39_12"},{"id":"mp_bk2","mode":"safehouse","ch":1,"label":"B2 숲속벙커","x":51,"y":67,"title":"숨겨진 벙커 #2 — Grassrivers 숲속 해치","region":"Grassrivers 숲속","code":"085355","reward":"별 6개 수배 즉시 해제","tip":"해치 암호 085355. 수배 별 6개 상태 진입 전 수동 저장 권장.","yt":"https://www.youtube.com/results?search_query=GTA+6+Grassrivers+bunker+085355","farmId":"","weaponId":""},{"id":"mp_gr1","mode":"safehouse","ch":3,"label":"G 비밀차고","x":60,"y":53,"title":"La Perle 비밀 차고 (바네사 Growler)","region":"Del Rio Blvd Garage · Vice City","code":"92665","reward":"특수 차량 바네사 Growler","tip":"Ch.3 베이사이드 아파트 노트북 단서(92665)로 키패드 개방.","yt":"https://www.youtube.com/results?search_query=GTA+6+La+Perle+secret+garage+92665","farmId":"f_ch3_safehouse_bayside","weaponId":""},{"id":"mp_sf_crab","mode":"bank","ch":1,"label":"S1 게연구소","x":53,"y":74,"title":"게 연구소(Crab Lab) 금고 & 보트하우스","region":"Gullet Marsh / Pelican Valley","code":"0072 / 0212","reward":"$10,000 마킹 지폐 + Crabshack VF5","tip":"발전기 가동 → 집 안 금고 0072 → 뒤쪽 보트하우스 문 0212.","yt":"https://www.youtube.com/watch?v=MlR8H64kuNM&t=258s","farmId":"f_ch1_money_crab","weaponId":"lw39_07"},{"id":"mp_sf_be","mode":"bank","ch":1,"label":"S2 블랙이글","x":63,"y":39,"title":"Black Eagle 사무실 금고 & 총포상 창고","region":"Balsero (북동쪽)","code":"789987 / 031462","reward":"Kalinga .50 + M306 TMR","tip":"옆 건물 문 키패드 789987 → 내부 금고 031462.","yt":"https://www.youtube.com/watch?v=VgVvGjVgclE&t=477s","farmId":"f_ch1_safe_blackeagle","weaponId":"lw47_42"},{"id":"mp_sf_kingpin","mode":"bank","ch":1,"label":"S3 킹핀볼링","x":56,"y":44,"title":"킹핀 볼링장 금고 & Gutterball 샷건","region":"Port Gellhorn / Ambrosia","code":"0300","reward":"$1,404 + 전설 샷건(Ch.2)","tip":"금고 코드 0300. 경찰 순찰 시야 주의.","yt":"https://www.youtube.com/watch?v=gOwfumkRkEk","farmId":"f_ch1_safe_town3","weaponId":"lw39_15"},{"id":"mp_sf_delight","mode":"bank","ch":1,"label":"S4 딜라이츠","x":62,"y":52,"title":"딜라이츠 카바레(Delights) 금고","region":"Vice City 중심부","code":"2008","reward":"현금 다발","tip":"사무실 금고 코드 2008.","yt":"","farmId":"f_ch1_safe_town3","weaponId":""},{"id":"mp_sf_vamos","mode":"bank","ch":1,"label":"S5 바모스","x":65,"y":49,"title":"바모스 차고(Vamos Garage) 금고","region":"Vice City","code":"2727","reward":"$1,350 + 파츠","tip":"금고 코드 2727.","yt":"","farmId":"f_ch1_safe_town3","weaponId":""},{"id":"mp_bk_vc","mode":"bank","ch":4,"label":"🏦 대형은행8","x":64,"y":56,"title":"대형 은행 금고 8곳 루트 (바이스 시티·전역)","region":"Vice City / Ocean Beach / Port Gellhorn","code":"","reward":"고액 자금 (가족 저축 $200만 대비)","tip":"Ch.4 후반 본격 개방. 강도 성공 후 숨겨진 벙커(B1/B2)로 수배 해제 후 BuckMe 입금.","yt":"https://www.youtube.com/results?search_query=GTA+6+all+8+bank+vaults+robbery+guide","farmId":"f_ch4_money_banks8","weaponId":""},{"id":"mp_sf_biker","mode":"bank","ch":5,"label":"S6 바이커바","x":54,"y":38,"title":"바이커 바(The Thirsty Wolf) 금고 & 전설 권총","region":"Ambrosia (조기 획득 가능)","code":"1982","reward":"금고 자금 + Ride Free H&L .38","tip":"바 뒤 금고 암호 1982, 뒤 사무실 책상에서 전설 권총 회수.","yt":"https://www.youtube.com/watch?v=BjP0MjkZ6YI","farmId":"","weaponId":"lw39_37"}];
   /* === TACTICAL_MAP_EXTRA_PINS_END === */
-  var activeMapMode = "default"; // default | safehouse | bank | daily
+  var activeMapMode = "default";
   var uncompletedOnly = false;
   var selectedExtraId = "";
 
-  // 기존 지도 핀 ID -> 전설 무기 47 / 파밍 ID 매핑
   var ORIG_PIN_LINK = {
-    w1: { w: "lw39_02", f: "f_ch1_gear_boat3" },
-    w2: { w: "lw39_03", f: "f_ch1_gear_boat3" },
-    w3: { w: "lw39_06", f: "f_ch1_money_king" },
-    w4: { w: "lw39_09", f: "f_ch1_gear_swamp" },
-    w6: { w: "lw39_07", f: "f_ch1_money_crab" },
-    donnie: { w: "lw39_01", f: "f_ch1_gear_donnie" },
-    w7: { w: "lw39_14", f: "" },
-    w8: { w: "lw47_43", f: "" },
-    w9: { w: "lw39_11", f: "f_ch1_gear_bunker_eagle" },
-    w10: { w: "lw47_41", f: "f_ch1_safe_blackeagle" },
-    w12: { w: "lw47_44", f: "" },
-    w13: { w: "lw47_45", f: "" },
-    w14: { w: "lw39_20", f: "" },
-    w15: { w: "lw47_47", f: "" },
-    c4: { w: "lw39_07", f: "f_ch1_money_crab" },
-    c5: { w: "lw39_07", f: "f_ch1_money_crab" },
-    c6: { w: "", f: "f_ch1_safe_town3" },
-    c7: { w: "lw39_15", f: "f_ch1_safe_town3" }
+    w1: { w: "lw39_02", f: "f_ch1_gear_boat3" }, w2: { w: "lw39_03", f: "f_ch1_gear_boat3" },
+    w3: { w: "lw39_06", f: "f_ch1_money_king" }, w4: { w: "lw39_09", f: "f_ch1_gear_swamp" },
+    w6: { w: "lw39_07", f: "f_ch1_money_crab" }, donnie: { w: "lw39_01", f: "f_ch1_gear_donnie" },
+    w7: { w: "lw39_14", f: "" }, w8: { w: "lw47_43", f: "" },
+    w9: { w: "lw39_11", f: "f_ch1_gear_bunker_eagle" }, w10: { w: "lw47_41", f: "f_ch1_safe_blackeagle" },
+    w12: { w: "lw47_44", f: "" }, w13: { w: "lw47_45", f: "" },
+    w14: { w: "lw39_20", f: "" }, w15: { w: "lw47_47", f: "" },
+    c4: { w: "lw39_07", f: "f_ch1_money_crab" }, c5: { w: "lw39_07", f: "f_ch1_money_crab" },
+    c6: { w: "", f: "f_ch1_safe_town3" }, c7: { w: "lw39_15", f: "f_ch1_safe_town3" }
   };
+
+  // 상단 헤더 "전설 무기 0/18" -> 47종 통합 도감 기준 실시간 갱신 & 탭 이름 "전설 무기" 유지
+  function syncWeaponHeaderAndTabName(){
+    document.querySelectorAll("button, [role=\"tab\"]").forEach(function(b){
+      var t = (b.textContent || "").trim();
+      if (/전설\s*무기\s*\d+/.test(t)) {
+        b.innerHTML = b.innerHTML.replace(/전설\s*무기\s*\d+/g, "전설 무기");
+      }
+    });
+    var hdr = document.getElementById("headerWepCount");
+    if (hdr) {
+      try {
+        var wMap = JSON.parse(localStorage.getItem("gta6_legendary47_v1") || "{}");
+        var done = Object.keys(wMap).filter(function(k){ return !!wMap[k]; }).length;
+        hdr.textContent = done + "/47";
+      } catch(e){}
+    }
+  }
 
   function getDoneMaps(){
     var wMap = {}, fMap = {};
@@ -2915,9 +2925,10 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
   function isExtraPinDone(pin, maps){
     if (pin.weaponId && maps.w[pin.weaponId]) return true;
     if (pin.farmId && maps.f[pin.farmId]) return true;
-    var localDone = {};
-    try { localDone = JSON.parse(localStorage.getItem("gta6_map_extra_done_v1") || "{}"); } catch(e){}
-    return !!localDone[pin.id];
+    try {
+      var localDone = JSON.parse(localStorage.getItem("gta6_map_extra_done_v1") || "{}");
+      return !!localDone[pin.id];
+    } catch(e){ return false; }
   }
 
   function toggleExtraPinDone(pin, nextVal){
@@ -2936,7 +2947,35 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
         localStorage.setItem("gta6_legendary47_v1", JSON.stringify(wMap));
       }
     } catch(e){}
+    syncWeaponHeaderAndTabName();
     renderTacticalMapV8();
+  }
+
+  // 새 모드(거점·벙커 / 금고·은행 / 일일 신규)일 때 아래쪽 기존 7단계/Assassin Nipper 박스 숨기기
+  function toggleLegacyMapBottomPanels(hideLegacy){
+    var mapSec = document.getElementById("view-map") || document.getElementById("mapOverviewScreen");
+    if (!mapSec) return;
+    var vp = document.getElementById("mapViewport");
+    if (!vp) return;
+    // mapViewport를 감싼 카드 아래 형제 섹션들(선택된 구역 상세 / 동선 순서 리스트) 제어
+    var mapCard = vp.closest(".glass-card") || vp.parentElement;
+    if (!mapCard || !mapCard.parentElement) return;
+    var gridWrap = mapCard.parentElement.parentElement;
+    if (!gridWrap) return;
+    Array.prototype.slice.call(gridWrap.parentElement.children).forEach(function(el){
+      if (el === gridWrap || el.id === "gta6ExtraPinCard" || el.id === "gta6MapModeBarV8") return;
+      var txt = el.textContent || "";
+      if (txt.indexOf("선택된 구역 상세") !== -1 || txt.indexOf("동선 순서 리스트") !== -1) {
+        el.style.display = hideLegacy ? "none" : "";
+      }
+    });
+    Array.prototype.slice.call(gridWrap.children).forEach(function(el){
+      if (el.contains(vp) || el.id === "gta6ExtraPinCard") return;
+      var txt = el.textContent || "";
+      if (txt.indexOf("선택된 구역 상세") !== -1 || txt.indexOf("동선 순서 리스트") !== -1) {
+        el.style.display = hideLegacy ? "none" : "";
+      }
+    });
   }
 
   function decorateOriginalPins(maps){
@@ -2951,67 +2990,79 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
       var pid = btn.dataset ? btn.dataset.pinId : "";
       var link = ORIG_PIN_LINK[pid];
       var done = false;
-      if (link) {
-        if (link.w && maps.w[link.w]) done = true;
-        if (link.f && maps.f[link.f]) done = true;
-      }
+      if (link) { if ((link.w && maps.w[link.w]) || (link.f && maps.f[link.f])) done = true; }
       if (done) {
-        btn.style.opacity = "0.48";
-        btn.style.boxShadow = "0 0 0 2px #10b981";
+        btn.style.opacity = "0.45"; btn.style.boxShadow = "0 0 0 2px #10b981";
         if (!btn.dataset.origTxt) btn.dataset.origTxt = btn.textContent;
         if (btn.textContent.indexOf("✓") === -1) btn.textContent = "✓";
       } else {
-        btn.style.opacity = "";
-        btn.style.boxShadow = "";
+        btn.style.opacity = ""; btn.style.boxShadow = "";
         if (btn.dataset.origTxt) btn.textContent = btn.dataset.origTxt;
       }
       btn.style.display = (uncompletedOnly && done) ? "none" : "";
     });
   }
 
-  function renderExtraPinCard(pin, maps){
+  function renderExtraPanelAndList(visiblePins, selectedPin, maps){
     var card = document.getElementById("gta6ExtraPinCard");
     var vp = document.getElementById("mapViewport");
     if (!vp) return;
     if (!card) {
       card = document.createElement("div");
       card.id = "gta6ExtraPinCard";
-      card.style.cssText = "margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(56,189,248,0.4);background:rgba(15,23,42,0.96);color:#e2e8f0;";
+      card.style.cssText = "margin-top:10px;display:grid;gap:10px;";
       vp.parentElement.insertBefore(card, vp.nextSibling);
     }
-    if (!pin || activeMapMode === "default") { card.style.display = "none"; return; }
-    card.style.display = "block";
-    var done = isExtraPinDone(pin, maps);
-    var codeBtn = pin.code ? "<button type=\"button\" data-copy-code=\"" + pin.code + "\" style=\"padding:2px 8px;border-radius:6px;background:rgba(250,204,21,0.2);border:1px solid rgba(250,204,21,0.5);color:#fef08a;font-size:11px;font-weight:900;cursor:pointer;\">🔐 " + pin.code + " 복사</button>" : "";
-    var ytBtn = pin.yt ? "<a href=\"" + pin.yt + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"padding:3px 8px;border-radius:6px;background:rgba(244,63,94,0.2);border:1px solid rgba(244,63,94,0.45);color:#fecdd3;font-size:11px;font-weight:800;text-decoration:none;\">▶ 유튜브 ↗</a>" : "";
-    card.innerHTML = [
-      "<div style=\"display:flex;justify-content:space-between;align-items:flex-start;gap:8px;\">",
-      "  <div>",
-      "    <div style=\"font-size:13px;font-weight:900;color:#ffffff;\">[Ch." + pin.ch + "] " + pin.title + "</div>",
-      "    <div style=\"font-size:11px;color:#7dd3fc;margin-top:2px;font-weight:700;\">📍 " + pin.region + (pin.reward ? " · 🎁 " + pin.reward : "") + "</div>",
-      "  </div>",
-      "  <label style=\"display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:" + (done ? "rgba(16,185,129,0.25)" : "rgba(255,255,255,0.08)") + ";border:1px solid " + (done ? "#10b981" : "rgba(255,255,255,0.18)") + ";font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;\">",
-      "    <input type=\"checkbox\" id=\"extraPinDoneCheck\" " + (done ? "checked" : "") + " style=\"accent-color:#10b981;\"> 완료",
-      "  </label>",
-      "</div>",
-      "<p style=\"margin:7px 0 8px;font-size:11.5px;color:#cbd5e1;line-height:1.45;\">" + pin.tip + "</p>",
-      "<div style=\"display:flex;flex-wrap:wrap;gap:6px;align-items:center;\">" + codeBtn + ytBtn + "<a href=\"https://gamemap.co.kr/games/gta6/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"padding:3px 8px;border-radius:6px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:11px;font-weight:800;text-decoration:none;\">🗺️ 게임맵 정밀위치 ↗</a></div>"
-    ].join("");
+    if (activeMapMode === "default") { card.style.display = "none"; return; }
+    card.style.display = "grid";
+
+    var detailHtml = "";
+    if (selectedPin) {
+      var done = isExtraPinDone(selectedPin, maps);
+      var codeBtn = selectedPin.code ? "<button type=\"button\" data-copy-code=\"" + selectedPin.code + "\" style=\"padding:3px 9px;border-radius:7px;background:rgba(250,204,21,0.2);border:1px solid rgba(250,204,21,0.5);color:#fef08a;font-size:11px;font-weight:900;cursor:pointer;\">🔐 " + selectedPin.code + " 복사</button>" : "";
+      var ytBtn = selectedPin.yt ? "<a href=\"" + selectedPin.yt + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"padding:3px 9px;border-radius:7px;background:rgba(244,63,94,0.2);border:1px solid rgba(244,63,94,0.45);color:#fecdd3;font-size:11px;font-weight:800;text-decoration:none;\">▶ 유튜브 ↗</a>" : "";
+      detailHtml = [
+        "<div style=\"padding:13px 14px;border-radius:14px;border:1px solid rgba(56,189,248,0.45);background:rgba(15,23,42,0.96);color:#e2e8f0;\">",
+        "  <div style=\"display:flex;justify-content:space-between;align-items:flex-start;gap:8px;\">",
+        "    <div>",
+        "      <div style=\"font-size:13.5px;font-weight:900;color:#ffffff;\">[Ch." + selectedPin.ch + "] " + selectedPin.title + "</div>",
+        "      <div style=\"font-size:11.5px;color:#7dd3fc;margin-top:3px;font-weight:700;\">📍 " + selectedPin.region + (selectedPin.reward ? " · 🎁 " + selectedPin.reward : "") + "</div>",
+        "    </div>",
+        "    <label style=\"display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:9px;background:" + (done ? "rgba(16,185,129,0.25)" : "rgba(255,255,255,0.08)") + ";border:1px solid " + (done ? "#10b981" : "rgba(255,255,255,0.18)") + ";font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;\">",
+        "      <input type=\"checkbox\" id=\"extraPinDoneCheck\" " + (done ? "checked" : "") + " style=\"accent-color:#10b981;\"> 완료",
+        "    </label>",
+        "  </div>",
+        "  <p style=\"margin:8px 0 9px;font-size:12px;color:#cbd5e1;line-height:1.5;\">" + selectedPin.tip + "</p>",
+        "  <div style=\"display:flex;flex-wrap:wrap;gap:6px;align-items:center;\">" + codeBtn + ytBtn + "<a href=\"https://gamemap.co.kr/games/gta6/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"padding:3px 9px;border-radius:7px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:11px;font-weight:800;text-decoration:none;\">🗺️ 게임맵 정밀위치 ↗</a></div>",
+        "</div>"
+      ].join("");
+    }
+
+    var listHtml = "<div style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;\">" + visiblePins.map(function(p){
+      var d = isExtraPinDone(p, maps);
+      var sel = selectedPin && selectedPin.id === p.id;
+      return "<button type=\"button\" data-select-epin=\"" + p.id + "\" style=\"text-align:left;padding:9px 11px;border-radius:11px;cursor:pointer;border:1px solid " + (sel ? "#38bdf8" : (d ? "rgba(16,185,129,0.38)" : "rgba(255,255,255,0.1)")) + ";background:" + (sel ? "rgba(56,189,248,0.16)" : (d ? "rgba(6,78,59,0.2)" : "rgba(2,6,23,0.78)")) + ";color:#e2e8f0;\"><div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;\"><span style=\"font-size:11.5px;font-weight:900;color:" + (d ? "#6ee7b7" : "#ffffff") + ";\">" + (d ? "✓ " : "") + p.label + "</span><span style=\"font-size:10px;color:#94a3b8;\">Ch." + p.ch + (p.code ? " · 🔐" + p.code : "") + "</span></div><div style=\"font-size:10.5px;color:#94a3b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">" + p.region + "</div></button>";
+    }).join("") + "</div>";
+
+    card.innerHTML = detailHtml + listHtml;
     var cb = card.querySelector("#extraPinDoneCheck");
-    if (cb) cb.addEventListener("change", function(){ toggleExtraPinDone(pin, cb.checked); });
+    if (cb && selectedPin) cb.addEventListener("change", function(){ toggleExtraPinDone(selectedPin, cb.checked); });
     var cp = card.querySelector("[data-copy-code]");
-    if (cp) cp.addEventListener("click", function(){
-      try { navigator.clipboard.writeText(cp.getAttribute("data-copy-code")); cp.textContent = "✅ 복사됨 (" + pin.code + ")"; } catch(e){}
+    if (cp && selectedPin) cp.addEventListener("click", function(){
+      try { navigator.clipboard.writeText(cp.getAttribute("data-copy-code")); cp.textContent = "✅ 복사됨 (" + selectedPin.code + ")"; } catch(e){}
+    });
+    card.querySelectorAll("[data-select-epin]").forEach(function(b){
+      b.addEventListener("click", function(){ selectedExtraId = b.getAttribute("data-select-epin"); renderTacticalMapV8(); });
     });
   }
 
   function renderTacticalMapV8(){
+    syncWeaponHeaderAndTabName();
     var vp = document.getElementById("mapViewport");
     var origLayer = document.getElementById("mapPinsLayer");
     if (!vp || !origLayer) return;
     var maps = getDoneMaps();
 
-    // 1) 상단 모드 전환 바 설치/갱신
     var bar = document.getElementById("gta6MapModeBarV8");
     if (!bar) {
       bar = document.createElement("div");
@@ -3033,10 +3084,9 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
       return "<button type=\"button\" data-mapmode-v8=\"" + m.id + "\" style=\"padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid " + (on ? "#38bdf8" : "rgba(255,255,255,0.14)") + ";background:" + (on ? "rgba(56,189,248,0.28)" : "rgba(2,6,23,0.7)") + ";color:" + (on ? "#fff" : "#cbd5e1") + ";\">" + m.label + "</button>";
     }).join("") + "<button type=\"button\" id=\"mapUncompletedToggleV8\" style=\"margin-left:auto;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid " + (uncompletedOnly ? "#10b981" : "rgba(16,185,129,0.4)") + ";background:" + (uncompletedOnly ? "rgba(16,185,129,0.32)" : "rgba(16,185,129,0.12)") + ";color:#a7f3d0;\">⬜ 미완료만</button>";
 
-    // 2) 기존 핀 체크 연동 스타일링
+    toggleLegacyMapBottomPanels(activeMapMode !== "default");
     decorateOriginalPins(maps);
 
-    // 3) 추가 핀 레이어 렌더링 (기존 mapPinsLayer와 동일한 1200x896 부모 캔버스 내부)
     var extraLayer = document.getElementById("gta6ExtraMapLayer");
     if (!extraLayer) {
       extraLayer = document.createElement("div");
@@ -3046,7 +3096,7 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     }
     extraLayer.innerHTML = "";
     if (activeMapMode === "default") {
-      renderExtraPinCard(null, maps);
+      renderExtraPanelAndList([], null, maps);
       return;
     }
     var visiblePins = EXTRA_MAP_PINS.filter(function(p){
@@ -3061,18 +3111,14 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
       if (isSel) selectedObj = pin;
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = done ? "✓" : pin.label;
-      var bg = done ? "#059669" : (pin.mode === "safehouse" ? "#0284c7" : (pin.mode === "bank" ? "#d97706" : "#db2777"));
-      btn.style.cssText = "position:absolute;left:" + pin.x + "%;top:" + pin.y + "%;transform:translate(-50%,-50%);pointer-events:auto;min-width:24px;height:24px;padding:0 5px;border-radius:999px;border:2px solid " + (isSel ? "#fef08a" : "#ffffff") + ";background:" + bg + ";color:#fff;font-size:10px;font-weight:900;cursor:pointer;opacity:" + (done ? "0.52" : "1") + ";box-shadow:0 2px 8px rgba(0,0,0,0.65);";
-      btn.addEventListener("click", function(ev){
-        ev.stopPropagation();
-        selectedExtraId = pin.id;
-        renderTacticalMapV8();
-      });
+      btn.textContent = (done ? "✓ " : "") + pin.label;
+      var bg = done ? "rgba(5,150,105,0.88)" : (pin.mode === "safehouse" ? "rgba(2,132,199,0.92)" : (pin.mode === "bank" ? "rgba(217,119,6,0.92)" : "rgba(219,39,119,0.92)"));
+      btn.style.cssText = "position:absolute;left:" + pin.x + "%;top:" + pin.y + "%;transform:translate(-50%,-50%);pointer-events:auto;padding:2px 7px;border-radius:999px;border:" + (isSel ? "2px solid #fef08a" : "1.5px solid rgba(255,255,255,0.85)") + ";background:" + bg + ";color:#fff;font-size:10px;font-weight:900;white-space:nowrap;cursor:pointer;opacity:" + (done ? "0.58" : "1") + ";box-shadow:0 2px 8px rgba(0,0,0,0.75);z-index:" + (isSel ? "35" : "25") + ";";
+      btn.addEventListener("click", function(ev){ ev.stopPropagation(); selectedExtraId = pin.id; renderTacticalMapV8(); });
       extraLayer.appendChild(btn);
     });
     if (!selectedObj && visiblePins.length) { selectedObj = visiblePins[0]; selectedExtraId = selectedObj.id; }
-    renderExtraPinCard(selectedObj, maps);
+    renderExtraPanelAndList(visiblePins, selectedObj, maps);
   }
 
   document.addEventListener("click", function(e){
@@ -3080,13 +3126,13 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     if (mBtn) { activeMapMode = mBtn.getAttribute("data-mapmode-v8"); selectedExtraId = ""; renderTacticalMapV8(); return; }
     if (e.target && e.target.id === "mapUncompletedToggleV8") { uncompletedOnly = !uncompletedOnly; renderTacticalMapV8(); return; }
     var tabBtn = e.target && e.target.closest("button, [role=\"tab\"]");
-    if (tabBtn && (tabBtn.textContent || "").indexOf("전술 지도") !== -1) setTimeout(renderTacticalMapV8, 100);
+    if (tabBtn) setTimeout(renderTacticalMapV8, 100);
   }, true);
   document.addEventListener("change", function(e){
     if (e.target && e.target.type === "checkbox") setTimeout(renderTacticalMapV8, 120);
   }, true);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderTacticalMapV8, 250); });
-  else setTimeout(renderTacticalMapV8, 250);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(renderTacticalMapV8, 200); });
+  else setTimeout(renderTacticalMapV8, 200);
 })();
 </script><!-- /gta6TacticalMapV8Module -->
 </body>
