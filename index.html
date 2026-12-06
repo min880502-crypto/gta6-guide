@@ -2341,12 +2341,15 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
 </script>
 </script>
 
+
+
 <script id="gta6V7MasterBridge">
 (function(){
   var V7_PACK = {"date":"2026-12-06","shortDate":"12/06","news":[{"badge":"패치 01.003.000","title":"BuckMe 이자·옷장 의상 소실·자동 저장 오경고 공식 수정 & 12/7 차기 패치 예상","summary":"2차 대형 패치(01.003.000)에서 핵심 진행 버그가 수정되었으며, 월요일 주기상 12월 7일(월) 전후 안정화 패치가 예상됩니다. 패치 전 PS5 수동 저장 슬롯 2개 분리를 권장합니다."},{"badge":"데이터마이닝","title":"삭제된 3번째 주인공(player_three) 프로토타입 에셋 확인","summary":"초기 기획 단계에서 폐기된 잔여 에셋으로 정식 해금 캐릭터가 아니므로 인게임 해금 탐색에 시간을 쓰지 않도록 주의하세요."},{"badge":"공략집 7대 분류","title":"🏠 거점·차량 & 📈 육성·엔딩 신설 · 🎮 PS5 조작 팝업 · 전설 무기 유튜브/체크 연동 완료","summary":"세이프하우스 5곳·차고 8곳·수중 33종·WAiNK 108개·은행 8곳·갱단 거점·스탯/엔딩 트래커가 7개 카테고리로 합류했고, 앞으로 매일 오전 9시 자동 업데이트도 동일 체계로 반영됩니다."}],"summaries":["[Ch.1 · hidden] 챕터 1 「살림 마련」 ~ 「관광사기」 직전 최종 점검 체크리스트","[Ch.1 · hidden] 갱단 거점 (Gang Operations) 제압 및 전리품 파밍","[Ch.1 · vehicle] 🏠 세이프하우스 1/5 — 제이슨의 집 (Key Lento · Peach Palm Dr)","[Ch.2 · vehicle] 🏠 세이프하우스 2/5 — 스탈렛 모텔 & 구매 차고 8곳 (Little Boxes)","[Ch.3 · vehicle] 🏠 세이프하우스 3/5 — 베이사이드 아파트 201호 & 바네사 Growler(특수 차량)","[Ch.4 · vehicle] 🏠 세이프하우스 4/5 — Y 호텔 701호 스위트 (Ocean Beach)","[Ch.5 · vehicle] 🏠 세이프하우스 5/5 — 페가시 타워 펜트하우스 (Pegassi Towers)","[Ch.1 · collect] 수중 발견물 33종 & BURG 운석 4곳 탐색 가이드","[Ch.1 · collect] WAiNK 스캔 108개 (거리 예술·포스터) & 황금 시계 아이콘 기믹","[Ch.4 · money] 대형 은행 금고 8곳 & 자유 탐색 강도 기회 루트","[Ch.1 · growth] 📈 스탯 육성 루틴 — 스태미나 · 근력 · 집중력 (Ch.1 시작)","[Ch.1 · growth] 📈 루시아 관계도 (호감도) 관리 루틴","[Ch.5 · growth] 📈 최고 엔딩 조건 3가지 최종 트래커 (Honest Abe 직전 점검)"]};
   var growthFilterActive = false;
+  var isSyncingChecks = false;
 
-  // 1) 오늘의 뉴스 탭 상단 브리핑 + 신규 합류 1줄 요약 렌더링
+  // 1) 오늘의 뉴스 탭 상단 브리핑 + 신규 합류 요약
   function mountLatestNewsBox(){
     var host = document.getElementById("dailyNewsAutoContainer") || document.getElementById("view-news");
     if (!host || !V7_PACK.news.length) return;
@@ -2366,11 +2369,10 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     host.insertBefore(box, host.firstChild);
   }
 
-  // 2) 통합 파밍·히든 탭 7개 카테고리 UI 보강 (🏠 거점·차량 라벨 + 📈 육성·엔딩 필터 버튼)
+  // 2) 통합 파밍·히든 7개 카테고리 보강 (🏠 거점·차량 + 📈 육성·엔딩)
   function enhanceFarmingV7Categories(){
     var fPanel = document.getElementById("farmingHubPanel");
     if (!fPanel) return;
-    // 기존 차량 버튼 라벨 보완
     var anchorBtn = null;
     fPanel.querySelectorAll("button").forEach(function(b){
       var txt = (b.textContent || "").trim();
@@ -2379,7 +2381,6 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
         anchorBtn = b;
       }
     });
-    // 📈 육성·엔딩 필터 버튼이 없으면 추가
     if (anchorBtn && anchorBtn.parentElement && !document.getElementById("farmingCatGrowthBtn")) {
       var gBtn = document.createElement("button");
       gBtn.id = "farmingCatGrowthBtn";
@@ -2395,12 +2396,9 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
       });
       anchorBtn.parentElement.appendChild(gBtn);
     }
-    // growth 카드 배지 표기 보정
     fPanel.querySelectorAll("span").forEach(function(sp){
       var t = (sp.textContent || "").trim();
-      if (t === "growth" || t === "undefined") {
-        sp.textContent = "📈 육성·엔딩";
-      }
+      if (t === "growth" || t === "undefined") sp.textContent = "📈 육성·엔딩";
     });
     if (growthFilterActive) applyGrowthFilter();
   }
@@ -2414,26 +2412,37 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
       if (!cb) return;
       var txt = el.textContent || "";
       var isGrowth = /육성·엔딩|스탯|루시아 관계도|최고 엔딩|스태미나|근력|집중력/.test(txt);
-      if (growthFilterActive) {
-        el.style.display = isGrowth ? "" : "none";
-      } else if (el.style.display === "none") {
-        el.style.display = "";
-      }
+      if (growthFilterActive) el.style.display = isGrowth ? "" : "none";
+      else if (el.style.display === "none") el.style.display = "";
     });
   }
 
-  // 3) 상단 헤더 🎮 조작 퀵 팝업 (PS5 단축키 · 탐색 기믹)
+  // 3) 🎮 조작 버튼을 상단 헤더 "초기화" 버튼 바로 옆으로 배치
   function mountControlsQuickButton(){
-    if (document.getElementById("gta6ControlsQuickBtn")) return;
-    var header = document.querySelector("header") || document.querySelector("nav") || document.body;
-    var targetRow = header.querySelector("div") || header;
-    var btn = document.createElement("button");
-    btn.id = "gta6ControlsQuickBtn";
-    btn.type = "button";
-    btn.textContent = "🎮 조작";
-    btn.style.cssText = "padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid rgba(250,204,21,0.5);background:rgba(250,204,21,0.16);color:#fef08a;margin-left:6px;";
-    btn.addEventListener("click", openControlsModal);
-    targetRow.appendChild(btn);
+    var resetBtn = document.getElementById("openResetBtn");
+    if (!resetBtn) {
+      var btns = document.querySelectorAll("header button, nav button, button");
+      for (var i = 0; i < btns.length; i++){
+        if ((btns[i].textContent || "").indexOf("초기화") !== -1) { resetBtn = btns[i]; break; }
+      }
+    }
+    var btn = document.getElementById("gta6ControlsQuickBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "gta6ControlsQuickBtn";
+      btn.type = "button";
+      btn.textContent = "🎮 조작";
+      btn.addEventListener("click", openControlsModal);
+    }
+    btn.style.cssText = "display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:12px;border:1px solid rgba(250,204,21,0.5);background:rgba(250,204,21,0.16);color:#fef08a;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;";
+    if (resetBtn && resetBtn.parentElement) {
+      if (resetBtn.nextSibling !== btn) {
+        resetBtn.parentElement.insertBefore(btn, resetBtn.nextSibling);
+      }
+    } else if (!btn.parentElement) {
+      var header = document.querySelector("header") || document.body;
+      (header.querySelector("div") || header).appendChild(btn);
+    }
   }
 
   function openControlsModal(){
@@ -2496,38 +2505,154 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     });
   }
 
-  // 5) 전설 무기 18 / 금고 탭 <-> 통합 파밍·히든 탭 양방향 체크 동기화
+  // 5) 전설 무기 18 / 금고 탭 <-> 통합 파밍·히든 탭 전체 연동 규칙 + 겹침 배지 표시
   var SYNC_RULES = [
-    { farmId: "f_ch1_gear_donnie", kw: /donnie|h&l\s*\.38|도니의\s*h/i },
-    { farmId: "f_ch1_gear_turnt", kw: /turnt|턴트\s*리퍼/i },
-    { farmId: "f_ch1_safe_crab", kw: /0072|0212|게\s*연구소|crabshack/i },
-    { farmId: "f_ch1_safe_blackeagle", kw: /789987|031462|black\s*eagle/i },
-    { farmId: "f_ch1_gear_watches", kw: /파텍|노틸러스|롤렉스|명품\s*시계/i }
+    { farmId: "f_ch1_gear_donnie", kw: /donnie|h&l\s*\.38|도니의\s*h/i, bundle: false, tag: "전설 무기" },
+    { farmId: "f_ch1_gear_turnt", kw: /turnt|턴트\s*리퍼/i, bundle: false, tag: "전설 무기" },
+    { farmId: "f_ch1_money_crab", kw: /crabshack|vf5|0072|0212|게\s*연구소/i, bundle: false, tag: "무기·금고" },
+    { farmId: "f_ch1_safe_crab", kw: /crabshack|vf5|0072|0212|게\s*연구소/i, bundle: false, tag: "무기·금고" },
+    { farmId: "f_ch1_money_king", kw: /kingfisher|w-22|킹피셔/i, bundle: false, tag: "전설 무기" },
+    { farmId: "f_ch1_gear_boat3", kw: /assassin|nipper\s*\.38|smuggler|gorse|ghost\s*4|kingfisher|w-22/i, bundle: true, tag: "전설 무기 3종" },
+    { farmId: "f_ch1_gear_swamp", kw: /crabshack|vf5|huntsman|sm-69|akulus|swamp\s*bait/i, bundle: true, tag: "전설 무기 3종" },
+    { farmId: "f_ch1_safe_blackeagle", kw: /789987|031462|black\s*eagle/i, bundle: false, tag: "금고·무기" },
+    { farmId: "f_ch1_gear_bunker_eagle", kw: /type\s*9|balsero|black\s*eagle|m306|kalinga|k17|stoner|컴샷\s*12/i, bundle: true, tag: "전설 무기 5종+" },
+    { farmId: "f_ch1_safe_town3", kw: /0300|킹핀|2008|딜라이츠|2727|바모스/i, bundle: true, tag: "금고 3종" },
+    { farmId: "f_ch1_gear_watches", kw: /파텍|노틸러스|롤렉스|명품\s*시계/i, bundle: false, tag: "장비" }
   ];
-  document.addEventListener("change", function(e){
-    var cb = e.target;
-    if (!cb || cb.type !== "checkbox") return;
-    if (cb.dataset && cb.dataset.fcheck) {
-      var rule = null;
-      for (var i = 0; i < SYNC_RULES.length; i++) { if (SYNC_RULES[i].farmId === cb.dataset.fcheck) { rule = SYNC_RULES[i]; break; } }
-      if (!rule) return;
-      document.querySelectorAll("input[type=checkbox]:not([data-fcheck])").forEach(function(other){
-        var c = other.closest("label, div, li");
-        if (c && rule.kw.test(c.textContent || "") && other.checked !== cb.checked) {
-          other.checked = cb.checked;
-          other.dispatchEvent(new Event("change", { bubbles: true }));
+
+  function getMasterCheckboxes(){
+    var list = [];
+    document.querySelectorAll("input[type=checkbox]:not([data-fcheck])").forEach(function(cb){
+      if (cb.closest("#farmingHubPanel") || cb.closest("#missionGuidePanel") || cb.closest("#missionChapterTipView")) return;
+      list.push(cb);
+    });
+    return list;
+  }
+
+  function makeSyncBadge(text){
+    var sp = document.createElement("span");
+    sp.className = "gta6-sync-badge";
+    sp.textContent = text;
+    sp.style.cssText = "display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.42);color:#7dd3fc;font-size:10px;font-weight:800;vertical-align:middle;";
+    return sp;
+  }
+
+  // 양쪽 탭에 겹침 연동 배지 표시 + 기존 체크 상태 자동 맞춤
+  function decorateSyncBadgesAndInitialState(){
+    var fMap = {};
+    try { fMap = JSON.parse(localStorage.getItem("gta6_farming_hub_v1") || "{}"); } catch(e){}
+    var masterCbs = getMasterCheckboxes();
+
+    // A) 전설 무기 18 / 금고 탭 카드에 🔗 파밍 연동 배지 부착
+    masterCbs.forEach(function(cb){
+      var card = cb.closest("div, li, article") || cb.closest("label");
+      if (!card) return;
+      var txt = card.textContent || "";
+      var matched = null;
+      for (var i = 0; i < SYNC_RULES.length; i++){
+        if (SYNC_RULES[i].kw.test(txt)) { matched = SYNC_RULES[i]; break; }
+      }
+      if (matched && !card.querySelector(".gta6-sync-badge")) {
+        var badgeTxt = matched.bundle ? "🔗 파밍 연동(묶음)" : "🔗 파밍 연동";
+        (card.querySelector("label") || card).appendChild(makeSyncBadge(badgeTxt));
+      }
+    });
+
+    // B) 통합 파밍·히든 탭 카드에 🔗 무기·금고 연동 배지 부착
+    var fPanel = document.getElementById("farmingHubPanel");
+    if (fPanel) {
+      fPanel.querySelectorAll("input[type=checkbox][data-fcheck]").forEach(function(fcb){
+        var fid = fcb.dataset.fcheck;
+        var rule = null;
+        for (var i = 0; i < SYNC_RULES.length; i++){ if (SYNC_RULES[i].farmId === fid) { rule = SYNC_RULES[i]; break; } }
+        if (!rule) return;
+        var card = fcb.closest("div[style*=\"border-radius:13px\"]") || fcb.closest("div");
+        if (card && !card.querySelector(".gta6-sync-badge")) {
+          var titleDiv = fcb.parentElement && fcb.parentElement.querySelector("div > div");
+          (titleDiv || fcb.parentElement).appendChild(makeSyncBadge("🔗 " + rule.tag + " 연동"));
         }
       });
-    } else {
-      var card = cb.closest("label, div, li");
-      if (!card) return;
-      var labelText = card.textContent || "";
-      try {
-        var fMap = JSON.parse(localStorage.getItem("gta6_farming_hub_v1") || "{}");
-        var changed = false;
-        SYNC_RULES.forEach(function(r){ if (r.kw.test(labelText)) { fMap[r.farmId] = cb.checked; changed = true; } });
-        if (changed) localStorage.setItem("gta6_farming_hub_v1", JSON.stringify(fMap));
-      } catch(err){}
+    }
+
+    // C) 초기 로드 시 이미 체크된 무기/금고 상태를 파밍 탭과 동기화
+    if (masterCbs.length) {
+      var mapChanged = false;
+      SYNC_RULES.forEach(function(rule){
+        var matchedCbs = masterCbs.filter(function(cb){
+          var card = cb.closest("label, div, li, article");
+          return card && rule.kw.test(card.textContent || "");
+        });
+        if (!matchedCbs.length) return;
+        var allChecked = matchedCbs.every(function(c){ return c.checked; });
+        var anyChecked = matchedCbs.some(function(c){ return c.checked; });
+        var shouldBeChecked = rule.bundle ? allChecked : anyChecked;
+        if (shouldBeChecked && !fMap[rule.farmId]) {
+          fMap[rule.farmId] = true;
+          mapChanged = true;
+        }
+      });
+      if (mapChanged) {
+        try { localStorage.setItem("gta6_farming_hub_v1", JSON.stringify(fMap)); } catch(e){}
+        if (fPanel) {
+          fPanel.querySelectorAll("input[type=checkbox][data-fcheck]").forEach(function(fcb){
+            if (fMap[fcb.dataset.fcheck] && !fcb.checked) fcb.checked = true;
+          });
+        }
+      }
+    }
+  }
+
+  // D) 실시간 양방향 체크 동기화 이벤트
+  document.addEventListener("change", function(e){
+    if (isSyncingChecks) return;
+    var cb = e.target;
+    if (!cb || cb.type !== "checkbox") return;
+    isSyncingChecks = true;
+    try {
+      if (cb.dataset && cb.dataset.fcheck) {
+        var fid = cb.dataset.fcheck;
+        var matchedRules = SYNC_RULES.filter(function(r){ return r.farmId === fid; });
+        if (matchedRules.length) {
+          var masterCbs = getMasterCheckboxes();
+          matchedRules.forEach(function(rule){
+            masterCbs.forEach(function(mcb){
+              var c = mcb.closest("label, div, li, article");
+              if (c && rule.kw.test(c.textContent || "") && mcb.checked !== cb.checked) {
+                mcb.checked = cb.checked;
+                mcb.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+            });
+          });
+        }
+      } else if (!cb.closest("#missionGuidePanel") && !cb.closest("#missionChapterTipView")) {
+        var card = cb.closest("label, div, li, article");
+        if (card) {
+          var txt = card.textContent || "";
+          var fMap = JSON.parse(localStorage.getItem("gta6_farming_hub_v1") || "{}");
+          var masterCbs2 = getMasterCheckboxes();
+          var changed = false;
+          SYNC_RULES.forEach(function(rule){
+            if (!rule.kw.test(txt)) return;
+            var nextVal = cb.checked;
+            if (rule.bundle) {
+              var peers = masterCbs2.filter(function(m){ var mc = m.closest("label, div, li, article"); return mc && rule.kw.test(mc.textContent || ""); });
+              nextVal = peers.length > 0 && peers.every(function(m){ return m.checked; });
+            }
+            if (Boolean(fMap[rule.farmId]) !== Boolean(nextVal)) {
+              fMap[rule.farmId] = nextVal;
+              changed = true;
+            }
+          });
+          if (changed) {
+            localStorage.setItem("gta6_farming_hub_v1", JSON.stringify(fMap));
+            document.querySelectorAll("input[type=checkbox][data-fcheck]").forEach(function(fcb){
+              if (typeof fMap[fcb.dataset.fcheck] === "boolean") fcb.checked = fMap[fcb.dataset.fcheck];
+            });
+          }
+        }
+      }
+    } catch(err){} finally {
+      isSyncingChecks = false;
     }
   }, true);
 
@@ -2536,6 +2661,7 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     mountControlsQuickButton();
     enhanceFarmingV7Categories();
     enhanceWeaponYoutubeLinks();
+    decorateSyncBadgesAndInitialState();
   }
   document.addEventListener("click", function(e){
     var btn = e.target && e.target.closest("button, [role=\"tab\"]");
@@ -2543,7 +2669,7 @@ if (typeof window.renderAutoUpdateCards === "function") { setTimeout(window.rend
     if (btn.id !== "farmingCatGrowthBtn" && btn.closest("#farmingHubPanel") && (btn.textContent || "").indexOf("전체") !== -1) {
       growthFilterActive = false;
     }
-    setTimeout(runAllV7, 100);
+    setTimeout(runAllV7, 110);
   }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(runAllV7, 180); });
   else setTimeout(runAllV7, 180);
