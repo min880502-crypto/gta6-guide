@@ -5502,6 +5502,8 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-08","badge":"챕터2","title":"GTA 6 �
 
 
 
+
+
 <script id="gta6CloudSyncBridge">
 (function(){
   var SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbxR1mob1IlSSCrye1dAwUzjRunXkwmDN9pPKlmrwd3NK5Jtmk-Zd9S_gCJKKSTGpbIMNA/exec";
@@ -5536,57 +5538,77 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-08","badge":"챕터2","title":"GTA 6 �
     localStorage.setItem(KEY_MISSION, JSON.stringify(mergeTrue(localObj.missionProgress, merged.missionProgress)));
     localStorage.setItem(KEY_T100, JSON.stringify(mergeTrue(localObj.tracker100, merged.tracker100)));
   }
+  function callJsonp(urlStr, onDone, onFail){
+    var cbName = "__gta6SyncCb_" + Date.now() + "_" + Math.floor(Math.random()*9999);
+    var sc = document.createElement("script");
+    var doneCalled = false;
+    var timer = setTimeout(function(){ if (doneCalled) return; doneCalled = true; cleanup(); onFail(new Error("응답 시간 초과")); }, 12000);
+    function cleanup(){ clearTimeout(timer); try { delete window[cbName]; } catch(e){} if (sc.parentNode) sc.parentNode.removeChild(sc); }
+    window[cbName] = function(res){ if (doneCalled) return; doneCalled = true; cleanup(); if (!res || !res.ok || !res.state) onFail(new Error((res && res.error) || "응답 실패")); else onDone(res.state); };
+    sc.src = urlStr + (urlStr.indexOf("?") === -1 ? "?" : "&") + "callback=" + cbName + "&t=" + Date.now();
+    sc.onload = function(){ setTimeout(function(){ if (!doneCalled){ doneCalled = true; cleanup(); onFail(new Error("응답 콜백 미실행: 새 버전 배포 확인 필요")); } }, 400); };
+    sc.onerror = function(){ if (doneCalled) return; doneCalled = true; cleanup(); onFail(new Error("스크립트 로드 실패")); };
+    document.body.appendChild(sc);
+  }
   function runJsonpSync(btn){
     if (btn.dataset.syncing === "1") return;
     btn.dataset.syncing = "1";
     btn.textContent = "⏳ 동기화 중...";
     var localObj = collectLocal();
-    var cbName = "__gta6SyncCb_" + Date.now();
-    var timer = setTimeout(function(){
-      delete window[cbName];
-      btn.dataset.syncing = "0";
-      btn.textContent = "🔄 지금 동기화";
-      alert("동기화 시간 초과: Apps Script 배포 설정(액세스 권한: 모든 사용자 / 새 버전 배포)을 확인해 주세요.");
-    }, 12000);
-    window[cbName] = function(res){
-      clearTimeout(timer);
-      delete window[cbName];
-      if (!res || !res.ok || !res.state){
-        btn.dataset.syncing = "0";
-        btn.textContent = "🔄 지금 동기화";
-        alert("동기화 오류: " + ((res && res.error) || "응답 실패"));
-        return;
-      }
-      applyMergedToLocal(localObj, res.state);
-      var cnt = Object.keys(res.state.v7Checks || {}).length + Object.keys(res.state.missionProgress || {}).length + Object.keys(res.state.tracker100 || {}).length;
-      btn.textContent = "✅ 완료 (" + cnt + "개)";
-      btn.style.background = "rgba(16,185,129,0.3)";
-      btn.style.borderColor = "#34d399";
-      setTimeout(function(){ window.location.reload(); }, 600);
-    };
-    var payloadStr = encodeURIComponent(JSON.stringify({ v7Checks: localObj.v7Checks, missionProgress: localObj.missionProgress, tracker100: localObj.tracker100 }));
-    var sc = document.createElement("script");
-    sc.src = SYNC_ENDPOINT + "?callback=" + cbName + "&payload=" + payloadStr + "&t=" + Date.now();
-    sc.onerror = function(){
-      clearTimeout(timer);
-      delete window[cbName];
-      btn.dataset.syncing = "0";
-      btn.textContent = "🔄 지금 동기화";
-      alert("동기화 스크립트 로드 실패: 웹 앱 새 버전 배포 여부를 확인해 주세요.");
-    };
-    document.body.appendChild(sc);
+    var smallPayload = JSON.stringify({ v7Checks: localObj.v7Checks, tracker100: localObj.tracker100 });
+    var pushUrl = (smallPayload.length < 1800) ? (SYNC_ENDPOINT + "?payload=" + encodeURIComponent(smallPayload)) : SYNC_ENDPOINT;
+    callJsonp(pushUrl, function(state1){
+      var mPayload = JSON.stringify({ missionProgress: localObj.missionProgress });
+      var mUrl = (mPayload.length < 1800) ? (SYNC_ENDPOINT + "?payload=" + encodeURIComponent(mPayload)) : SYNC_ENDPOINT;
+      callJsonp(mUrl, function(finalState){
+        applyMergedToLocal(localObj, finalState);
+        var cnt = Object.keys(finalState.v7Checks || {}).length + Object.keys(finalState.missionProgress || {}).length + Object.keys(finalState.tracker100 || {}).length;
+        btn.textContent = "✅ 완료 (" + cnt + "개)";
+        setTimeout(function(){ window.location.reload(); }, 550);
+      }, function(err2){
+        applyMergedToLocal(localObj, state1);
+        btn.dataset.syncing = "0"; btn.textContent = "🔄 지금 동기화"; alert("일부 동기화 알림: " + err2.message);
+      });
+    }, function(err1){
+      btn.dataset.syncing = "0"; btn.textContent = "🔄 지금 동기화"; alert("동기화 실패: " + err1.message);
+    });
+  }
+  function exportJsonBackup(){
+    var data = collectLocal();
+    var txt = JSON.stringify({ v7Checks: data.v7Checks, missionProgress: data.missionProgress, tracker100: data.tracker100 });
+    prompt("아래 백업 코드를 복사해 PC로 보내세요:", txt);
+  }
+  function importJsonBackup(){
+    var raw = prompt("백업 코드를 붙여넣으세요:");
+    if (!raw) return;
+    try {
+      var parsed = JSON.parse(raw);
+      var localObj = collectLocal();
+      applyMergedToLocal(localObj, parsed);
+      alert("복원 완료! 새로고침합니다.");
+      window.location.reload();
+    } catch(e){ alert("잘못된 백업 코드입니다: " + e.message); }
   }
   function mountSyncBtn(){
     var resetBtn = document.getElementById("openResetBtn");
     if (resetBtn) resetBtn.style.whiteSpace = "nowrap";
-    if (document.getElementById("gta6OneTapSyncBtn")) return;
-    var btn = document.createElement("button");
-    btn.id = "gta6OneTapSyncBtn";
-    btn.type = "button";
-    btn.textContent = "🔄 지금 동기화";
-    btn.style.cssText = "display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:11px;border:1px solid rgba(56,189,248,0.5);background:rgba(56,189,248,0.18);color:#bae6fd;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;";
-    btn.onclick = function(){ runJsonpSync(btn); };
-    if (resetBtn && resetBtn.parentElement) resetBtn.parentElement.insertBefore(btn, resetBtn);
+    if (!document.getElementById("gta6OneTapSyncBtn") && resetBtn && resetBtn.parentElement){
+      var btn = document.createElement("button");
+      btn.id = "gta6OneTapSyncBtn"; btn.type = "button"; btn.textContent = "🔄 지금 동기화";
+      btn.style.cssText = "display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:11px;border:1px solid rgba(56,189,248,0.5);background:rgba(56,189,248,0.18);color:#bae6fd;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;";
+      btn.onclick = function(){ runJsonpSync(btn); };
+      resetBtn.parentElement.insertBefore(btn, resetBtn);
+      var expBtn = document.createElement("button");
+      expBtn.type = "button"; expBtn.textContent = "📤"; expBtn.title = "백업 코드 내보내기";
+      expBtn.style.cssText = "padding:6px 8px;border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:rgba(30,41,59,0.7);color:#e2e8f0;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;";
+      expBtn.onclick = exportJsonBackup;
+      var impBtn = document.createElement("button");
+      impBtn.type = "button"; impBtn.textContent = "📥"; impBtn.title = "백업 코드 불러오기";
+      impBtn.style.cssText = expBtn.style.cssText;
+      impBtn.onclick = importJsonBackup;
+      resetBtn.parentElement.insertBefore(expBtn, resetBtn);
+      resetBtn.parentElement.insertBefore(impBtn, resetBtn);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(mountSyncBtn, 180); });
   else setTimeout(mountSyncBtn, 180);
