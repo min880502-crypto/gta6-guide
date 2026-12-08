@@ -3910,5 +3910,37 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-08","badge":"챕터 2 진입","title":
   else setTimeout(runAllV7, 180);
 })();
 </script><!-- /gta6V7MasterBridge -->
+
+<script id="gta6Dec08SafeNewsPatch">
+(function(){
+  function addDec08News(){
+    var host = document.getElementById("view-news") || document.querySelector("[data-tab-panel=\"news\"]") || document.getElementById("newsList");
+    if (!host || document.getElementById("gta6Dec08NewsCard")) return;
+    var wrap = document.createElement("div");
+    wrap.id = "gta6Dec08NewsCard";
+    wrap.style.cssText = "margin-bottom:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(52,211,153,0.42);background:rgba(15,23,42,0.92);color:#cbd5e1;font-size:11.5px;line-height:1.55;";
+    var head = document.createElement("div");
+    head.style.cssText = "font-size:13px;font-weight:900;color:#6ee7b7;margin-bottom:6px;";
+    head.textContent = "2026-12-08(화) 09:00 KST 일일 브리핑 (01.003.000 유지 · 금고 코드 보강)";
+    var ul = document.createElement("ul");
+    ul.style.cssText = "margin:0;padding-left:16px;";
+    var rows = [
+      "12/7 미국 시간대 기준 차기 패치 미배포 확정(01.003.000 유지) · 비네트/ATM/의상 겹침/호감도 이슈 패치 대기.",
+      "고정 금고·전당포 암호 보강: 킹핀 볼링 0330 정정 및 7777·1680·1886·2008·2121·1982·1965·8046·4444·9256·95521·6815·0104 정리."
+    ];
+    for (var i = 0; i < rows.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = rows[i];
+      ul.appendChild(li);
+    }
+    wrap.appendChild(head);
+    wrap.appendChild(ul);
+    host.insertBefore(wrap, host.firstChild);
+  }
+  document.addEventListener("click", function(){ setTimeout(addDec08News, 80); }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(addDec08News, 200); });
+  else setTimeout(addDec08News, 200);
+})();
+</script><!-- /gta6Dec08SafeNewsPatch -->
 </body>
 </html>
