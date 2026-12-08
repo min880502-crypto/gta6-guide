@@ -5565,5 +5565,55 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-08","badge":"챕터2","title":"GTA 6 �
   else setTimeout(applyLatestNews, 160);
 })();
 </script><!-- /gta6LatestNewsOverride -->
+
+<script id="gta6FullNewsTabUpdater">
+(function(){
+  var PACK = {"date":"2026-12-08","shortDate":"12/08","label":"MORNING BRIEFING · 2026-12-08","news":[{"badge":"12/08 최신 브리핑","title":"스냅 건(Snap Gun) 공략 반영 & 오늘의 뉴스 탭 자동 교체 적용","summary":"챕터 3 부비 → 야스마니 보석 털기 의뢰로 얻는 스냅 건(△ → 좌측 스틱 스위트 스팟 → R2) 정보가 통합 파밍·히든, 챕터 3 미션, 상단 🎮 조작 팝업에 반영되었으며, 오늘의 뉴스 탭도 업데이트마다 최신 내용으로 교체됩니다."},{"badge":"진행 메모","title":"챕터 1 「살림 마련」·관광사기 전 점검 & 기기별 로컬 체크 유지","summary":"기기 간 자동 클라우드 동기화는 종료되었으므로 현재 기기 로컬 체크를 기준으로 챕터 1 거점·서적·자금($5,000)·무기 루트와 수동 저장 슬롯 분리를 이어가세요[cite: 12]."}]};
+  function replaceNewsTabContent(){
+    var containers = [];
+    document.querySelectorAll("section, div").forEach(function(el){
+      var txt = el.textContent || "";
+      if (txt.indexOf("MORNING BRIEFING") !== -1 && txt.indexOf("오늘의 GTA 6 주요 뉴스") !== -1 && el.querySelectorAll("div").length >= 3) {
+        containers.push(el);
+      }
+    });
+    var target = containers[containers.length - 1];
+    if (target) {
+      target.querySelectorAll("*").forEach(function(el){
+        var t = (el.textContent || "").trim();
+        if (/MORNING BRIEFING\s*·\s*20\d{2}-\d{2}-\d{2}/.test(t) && el.children.length === 0) {
+          el.textContent = PACK.label;
+        }
+      });
+      Array.prototype.slice.call(target.children).forEach(function(child){
+        var ct = child.textContent || "";
+        var isHeaderBar = ct.indexOf("MORNING BRIEFING") !== -1 || ct.indexOf("오늘의 GTA 6 주요 뉴스") !== -1;
+        if (!isHeaderBar && child.id !== "gta6FreshNewsList") {
+          child.remove();
+        }
+      });
+      var oldFresh = document.getElementById("gta6FreshNewsList");
+      if (oldFresh) oldFresh.remove();
+      var listWrap = document.createElement("div");
+      listWrap.id = "gta6FreshNewsList";
+      (PACK.news || []).forEach(function(item){
+        var card = document.createElement("div");
+        card.style.cssText = "margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.32);";
+        card.innerHTML =
+          "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#7dd3fc;font-weight:800;\">" +
+            "<span>" + (item.badge || PACK.shortDate + " 브리핑") + "</span>" +
+            "<span>" + PACK.date + "</span>" +
+          "</div>" +
+          "<div style=\"margin-top:5px;font-size:13.5px;font-weight:800;color:#ffffff;line-height:1.4;\">" + (item.title || "") + "</div>" +
+          "<p style=\"margin:5px 0 0;font-size:12px;color:#cbd5e1;line-height:1.5;\">" + (item.summary || "") + "</p>";
+        listWrap.appendChild(card);
+      });
+      target.appendChild(listWrap);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(replaceNewsTabContent, 160); });
+  else setTimeout(replaceNewsTabContent, 160);
+})();
+</script><!-- /gta6FullNewsTabUpdater -->
 </body>
 </html>
