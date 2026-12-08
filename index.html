@@ -5499,5 +5499,103 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-08","badge":"챕터2","title":"GTA 6 �
   else setTimeout(ensureTab, 250);
 })();
 </script><!-- /gta6CheatsTabBridge -->
+
+<script id="gta6CloudSyncBridge">
+(function(){
+  var SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbxR1mob1IlSSCrye1dAwUzjRunXkwmDN9pPKlmrwd3NK5Jtmk-Zd9S_gCJKKSTGpbIMNA/exec";
+  var KEY_V7 = "gta6_master_guide_v7";
+  var KEY_MISSION = "gta6_mission_progress_v1";
+  var KEY_T100 = "gta6_100pct_tracker_v1";
+  var KEY_BACKUP = "gta6_sync_rollback_bak_v1";
+
+  function safeParse(str, fb){ try { var v = JSON.parse(str); return (v && typeof v === "object") ? v : fb; } catch(e){ return fb; } }
+  function mergeTrue(a, b){
+    var out = {}, k;
+    if (a) for (k in a) if (Object.prototype.hasOwnProperty.call(a, k) && a[k]) out[k] = true;
+    if (b) for (k in b) if (Object.prototype.hasOwnProperty.call(b, k) && b[k]) out[k] = true;
+    return out;
+  }
+
+  function collectLocal(){
+    var v7Raw = safeParse(localStorage.getItem(KEY_V7), {});
+    var v7Checks = (v7Raw.checks && typeof v7Raw.checks === "object") ? v7Raw.checks : v7Raw;
+    var missionProgress = safeParse(localStorage.getItem(KEY_MISSION), {});
+    var tracker100 = safeParse(localStorage.getItem(KEY_T100), {});
+    return { v7Raw: v7Raw, v7Checks: v7Checks, missionProgress: missionProgress, tracker100: tracker100 };
+  }
+
+  function applyMergedToLocal(localObj, merged){
+    localStorage.setItem(KEY_BACKUP, JSON.stringify({
+      savedAt: new Date().toISOString(),
+      v7: localStorage.getItem(KEY_V7),
+      mission: localStorage.getItem(KEY_MISSION),
+      t100: localStorage.getItem(KEY_T100)
+    }));
+    var nextV7 = Object.assign({}, localObj.v7Raw);
+    if (nextV7.checks && typeof nextV7.checks === "object") {
+      nextV7.checks = mergeTrue(nextV7.checks, merged.v7Checks);
+    } else {
+      nextV7 = mergeTrue(nextV7, merged.v7Checks);
+    }
+    localStorage.setItem(KEY_V7, JSON.stringify(nextV7));
+    localStorage.setItem(KEY_MISSION, JSON.stringify(mergeTrue(localObj.missionProgress, merged.missionProgress)));
+    localStorage.setItem(KEY_T100, JSON.stringify(mergeTrue(localObj.tracker100, merged.tracker100)));
+  }
+
+  function runOneTapSync(btn){
+    if (btn.dataset.syncing === "1") return;
+    btn.dataset.syncing = "1";
+    var prevText = btn.textContent;
+    btn.textContent = "⏳ 동기화 중...";
+    btn.style.opacity = "0.75";
+    var localObj = collectLocal();
+    fetch(SYNC_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        v7Checks: localObj.v7Checks,
+        missionProgress: localObj.missionProgress,
+        tracker100: localObj.tracker100
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res || !res.ok || !res.state) throw new Error((res && res.error) || "동기화 응답 오류");
+      applyMergedToLocal(localObj, res.state);
+      var totalCnt = Object.keys(res.state.v7Checks || {}).length + Object.keys(res.state.missionProgress || {}).length + Object.keys(res.state.tracker100 || {}).length;
+      btn.textContent = "✅ 동기화 완료 (" + totalCnt + "개)";
+      btn.style.background = "rgba(16,185,129,0.28)";
+      btn.style.borderColor = "#34d399";
+      setTimeout(function(){ window.location.reload(); }, 650);
+    })
+    .catch(function(err){
+      alert("동기화 실패: " + err.message);
+      btn.textContent = prevText;
+      btn.style.opacity = "1";
+      btn.dataset.syncing = "0";
+    });
+  }
+
+  function mountSyncBtn(){
+    if (document.getElementById("gta6OneTapSyncBtn")) return;
+    var bar = document.querySelector("header .flex, header div, #mainTabs") || document.querySelector("header") || document.body;
+    var btn = document.createElement("button");
+    btn.id = "gta6OneTapSyncBtn";
+    btn.type = "button";
+    btn.textContent = "🔄 지금 동기화";
+    btn.style.cssText = "display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:11px;border:1px solid rgba(56,189,248,0.5);background:rgba(56,189,248,0.18);color:#bae6fd;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;margin-left:6px;";
+    btn.onclick = function(){ runOneTapSync(btn); };
+    var resetBtn = document.getElementById("openResetBtn");
+    if (resetBtn && resetBtn.parentElement) {
+      resetBtn.parentElement.insertBefore(btn, resetBtn);
+    } else {
+      bar.appendChild(btn);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(mountSyncBtn, 200); });
+  else setTimeout(mountSyncBtn, 200);
+})();
+</script><!-- /gta6CloudSyncBridge -->
 </body>
 </html>
