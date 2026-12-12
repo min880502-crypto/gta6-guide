@@ -127,7 +127,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v25 (12/12)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v26 (12/12)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -173,7 +173,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-12 19:48 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-12 19:52 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -292,7 +292,29 @@
 
         <div id="mapViewport" class="relative mt-3 w-full overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#081120] aspect-[1200/896]">
           <div id="mapCanvas" class="relative h-full w-full origin-center transition-transform duration-150">
-            <img src="./map.jpg" alt="Leonida Tactical Map" class="block h-full w-full select-none object-fill pointer-events-none" draggable="false" />
+            <svg viewBox="0 0 1200 896" class="block h-full w-full select-none pointer-events-none" preserveAspectRatio="none" aria-label="Leonida schematic map">
+            <rect width="1200" height="896" fill="#071426"/>
+            <path d="M180,120 L420,60 L700,70 L900,140 L860,300 L800,430 L820,560 L740,700 L560,760 L380,720 L240,600 L170,430 L150,260 Z" fill="#12283f" stroke="#1e4a6b" stroke-width="3"/>
+            <path d="M700,430 L820,430 L840,560 L760,680 L660,640 L640,520 Z" fill="#173a2e" stroke="#1f6b4a" stroke-width="2"/>
+            <ellipse cx="600" cy="450" rx="120" ry="70" fill="#0a2e4a" stroke="#155e86" stroke-width="2"/>
+            <path d="M430,600 L640,580 L700,700 L560,780 L430,730 Z" fill="#14331f" stroke="#1f6b4a" stroke-width="2"/>
+            <path d="M300,240 L520,220 L560,360 L430,430 L300,390 Z" fill="#2a2417" stroke="#6b5a1f" stroke-width="2"/>
+            <path d="M520,90 L760,90 L820,200 L640,260 L520,200 Z" fill="#241a33" stroke="#4a2e6b" stroke-width="2"/>
+            <path d="M380,700 L560,730 L600,820 L470,870 L360,800 Z" fill="#12283f" stroke="#1e4a6b" stroke-width="2"/>
+            <circle cx="470" cy="800" r="26" fill="#12283f" stroke="#1e4a6b" stroke-width="2"/>
+            <circle cx="560" cy="760" r="20" fill="#12283f" stroke="#1e4a6b" stroke-width="2"/>
+            <g font-family="sans-serif" font-weight="800" fill="#9fd8f5">
+              <text x="640" y="150" font-size="26">Mount Kalaga</text>
+              <text x="400" y="320" font-size="24">Port Gellhorn</text>
+              <text x="620" y="330" font-size="22">Ambrosia</text>
+              <text x="545" y="460" font-size="20">Lake Leonida</text>
+              <text x="700" y="540" font-size="30">Vice City</text>
+              <text x="470" y="660" font-size="22">Grassrivers</text>
+              <text x="430" y="790" font-size="22">Key Lento</text>
+              <text x="760" y="660" font-size="18">Ocean Beach</text>
+            </g>
+            <text x="24" y="868" font-family="sans-serif" font-size="17" fill="#5b7d99">지역 단위 개략도 · 정확한 위치는 카드의 게임맵 링크 확인</text>
+          </svg>
           <svg viewBox="0 0 1200 896" class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none">
             <polyline id="routeLine" fill="none" stroke="#ff2e97" stroke-width="3" stroke-dasharray="6 6" class="route-flow" points="" />
           </svg>
@@ -5869,6 +5891,140 @@
   }, true);
 })();
 /* === FARMING_CROSSLINK_END === */
+</script>
+
+<script id="gta6FarmingMapPinsModule">
+/* === FARMING_MAP_PINS_START === */
+(function(){
+  var ANCHORS = [
+    [/washington|워싱턴/i, 68, 50], [/ocean beach|오션 비치/i, 66, 58], [/vice beach/i, 67, 53],
+    [/bayside|베이사이드/i, 63, 47], [/little cuba|리틀 쿠바/i, 60, 54], [/stockyard/i, 58, 57],
+    [/tequesta/i, 61, 61], [/del rio/i, 60, 53], [/vice city|바이스 ?시티/i, 62, 53],
+    [/port gellhorn|포트 겔혼|스타렛|스탈렛|starlet/i, 39, 37],
+    [/ambrosia|암브로시아|킹핀|kingpin|딜라이츠|바모스/i, 55, 41],
+    [/grass ?rivers|그래스|cottonmouth/i, 51, 64], [/pelican|펠리컨|gullet/i, 54, 71],
+    [/key lento|키 렌토|제이슨 집|도니/i, 47, 85], [/sharktooth|샤크투스/i, 40, 80],
+    [/belleville|벨빌|hamlet|햄릿/i, 45, 55], [/탈랄로코|lake leonida|레오니다 호수/i, 50, 50],
+    [/칼라가|kalaga|설산/i, 55, 16], [/balsero|black eagle/i, 63, 39],
+    [/mariana|마리아나/i, 49, 84], [/mile zero|southwind/i, 44, 89],
+    [/capri|카프리/i, 36, 62], [/kelly/i, 42, 46], [/코르세어|corsair/i, 46, 78],
+    [/밀 스테이션/i, 42, 60], [/늪|swamp|marsh/i, 52, 68], [/해안|beach/i, 66, 56], [/섬|island/i, 58, 80]
+  ];
+  var CAT_COLORS = { money: '#facc15', gear: '#fb7185', safe: '#22d3ee', collectible: '#a78bfa', hidden: '#f472b6', vehicle: '#34d399', growth: '#6ee7b7' };
+  var showPins = true;
+  var chapterOnly = false;
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function currentChapter(){
+    var chapters = window.MISSION_CHAPTERS;
+    if (!Array.isArray(chapters)) return 1;
+    var progress = {};
+    try { progress = JSON.parse(localStorage.getItem('gta6_mission_progress_v1') || '{}'); } catch(e){}
+    var flat = [];
+    chapters.forEach(function(ch){
+      if (ch.id === 'hidden' || (ch.chapterNum != null && ch.chapterNum >= 90)) return;
+      (ch.missions || []).filter(function(m){ return !(m.num != null && m.num >= 900); })
+        .slice().sort(function(a,b){ return (a.num != null ? a.num : 999) - (b.num != null ? b.num : 999); })
+        .forEach(function(m){ flat.push({ id: m.id, chapterNum: ch.chapterNum }); });
+    });
+    var lastIdx = -1;
+    flat.forEach(function(m, i){ if (progress[m.id] && i > lastIdx) lastIdx = i; });
+    for (var i = lastIdx + 1; i < flat.length; i++) {
+      if (!progress[flat[i].id]) return flat[i].chapterNum;
+    }
+    return flat.length ? flat[flat.length - 1].chapterNum : 1;
+  }
+  function pinItems(){
+    var items = window.FARMING_ITEMS || [];
+    var curCh = currentChapter();
+    var out = [];
+    items.forEach(function(it, idx){
+      if (chapterOnly && Number(it.ch) !== Number(curCh)) return;
+      var region = it.region || '';
+      for (var i = 0; i < ANCHORS.length; i++) {
+        if (ANCHORS[i][0].test(region)) {
+          var jitterX = ((idx * 37) % 7) - 3;
+          var jitterY = ((idx * 53) % 7) - 3;
+          out.push({ it: it, x: ANCHORS[i][1] + jitterX * 0.7, y: ANCHORS[i][2] + jitterY * 0.7 });
+          break;
+        }
+      }
+    });
+    return out;
+  }
+  function renderPins(){
+    var layer = document.getElementById('mapPinsLayer');
+    if (!layer) return;
+    var old = document.getElementById('farmingPinsLayer');
+    if (old) old.remove();
+    var countEl = document.getElementById('farmingPinCount');
+    if (!showPins) { if (countEl) countEl.textContent = '파밍 핀 숨김'; return; }
+    var pins = pinItems();
+    if (countEl) countEl.textContent = '파밍 핀 ' + pins.length + '개 (지역 단위 근사)';
+    var wrap = document.createElement('div');
+    wrap.id = 'farmingPinsLayer';
+    wrap.style.cssText = 'position:absolute;inset:0;';
+    pins.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.title = p.it.title;
+      b.style.cssText = 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid rgba(2,6,23,0.9);background:' + (CAT_COLORS[p.it.cat] || '#e2e8f0') + ';cursor:pointer;padding:0;z-index:5;';
+      b.addEventListener('click', function(){
+        var title = document.getElementById('selPinTitle');
+        var desc = document.getElementById('selPinDesc');
+        var meta = document.getElementById('selPinMeta');
+        if (title) title.textContent = p.it.title;
+        if (desc) desc.innerHTML = esc(p.it.region || '') + (p.it.tip ? '<br>💡 ' + esc(p.it.tip) : '')
+          + '<br><button type="button" id="pinGoFarming" style="margin-top:8px;padding:6px 10px;border-radius:9px;border:1px solid rgba(16,185,129,0.5);background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:11.5px;font-weight:800;cursor:pointer;">🎒 파밍 카드로 이동</button>';
+        if (meta) meta.innerHTML = '<span>Ch.' + esc(p.it.ch) + '</span>' + (p.it.reward ? '<span>' + esc(p.it.reward) + '</span>' : '');
+        var go = document.getElementById('pinGoFarming');
+        if (go) go.addEventListener('click', function(){
+          var tabBtn = document.getElementById('farmingHubTabBtn');
+          if (tabBtn) tabBtn.click();
+          setTimeout(function(){
+            var inp = document.getElementById('farmingSearchInput');
+            if (inp) { inp.value = p.it.title; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          }, 250);
+        });
+      });
+      wrap.appendChild(b);
+    });
+    layer.appendChild(wrap);
+  }
+  function mountControls(){
+    var view = document.getElementById('view-map');
+    if (!view || document.getElementById('farmingPinControls')) return;
+    var viewport = document.getElementById('mapViewport');
+    if (!viewport) return;
+    var bar = document.createElement('div');
+    bar.id = 'farmingPinControls';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.92);font-size:11.5px;color:#cbd5e1;';
+    bar.innerHTML = '<strong style="color:#fff;">🎒 파밍 핀</strong>'
+      + '<button type="button" id="pinToggleBtn" style="padding:5px 9px;border-radius:8px;border:1px solid rgba(52,211,153,0.5);background:rgba(16,185,129,0.18);color:#6ee7b7;font-weight:800;cursor:pointer;">켜짐</button>'
+      + '<button type="button" id="pinChapterBtn" style="padding:5px 9px;border-radius:8px;border:1px solid rgba(148,163,184,0.4);background:rgba(15,23,42,0.9);color:#cbd5e1;font-weight:800;cursor:pointer;">전체 챕터</button>'
+      + '<span id="farmingPinCount"></span>'
+      + '<span style="color:#94a3b8;">● 자금 ● 장비 ● 금고 ● 수집 ● 히든 ● 차량</span>';
+    viewport.parentElement.insertBefore(bar, viewport);
+    document.getElementById('pinToggleBtn').addEventListener('click', function(){
+      showPins = !showPins;
+      this.textContent = showPins ? '켜짐' : '꺼짐';
+      renderPins();
+    });
+    document.getElementById('pinChapterBtn').addEventListener('click', function(){
+      chapterOnly = !chapterOnly;
+      this.textContent = chapterOnly ? '현재 챕터만' : '전체 챕터';
+      renderPins();
+    });
+    renderPins();
+  }
+  function schedule(){ setTimeout(function(){ mountControls(); renderPins(); }, 400); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-tab="map"]') : null;
+    if (b) schedule();
+  }, true);
+})();
+/* === FARMING_MAP_PINS_END === */
 </script>
 </body>
 </html>
