@@ -127,7 +127,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v17 (12/12)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v18 (12/12)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -173,9 +173,9 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-12 19:10 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-12 19:12 KST</span>
           </div>
-          <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
           </p>
         </div>
@@ -5833,5 +5833,69 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-12","badge":"챕터2","title":"GTA 6 �
 })();
 </script><!-- /gta6CheatsTabBridge -->
 
+
+<script id="gta6CurrentPositionModule">
+/* === CURRENT_POSITION_START === */
+(function(){
+  var KEY = 'gta6_mission_progress_v1';
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function loadProgress(){
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; }
+  }
+  function flatten(){
+    var chapters = window.MISSION_CHAPTERS;
+    if (!Array.isArray(chapters)) return [];
+    var out = [];
+    chapters.forEach(function(ch){
+      var missions = (ch.missions || []).slice().sort(function(a,b){
+        return (a.num != null ? a.num : 999) - (b.num != null ? b.num : 999);
+      });
+      missions.forEach(function(m){
+        out.push({ id: m.id, title: m.title || m.enTitle || m.id, chapterNum: ch.chapterNum });
+      });
+    });
+    return out;
+  }
+  function render(){
+    var el = document.getElementById('currentPositionText');
+    if (!el) return;
+    var missions = flatten();
+    if (!missions.length) return;
+    var progress = loadProgress();
+    var doneIdx = -1, doneCount = 0;
+    missions.forEach(function(m, i){
+      if (progress[m.id]) { doneCount++; if (i > doneIdx) doneIdx = i; }
+    });
+    if (doneCount === 0) {
+      el.innerHTML = '현재 위치: <strong class="text-white">미션 체크 전</strong> · 챕터별 미션 탭에서 완료한 미션을 체크하면 여기에 자동으로 표시돼요. (기존 기준: 챕터 1 아기 침대 조립 구간 · 관광사기 진입 전)';
+      return;
+    }
+    var last = missions[doneIdx];
+    var next = null;
+    for (var i = doneIdx + 1; i < missions.length; i++) {
+      if (!progress[missions[i].id]) { next = missions[i]; break; }
+    }
+    var chLabel = last.chapterNum ? ('챕터 ' + last.chapterNum) : '진행 중';
+    var html = '현재 위치: <strong class="text-white">' + esc(chLabel) + ' · 마지막 완료 「' + esc(last.title) + '」</strong>';
+    if (next) {
+      var nextCh = next.chapterNum && next.chapterNum !== last.chapterNum ? ('챕터 ' + next.chapterNum + ' ') : '';
+      html += ' · 다음 미션 ' + esc(nextCh) + '「' + esc(next.title) + '」';
+    } else {
+      html += ' · 등록된 미션 전부 완료';
+    }
+    html += ' · 완료 ' + doneCount + '/' + missions.length + ' (미션 체크 기준 자동 표시)';
+    el.innerHTML = html;
+  }
+  function schedule(){ setTimeout(render, 150); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.matches && e.target.matches('[data-mission-check]')) schedule();
+  }, true);
+  document.addEventListener('click', function(){ schedule(); }, true);
+  window.addEventListener('storage', function(e){ if (e.key === KEY) schedule(); });
+})();
+/* === CURRENT_POSITION_END === */
+</script>
 </body>
 </html>
