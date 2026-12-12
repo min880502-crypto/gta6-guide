@@ -127,7 +127,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v21 (12/12)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v22 (12/12)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -173,7 +173,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-12 19:32 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-12 19:36 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -2916,7 +2916,9 @@
           it.code ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.2);color:#e9d5ff;font-size:10px;font-weight:800;">🔑 ' + escHtml(it.code) + '</span>' : '',
           it.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.2);color:#fcd34d;font-size:10px;font-weight:800;">기간 한정</span>' : '',
           it.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장</span>' : '',
-          it.updatedAt ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(148,163,184,0.16);color:#cbd5e1;font-size:10px;font-weight:700;">' + escHtml(it.updatedAt) + '</span>' : ''
+          it.updatedAt ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(148,163,184,0.16);color:#cbd5e1;font-size:10px;font-weight:700;">' + escHtml(it.updatedAt) + '</span>' : '',
+          (it.updatedAt && recentCutoff && it.updatedAt >= recentCutoff) ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(34,211,238,0.2);color:#67e8f9;font-size:10px;font-weight:800;">🆕 최근</span>' : '',
+          ((it.title || '') + (it.tip || '')).indexOf('미검증') !== -1 ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.22);color:#fcd34d;font-size:10px;font-weight:800;">⚠️ 미검증</span>' : ((it.yt || it.ig) ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:10px;font-weight:800;">🎬 영상 있음</span>' : '')
         ].filter(Boolean).join(' ');
 
         const stepsHtml = (it.steps && it.steps.length)
@@ -5696,6 +5698,100 @@
   else setTimeout(mount, 400);
 })();
 /* === GLOBAL_SEARCH_END === */
+</script>
+
+<script id="gta6HomeDashboardModule">
+/* === HOME_DASHBOARD_START === */
+(function(){
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function load(key){ try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch(e){ return {}; } }
+  function missionsFlat(){
+    var chapters = window.MISSION_CHAPTERS;
+    if (!Array.isArray(chapters)) return [];
+    var out = [];
+    chapters.forEach(function(ch){
+      if (ch.id === 'hidden' || (ch.chapterNum != null && ch.chapterNum >= 90)) return;
+      (ch.missions || []).filter(function(m){ return !(m.num != null && m.num >= 900); })
+        .slice().sort(function(a,b){ return (a.num != null ? a.num : 999) - (b.num != null ? b.num : 999); })
+        .forEach(function(m){ out.push({ id: m.id, title: m.title || m.enTitle || m.id, chapterNum: ch.chapterNum }); });
+    });
+    return out;
+  }
+  function goFarming(title){
+    var btn = document.getElementById('farmingHubTabBtn');
+    if (btn) btn.click();
+    setTimeout(function(){
+      var inp = document.getElementById('farmingSearchInput');
+      if (inp) { inp.value = title; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }, 250);
+  }
+  function itemRow(it, icon){
+    return '<button type="button" data-dash-farming="' + esc(it.title) + '" style="display:block;width:100%;text-align:left;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(2,6,23,0.75);color:#e2e8f0;font-size:12px;cursor:pointer;">'
+      + icon + ' ' + esc(it.title)
+      + (it.ig ? ' <span style="color:#f9a8d4;font-weight:700;">📸 릴스</span>' : '')
+      + (it.yt ? ' <span style="color:#fda4af;font-weight:700;">▶ 유튜브</span>' : '')
+      + '</button>';
+  }
+  function render(){
+    var home = document.getElementById('view-home');
+    if (!home) return;
+    var farming = window.FARMING_ITEMS || [];
+    var missions = missionsFlat();
+    var mProg = load('gta6_mission_progress_v1');
+    var fProg = load('gta6_farming_hub_v1');
+
+    var maxUpdated = farming.reduce(function(mx, it){ return (it.updatedAt && it.updatedAt > mx) ? it.updatedAt : mx; }, '');
+    var fresh = farming.filter(function(it){ return it.updatedAt === maxUpdated; }).slice(0, 6);
+
+    var lastIdx = -1, mDone = 0;
+    missions.forEach(function(m, i){ if (mProg[m.id]) { mDone++; if (i > lastIdx) lastIdx = i; } });
+    var next = null;
+    for (var i = lastIdx + 1; i < missions.length; i++) { if (!mProg[missions[i].id]) { next = missions[i]; break; } }
+    var curCh = next ? next.chapterNum : (missions.length ? missions[missions.length - 1].chapterNum : 1);
+    var missable = farming.filter(function(it){
+      return it.missable && Number(it.ch) === Number(curCh) && !fProg[it.id];
+    }).slice(0, 5);
+    var fDone = farming.filter(function(it){ return fProg[it.id]; }).length;
+
+    var html =
+      '<div style="display:grid;gap:12px;" class="sm:grid-cols-3">'
+      + '<div style="padding:14px;border-radius:16px;border:1px solid rgba(34,211,238,0.35);background:rgba(15,23,42,0.92);">'
+      +   '<div style="font-size:13px;font-weight:900;color:#67e8f9;">🆕 오늘의 신규 (' + esc(maxUpdated) + ')</div>'
+      +   (fresh.length ? fresh.map(function(it){ return itemRow(it, '•'); }).join('') : '<p style="margin:8px 0 0;font-size:12px;color:#94a3b8;">최근 추가 항목이 없어요.</p>')
+      + '</div>'
+      + '<div style="padding:14px;border-radius:16px;border:1px solid rgba(245,158,11,0.4);background:rgba(15,23,42,0.92);">'
+      +   '<div style="font-size:13px;font-weight:900;color:#fcd34d;">⚠️ 놓치면 안 되는 것 (챕터 ' + esc(curCh) + ')</div>'
+      +   (missable.length ? missable.map(function(it){ return itemRow(it, '•'); }).join('') : '<p style="margin:8px 0 0;font-size:12px;color:#94a3b8;">현재 챕터 기간 한정 미완료 항목이 없어요.</p>')
+      + '</div>'
+      + '<div style="padding:14px;border-radius:16px;border:1px solid rgba(16,185,129,0.4);background:rgba(15,23,42,0.92);">'
+      +   '<div style="font-size:13px;font-weight:900;color:#6ee7b7;">📈 내 진행도</div>'
+      +   '<p style="margin:8px 0 0;font-size:12.5px;color:#e2e8f0;line-height:1.6;">미션 완료 <strong>' + mDone + ' / ' + missions.length + '</strong><br>파밍·히든 완료 <strong>' + fDone + ' / ' + farming.length + '</strong>'
+      +   (next ? '<br>다음 미션: <strong>「' + esc(next.title) + '」</strong>' : '<br>등록된 미션 전부 완료')
+      +   '</p>'
+      + '</div>'
+      + '</div>';
+
+    var box = document.getElementById('homeDashboardBox');
+    if (!box) {
+      box = document.createElement('section');
+      box.id = 'homeDashboardBox';
+      home.insertBefore(box, home.firstChild);
+    }
+    if (box.innerHTML !== html) {
+      box.innerHTML = html;
+      box.querySelectorAll('[data-dash-farming]').forEach(function(b){
+        b.addEventListener('click', function(){ goFarming(b.getAttribute('data-dash-farming')); });
+      });
+    }
+  }
+  function schedule(){ setTimeout(render, 200); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.matches && e.target.matches('[data-mission-check],[data-fcheck]')) schedule();
+  }, true);
+})();
+/* === HOME_DASHBOARD_END === */
 </script>
 </body>
 </html>
