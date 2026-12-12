@@ -63,6 +63,38 @@
       touch-action: none;
     }
   </style>
+
+<style id="gta6ViceTheme">
+  body {
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(255, 46, 151, 0.28), transparent 60%),
+      radial-gradient(900px 520px at -10% 0%, rgba(34, 211, 238, 0.20), transparent 55%),
+      linear-gradient(180deg, #160a2e 0%, #0b0620 45%, #070312 100%) !important;
+    color: #f1eaff;
+  }
+  .glass-card {
+    background: linear-gradient(160deg, rgba(46, 16, 84, 0.72), rgba(16, 8, 40, 0.88)) !important;
+    border: 1px solid rgba(255, 120, 200, 0.22) !important;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .tab-btn {
+    background: rgba(30, 12, 62, 0.78) !important;
+    border: 1px solid rgba(167, 139, 250, 0.28) !important;
+    color: #d9ccff !important;
+  }
+  .tab-btn:hover { color: #ffffff !important; border-color: rgba(255, 46, 151, 0.55) !important; }
+  h1, h2 { letter-spacing: -0.01em; }
+  ::selection { background: rgba(255, 46, 151, 0.45); }
+  input[type="search"], input[type="text"] { outline: none; }
+  input[type="search"]:focus, input[type="text"]:focus {
+    border-color: rgba(255, 46, 151, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.18);
+  }
+  #mapViewport {
+    border: 1px solid rgba(255, 120, 200, 0.35) !important;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.12), 0 0 42px rgba(255, 46, 151, 0.14);
+  }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-pink-500/30 selection:text-pink-100">
 
@@ -127,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v26 (12/12)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v27 (12/12)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -173,7 +205,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-12 19:52 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-12 19:56 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -293,27 +325,49 @@
         <div id="mapViewport" class="relative mt-3 w-full overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#081120] aspect-[1200/896]">
           <div id="mapCanvas" class="relative h-full w-full origin-center transition-transform duration-150">
             <svg viewBox="0 0 1200 896" class="block h-full w-full select-none pointer-events-none" preserveAspectRatio="none" aria-label="Leonida schematic map">
-            <rect width="1200" height="896" fill="#071426"/>
-            <path d="M180,120 L420,60 L700,70 L900,140 L860,300 L800,430 L820,560 L740,700 L560,760 L380,720 L240,600 L170,430 L150,260 Z" fill="#12283f" stroke="#1e4a6b" stroke-width="3"/>
-            <path d="M700,430 L820,430 L840,560 L760,680 L660,640 L640,520 Z" fill="#173a2e" stroke="#1f6b4a" stroke-width="2"/>
-            <ellipse cx="600" cy="450" rx="120" ry="70" fill="#0a2e4a" stroke="#155e86" stroke-width="2"/>
-            <path d="M430,600 L640,580 L700,700 L560,780 L430,730 Z" fill="#14331f" stroke="#1f6b4a" stroke-width="2"/>
-            <path d="M300,240 L520,220 L560,360 L430,430 L300,390 Z" fill="#2a2417" stroke="#6b5a1f" stroke-width="2"/>
-            <path d="M520,90 L760,90 L820,200 L640,260 L520,200 Z" fill="#241a33" stroke="#4a2e6b" stroke-width="2"/>
-            <path d="M380,700 L560,730 L600,820 L470,870 L360,800 Z" fill="#12283f" stroke="#1e4a6b" stroke-width="2"/>
-            <circle cx="470" cy="800" r="26" fill="#12283f" stroke="#1e4a6b" stroke-width="2"/>
-            <circle cx="560" cy="760" r="20" fill="#12283f" stroke="#1e4a6b" stroke-width="2"/>
-            <g font-family="sans-serif" font-weight="800" fill="#9fd8f5">
-              <text x="640" y="150" font-size="26">Mount Kalaga</text>
-              <text x="400" y="320" font-size="24">Port Gellhorn</text>
-              <text x="620" y="330" font-size="22">Ambrosia</text>
-              <text x="545" y="460" font-size="20">Lake Leonida</text>
-              <text x="700" y="540" font-size="30">Vice City</text>
-              <text x="470" y="660" font-size="22">Grassrivers</text>
-              <text x="430" y="790" font-size="22">Key Lento</text>
-              <text x="760" y="660" font-size="18">Ocean Beach</text>
+            <defs>
+              <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1b0b3d"/><stop offset="0.55" stop-color="#0d1b4c"/><stop offset="1" stop-color="#062a4a"/>
+              </linearGradient>
+              <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3b2a63"/><stop offset="0.6" stop-color="#2a1e52"/><stop offset="1" stop-color="#1d1542"/>
+              </linearGradient>
+              <radialGradient id="cityGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ff2e97" stop-opacity="0.55"/><stop offset="1" stop-color="#ff2e97" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffb347" stop-opacity="0.5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1200" height="896" fill="url(#oceanGrad)"/>
+            <circle cx="980" cy="120" r="240" fill="url(#sunGlow)"/>
+            <path d="M180,120 L420,60 L700,70 L900,140 L860,300 L800,430 L820,560 L740,700 L560,760 L380,720 L240,600 L170,430 L150,260 Z" fill="url(#landGrad)" stroke="#ff7ac3" stroke-width="2.5" stroke-opacity="0.55"/>
+            <path d="M700,430 L820,430 L840,560 L760,680 L660,640 L640,520 Z" fill="#2e1a5e" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.5"/>
+            <ellipse cx="600" cy="450" rx="120" ry="70" fill="#0a2e5e" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.65"/>
+            <path d="M430,600 L640,580 L700,700 L560,780 L430,730 Z" fill="#123528" stroke="#34d399" stroke-width="1.6" stroke-opacity="0.55"/>
+            <path d="M300,240 L520,220 L560,360 L430,430 L300,390 Z" fill="#3a2c14" stroke="#facc15" stroke-width="1.6" stroke-opacity="0.5"/>
+            <path d="M520,90 L760,90 L820,200 L640,260 L520,200 Z" fill="#2c1a4d" stroke="#a78bfa" stroke-width="1.6" stroke-opacity="0.55"/>
+            <path d="M380,700 L560,730 L600,820 L470,870 L360,800 Z" fill="url(#landGrad)" stroke="#ff7ac3" stroke-width="2" stroke-opacity="0.5"/>
+            <circle cx="470" cy="800" r="26" fill="#2a1e52" stroke="#ff7ac3" stroke-opacity="0.5" stroke-width="2"/>
+            <circle cx="560" cy="760" r="20" fill="#2a1e52" stroke="#ff7ac3" stroke-opacity="0.5" stroke-width="2"/>
+            <circle cx="750" cy="540" r="130" fill="url(#cityGlow)"/>
+            <g stroke="#ffd166" stroke-width="3" stroke-opacity="0.5" fill="none" stroke-linecap="round">
+              <path d="M470,790 L560,700 L640,560 L730,540"/>
+              <path d="M470,330 L600,450 L730,540"/>
+              <path d="M660,170 L640,340 L700,500"/>
+              <path d="M470,330 L640,300 L760,430"/>
             </g>
-            <text x="24" y="868" font-family="sans-serif" font-size="17" fill="#5b7d99">지역 단위 개략도 · 정확한 위치는 카드의 게임맵 링크 확인</text>
+            <g font-family="sans-serif" font-weight="800">
+              <text x="640" y="150" font-size="26" fill="#cdbcf7">Mount Kalaga</text>
+              <text x="400" y="320" font-size="24" fill="#ffe29a">Port Gellhorn</text>
+              <text x="620" y="330" font-size="22" fill="#cdbcf7">Ambrosia</text>
+              <text x="545" y="460" font-size="20" fill="#8be9fd">Lake Leonida</text>
+              <text x="700" y="540" font-size="34" fill="#ffffff">Vice City</text>
+              <text x="470" y="660" font-size="22" fill="#8ff5c8">Grassrivers</text>
+              <text x="430" y="790" font-size="22" fill="#ffb3d9">Key Lento</text>
+              <text x="760" y="660" font-size="18" fill="#8be9fd">Ocean Beach</text>
+            </g>
+            <text x="24" y="868" font-family="sans-serif" font-size="17" fill="#8f7fc9">지역 단위 개략도 · 정확한 위치는 카드의 게임맵 링크 확인</text>
           </svg>
           <svg viewBox="0 0 1200 896" class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none">
             <polyline id="routeLine" fill="none" stroke="#ff2e97" stroke-width="3" stroke-dasharray="6 6" class="route-flow" points="" />
@@ -5913,6 +5967,7 @@
   var CAT_COLORS = { money: '#facc15', gear: '#fb7185', safe: '#22d3ee', collectible: '#a78bfa', hidden: '#f472b6', vehicle: '#34d399', growth: '#6ee7b7' };
   var showPins = true;
   var chapterOnly = false;
+  var pinCat = 'all';
   function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function currentChapter(){
     var chapters = window.MISSION_CHAPTERS;
@@ -5939,6 +5994,7 @@
     var out = [];
     items.forEach(function(it, idx){
       if (chapterOnly && Number(it.ch) !== Number(curCh)) return;
+      if (pinCat !== 'all' && it.cat !== pinCat) return;
       var region = it.region || '';
       for (var i = 0; i < ANCHORS.length; i++) {
         if (ANCHORS[i][0].test(region)) {
@@ -5967,7 +6023,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.title = p.it.title;
-      b.style.cssText = 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid rgba(2,6,23,0.9);background:' + (CAT_COLORS[p.it.cat] || '#e2e8f0') + ';cursor:pointer;padding:0;z-index:5;';
+      b.style.cssText = 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;border:2.5px solid #ffffff;background:' + (CAT_COLORS[p.it.cat] || '#e2e8f0') + ';box-shadow:0 0 10px rgba(0,0,0,0.55),0 0 12px ' + (CAT_COLORS[p.it.cat] || '#e2e8f0') + ';cursor:pointer;padding:0;z-index:5;';
       b.addEventListener('click', function(){
         var title = document.getElementById('selPinTitle');
         var desc = document.getElementById('selPinDesc');
@@ -5998,11 +6054,14 @@
     var bar = document.createElement('div');
     bar.id = 'farmingPinControls';
     bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.92);font-size:11.5px;color:#cbd5e1;';
+    var catChips = [['all','전체'],['money','💰 자금'],['gear','🔫 장비'],['safe','🔐 금고'],['collectible','📦 수집'],['hidden','🕵️ 히든'],['vehicle','🏠 차량']].map(function(c){
+      return '<button type="button" data-pin-cat="' + c[0] + '" style="padding:5px 9px;border-radius:999px;border:1px solid rgba(167,139,250,0.45);background:' + (c[0] === 'all' ? 'rgba(255,46,151,0.3)' : 'rgba(30,12,62,0.9)') + ';color:#f1eaff;font-weight:800;cursor:pointer;">' + c[1] + '</button>';
+    }).join('');
     bar.innerHTML = '<strong style="color:#fff;">🎒 파밍 핀</strong>'
       + '<button type="button" id="pinToggleBtn" style="padding:5px 9px;border-radius:8px;border:1px solid rgba(52,211,153,0.5);background:rgba(16,185,129,0.18);color:#6ee7b7;font-weight:800;cursor:pointer;">켜짐</button>'
       + '<button type="button" id="pinChapterBtn" style="padding:5px 9px;border-radius:8px;border:1px solid rgba(148,163,184,0.4);background:rgba(15,23,42,0.9);color:#cbd5e1;font-weight:800;cursor:pointer;">전체 챕터</button>'
-      + '<span id="farmingPinCount"></span>'
-      + '<span style="color:#94a3b8;">● 자금 ● 장비 ● 금고 ● 수집 ● 히든 ● 차량</span>';
+      + catChips
+      + '<span id="farmingPinCount"></span>';
     viewport.parentElement.insertBefore(bar, viewport);
     document.getElementById('pinToggleBtn').addEventListener('click', function(){
       showPins = !showPins;
@@ -6013,6 +6072,15 @@
       chapterOnly = !chapterOnly;
       this.textContent = chapterOnly ? '현재 챕터만' : '전체 챕터';
       renderPins();
+    });
+    bar.querySelectorAll('[data-pin-cat]').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        pinCat = chip.getAttribute('data-pin-cat');
+        bar.querySelectorAll('[data-pin-cat]').forEach(function(c){
+          c.style.background = c.getAttribute('data-pin-cat') === pinCat ? 'rgba(255,46,151,0.3)' : 'rgba(30,12,62,0.9)';
+        });
+        renderPins();
+      });
     });
     renderPins();
   }
