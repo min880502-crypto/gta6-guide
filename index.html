@@ -127,7 +127,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v23 (12/12)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v24 (12/12)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -173,7 +173,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-12 19:40 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-12 19:44 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -2925,6 +2925,8 @@
           ? '<ol style="margin:6px 0 0;padding-left:18px;font-size:12px;color:#cbd5e1;line-height:1.5;">' + it.steps.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ol>'
           : '';
         const ytHref = it.yt || ('https://www.youtube.com/results?search_query=' + enc('GTA 6 ' + it.title + ' 공략'));
+        const ytIdMatch = (it.yt || '').match(/(?:watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        const ytId = ytIdMatch ? ytIdMatch[1] : '';
         const gmapHref = 'https://gamemap.co.kr/games/gta6/map/';
         const gtbHref = 'https://www.google.com/search?q=' + enc('site:gtabase.com/gta-6 ' + it.title);
 
@@ -2944,10 +2946,12 @@
           '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
             '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
             (it.ig ? '<a href="' + it.ig + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(217,70,239,0.14);border:1px solid rgba(217,70,239,0.35);color:#f5d0fe;font-size:10px;font-weight:700;text-decoration:none;">📸 릴스 ↗</a>' : '') + 
+            (ytId ? '<button type="button" data-yt-embed="' + ytId + '" data-yt-target="ytEmbed-' + escHtml(it.id) + '" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.28);border:1px solid rgba(244,63,94,0.55);color:#ffe4e6;font-size:10px;font-weight:800;cursor:pointer;">🎬 영상 보기</button>' : '') +
             '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.32);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
             '<a href="' + gmapHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.32);color:#a7f3d0;font-size:10px;font-weight:700;text-decoration:none;">🗺️ 게임맵 한글 ↗</a>' +
             '<button type="button" data-map-jump="' + escHtml(it.title) + '" data-map-region="' + escHtml(it.region || '') + '" style="padding:4px 8px;border-radius:7px;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer;">🗺️ 전술 지도</button>' +
           '</div>' +
+          (ytId ? '<div id="ytEmbed-' + escHtml(it.id) + '" style="display:none;margin-top:8px;"></div>' : '') +
         '</div>';
       }).join('');
 
@@ -5719,6 +5723,22 @@
       view.insertBefore(banner, view.firstChild);
       banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 250);
+  });
+
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-yt-embed]') : null;
+    if (!b) return;
+    var box = document.getElementById(b.getAttribute('data-yt-target'));
+    if (!box) return;
+    if (box.style.display === 'none' || !box.innerHTML) {
+      box.innerHTML = '<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;"><iframe src="https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt-embed') + '?rel=0" title="YouTube" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>';
+      box.style.display = 'block';
+      b.textContent = '🎬 영상 닫기';
+    } else {
+      box.innerHTML = '';
+      box.style.display = 'none';
+      b.textContent = '🎬 영상 보기';
+    }
   });
 /* === GLOBAL_SEARCH_END === */
 </script>
