@@ -127,7 +127,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v24 (12/12)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v25 (12/12)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -173,7 +173,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-12 19:44 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-12 19:48 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -5835,6 +5835,40 @@
   }, true);
 })();
 /* === HOME_DASHBOARD_END === */
+</script>
+
+<script id="gta6FarmingCrossLinkModule">
+/* === FARMING_CROSSLINK_START === */
+(function(){
+  function mount(){
+    var panel = document.getElementById('farmingHubPanel');
+    if (!panel || document.getElementById('farmingCrossLinkBox')) return;
+    var box = document.createElement('div');
+    box.id = 'farmingCrossLinkBox';
+    box.style.cssText = 'margin-bottom:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,0.3);background:rgba(15,23,42,0.85);color:#cbd5e1;font-size:12px;line-height:1.6;';
+    box.innerHTML = '🧭 이 탭은 <strong style="color:#fff;">챕터별 루트</strong> 중심이에요. 무기·금고 전체 도감은 전용 탭이 기준이에요.'
+      + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">'
+      + '<button type="button" data-cross-tab="weapons" style="padding:6px 10px;border-radius:9px;border:1px solid rgba(244,63,94,0.45);background:rgba(244,63,94,0.14);color:#fecdd3;font-size:11.5px;font-weight:800;cursor:pointer;">🔫 전설 무기 도감으로</button>'
+      + '<button type="button" data-cross-tab="safes" style="padding:6px 10px;border-radius:9px;border:1px solid rgba(34,211,238,0.45);background:rgba(34,211,238,0.12);color:#a5f3fc;font-size:11.5px;font-weight:800;cursor:pointer;">🔐 금고 &amp; 수집으로</button>'
+      + '<button type="button" data-cross-tab="map" style="padding:6px 10px;border-radius:9px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.12);color:#6ee7b7;font-size:11.5px;font-weight:800;cursor:pointer;">🗺️ 전술 지도로</button>'
+      + '</div>';
+    panel.insertBefore(box, panel.firstChild);
+    box.querySelectorAll('[data-cross-tab]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var tabBtn = document.querySelector('[data-tab="' + b.getAttribute('data-cross-tab') + '"]');
+        if (tabBtn) tabBtn.click();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(mount, 500); });
+  else setTimeout(mount, 500);
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('#farmingHubTabBtn') : null;
+    if (b) setTimeout(mount, 300);
+  }, true);
+})();
+/* === FARMING_CROSSLINK_END === */
 </script>
 </body>
 </html>
