@@ -159,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.1 (12/13)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.2 (12/13)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -205,7 +205,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-13 23:10 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-13 23:20 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -3982,9 +3982,38 @@
         const ytHref = it.yt || ('https://www.youtube.com/results?search_query=' + enc('GTA 6 ' + it.title + ' 공략'));
         const ytIdMatch = (it.yt || '').match(/(?:watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         const ytId = ytIdMatch ? ytIdMatch[1] : '';
-        const gmapHref = 'https://gamemap.co.kr/games/gta6/map/';
+        const MAP_KW = {
+          f_ch1_money_donnie_stash_1212: 'Mile Zero Air Station',
+          f_ch1_collect_tmnt_waink_1210: 'Intriguing Substance',
+          daily_20261211_turtle_easteregg: 'Intriguing Substance',
+          f_ch1_safe_town3: 'Kingpin Bowling',
+          dec08_safe_codes_verified_0330: 'Kingpin Bowling',
+          f_ch3_safe_tallaloko_knife_1213: 'Lake Tallaloko',
+          f_ch3_hidden_sneakthief_1213: 'Richardson Jewelry',
+          insta_dec08_christmas_house_tao: 'Christmas House',
+          f_ch1_gear_gunnut: 'Gun Nut House',
+          f_ch3_gear_snapgun: 'Snap Gun',
+          insta_dec08_bulletproof_gauntlet_ambrosia: 'Ambrosia',
+          f_ch2_money_apollo_van_dupe_hot_1212: 'Apollo Aggregates',
+          f_ch3_money_sound4sound_1212: 'Sound4Sound Studio',
+          f_ch1_gang_operations: 'Kingpin Bowling',
+          f_ch1_safe_blackeagle: 'Black Eagle',
+          f_ch1_money_liquor: 'Three Sheets Liquor',
+          f_ch2_veh_moses: 'Moses',
+          f_ch3_safe_unlock: 'Safe Word'
+        };
+        const mapKw = MAP_KW[it.id] || (function () {
+          const generic = /^(Vice City|Leonida|Chapter|Ch|PS5|GTA|WAiNK|Key Lento|Port Gellhorn|Ocean Beach|Kelly County|Mariana County|Vice-Dale County|Lummox County|Leonard County|Grassrivers|Ambrosia|Hamlet|Belville|Capri|Vespucci|Little Cuba|Bayside|Tequesta|Downtown|Southside|North|South|East|West)$/i;
+          const seqs = ((it.title || '') + ' ' + (it.region || '')).match(/[A-Z][A-Za-z0-9&'’.-]*(?: [A-Z0-9][A-Za-z0-9&'’.-]*)*/g) || [];
+          const cand = seqs.map(x => x.trim()).filter(x => x.length >= 4 && !generic.test(x));
+          cand.sort((a, b) => b.length - a.length);
+          return cand[0] || '';
+        })();
+        const textFrag = mapKw ? '#:~:text=' + enc(mapKw) : '';
+        const gmapHref = 'https://gamemap.co.kr/en/games/gta6/' + textFrag;
         const gtbFeature = ({ safe: 'safe', gear: 'weapon-spawn', hidden: 'easter-eggs', vehicle: 'standout-vehicle', collectible: 'hidden-packages', collect: 'hidden-packages', money: /은행|bank/i.test(it.title + ' ' + (it.region || '')) ? 'bank' : 'hidden-packages' })[it.cat] || '';
-        const gtbHref = 'https://www.gtabase.com/gta-6/map/' + (gtbFeature ? '?feature=' + gtbFeature : '');
+        const gtbHref = 'https://www.gtabase.com/gta-6/map/' + (gtbFeature ? '?feature=' + gtbFeature : '') + textFrag;
+        const kwLabel = mapKw ? ' · ' + escHtml(mapKw.length > 26 ? mapKw.slice(0, 26) + '…' : mapKw) : '';
 
         return '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.8)') + ';">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
@@ -4003,9 +4032,9 @@
             '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
             (it.ig ? '<a href="' + it.ig + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(217,70,239,0.14);border:1px solid rgba(217,70,239,0.35);color:#f5d0fe;font-size:10px;font-weight:700;text-decoration:none;">📸 릴스 ↗</a>' : '') + 
             (ytId ? '<button type="button" data-yt-embed="' + ytId + '" data-yt-target="ytEmbed-' + escHtml(it.id) + '" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.28);border:1px solid rgba(244,63,94,0.55);color:#ffe4e6;font-size:10px;font-weight:800;cursor:pointer;">🎬 영상 보기</button>' : '') +
-            '<button type="button" data-map-jump="' + escHtml(it.title) + '" data-map-region="' + escHtml(it.region || '') + '" style="padding:6px 11px;border-radius:8px;background:rgba(16,185,129,0.32);border:1.5px solid rgba(16,185,129,0.75);color:#d1fae5;font-size:11.5px;font-weight:900;cursor:pointer;">🗺️ 전술 지도에서 위치 보기</button>' +
-            '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" title="GTABase 지도에서 해당 카테고리 핀으로 열립니다" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.28);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase 지도 ↗</a>' +
-            '<a href="' + gmapHref + '" target="_blank" rel="noopener noreferrer" title="한글 지도 전체 화면이 열립니다. 위치는 지도에서 검색하세요" style="padding:4px 8px;border-radius:7px;background:rgba(148,163,184,0.1);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;font-size:10px;font-weight:700;text-decoration:none;">🗺️ 게임맵 한글 지도 ↗</a>' +
+            '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" title="GTABase 목록에서 해당 위치명으로 이동합니다. 이름을 누르면 정확한 핀이 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(34,211,238,0.3);border:1.5px solid rgba(34,211,238,0.75);color:#ecfeff;font-size:11.5px;font-weight:900;text-decoration:none;">🧭 GTABase에서 찾기' + kwLabel + ' ↗</a>' +
+            '<a href="' + gmapHref + '" target="_blank" rel="noopener noreferrer" title="게임맵 목록에서 해당 위치명으로 이동합니다. 이름을 누르면 지도 핀이 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(16,185,129,0.3);border:1.5px solid rgba(16,185,129,0.75);color:#ecfdf5;font-size:11.5px;font-weight:900;text-decoration:none;">🗺️ 게임맵에서 찾기' + kwLabel + ' ↗</a>' +
+            '<button type="button" data-map-jump="' + escHtml(it.title) + '" data-map-region="' + escHtml(it.region || '') + '" title="앱 안 개략 지도 (지역 단위 근사)" style="padding:4px 8px;border-radius:7px;background:rgba(148,163,184,0.1);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;font-size:10px;font-weight:700;cursor:pointer;">전술 지도(개략)</button>' +
           '</div>' +
           (ytId ? '<div id="ytEmbed-' + escHtml(it.id) + '" style="display:none;margin-top:8px;"></div>' : '') +
         '</div>';
