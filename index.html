@@ -159,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v34 (12/13)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v35 (12/13)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -205,7 +205,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-13 21:42 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-13 21:47 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -5957,7 +5957,7 @@
   }
   function addTips(){
     if (document.getElementById("gta6Dec07ControlsTips")) return;
-    var modal = document.getElementById("controlsModal") || document.getElementById("ps5ControlsModal") || document.querySelector("[id*=\"control\" i][id*=\"modal\" i], [id*=\"control\" i][id*=\"popup\" i]");
+    var modal = document.getElementById("cheatKeysPanel");
     if (!modal) return;
     var box = document.createElement("div");
     box.id = "gta6Dec07ControlsTips";
@@ -6304,7 +6304,7 @@
 
   function runAllV7(){
     mountLatestNewsBox();
-    mountControlsQuickButton();
+    /* v35: 상단 조작 버튼 제거 — 조작·치트키 탭으로 통합 */
     enhanceFarmingV7Categories();
     enhanceWeaponYoutubeLinks();
     decorateSyncBadgesAndInitialState();
@@ -6510,7 +6510,7 @@
 (function(){
   function injectSnapTip(){
     if (document.getElementById("snapGunControlLine")) return;
-    var modal = document.getElementById("controlsModal") || document.querySelector("[id*=\"control\" i], [id*=\"guideModal\" i]");
+    var modal = document.getElementById("cheatKeysPanel");
     if (!modal) return;
     var list = modal.querySelector("ul, .space-y-2, .grid") || modal;
     var row = document.createElement("div");
@@ -7413,7 +7413,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-13","badge":"미션","title":"GTA 6 �
     if (!nav || document.getElementById("cheatTabBtn")) return;
     var btn = document.createElement("button");
     btn.id = "cheatTabBtn"; btn.type = "button"; btn.className = "tab-btn";
-    btn.textContent = "🎮 치트키·단축키";
+    btn.textContent = "🎮 조작·치트키";
     btn.style.cssText = "padding:7px 11px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(168,85,247,0.45);background:rgba(168,85,247,0.16);color:#e9d5ff;white-space:nowrap;";
     btn.addEventListener("click", function(e){ e.preventDefault(); openPanel(); });
     nav.appendChild(btn);
@@ -7436,10 +7436,10 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-13","badge":"미션","title":"GTA 6 �
         "<div style=\"margin-top:5px;padding:6px 9px;border-radius:8px;background:rgba(168,85,247,0.14);color:#e9d5ff;font-family:monospace;font-size:11.5px;font-weight:800;\">" + c.input + "</div>" +
         "<div style=\"font-size:11px;color:#cbd5e1;margin-top:4px;\">" + c.desc + "</div></div>";
     }).join("");
-    panel.innerHTML = "<div style=\"font-size:11px;font-weight:900;color:#c084fc;\">PS5 SLIM · CHEATS & SHORTCUTS</div>" +
-      "<h2 style=\"margin:4px 0 0;font-size:17px;font-weight:900;color:#fff;\">🎮 PS5 치트키 모음 & 실전 단축키</h2>" +
+    panel.innerHTML = "<div style=\"font-size:11px;font-weight:900;color:#c084fc;\">PS5 SLIM · CONTROLS & CHEATS</div>" +
+      "<h2 style=\"margin:4px 0 0;font-size:17px;font-weight:900;color:#fff;\">🎮 PS5 조작·치트키 모음</h2>" +
       "<div style=\"margin-top:8px;padding:9px 11px;border-radius:10px;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.35);font-size:11.5px;color:#fda4af;font-weight:700;\">⚠️ 주의: 치트키 활성화 세션에서는 트로피 획득 및 자동/수동 저장이 제한됩니다. 반드시 별도 수동 저장 후 테스트용으로만 사용하세요!</div>" +
-      "<h3 style=\"margin:14px 0 4px;font-size:13.5px;font-weight:900;color:#67e8f9;\">⚡ 실전 단축키 (트로피 무관 · 상시 사용)</h3>" + scHtml +
+      "<h3 style=\"margin:14px 0 4px;font-size:13.5px;font-weight:900;color:#fef08a;\">🎮 PS5 실전 조작 & 탐색 기믹 퀵 가이드</h3>" +"<div style=\"display:grid;gap:8px;font-size:12px;line-height:1.5;margin-top:6px;\">" +"<div style=\"padding:9px 11px;border-radius:10px;background:rgba(2,6,23,0.75);\"><b style=\"color:#67e8f9;\">🔍 주변 탐색 · 이상 소음</b><br>• <b>L3 + R3</b>: 주변 이상 소음·단서 집중 탐색<br>• <b>황금 시계 아이콘</b>: 시간대 한정 히든 이벤트/전설 단서 표시</div>" +"<div style=\"padding:9px 11px;border-radius:10px;background:rgba(2,6,23,0.75);\"><b style=\"color:#fda4af;\">⚔️ 전투 · 생존 단축키</b><br>• <b>L1 + □</b>: 빠른 회복/보조 장비 사용<br>• <b>L1 + R3</b>: 특수 집중 모드/전술 시야<br>• <b>△ × 2</b>: 긴급 탈출/빠른 탑승 전환</div>" +"<div style=\"padding:9px 11px;border-radius:10px;background:rgba(2,6,23,0.75);\"><b style=\"color:#6ee7b7;\">🧭 수집 · 수중 · WAiNK 스캔</b><br>• <b>금속 탐지기</b>: <b>L1 → L2 → △</b> (수중 33종·해변 파밍)<br>• <b>WAiNK 스캔(108개)</b>: 도보 이동 중 패드 진동 시 <b>↑ 길게 → R1</b><br>• <b>빠른 이동</b>: 휴대폰 <b>RideMe / 택시</b> 호출</div>" +"</div>" +"<h3 style=\"margin:14px 0 4px;font-size:13.5px;font-weight:900;color:#67e8f9;\">⚡ 실전 단축키 (트로피 무관 · 상시 사용)</h3>" + scHtml +
       "<h3 style=\"margin:16px 0 4px;font-size:13.5px;font-weight:900;color:#e9d5ff;\">🕹️ PS5 치트키 목록 (휴대폰 → L1 → R1 후 입력)</h3>" + chHtml;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
