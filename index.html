@@ -159,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v32 (12/13)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v33 (12/13)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -205,7 +205,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-13 10:09 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-13 21:24 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -7451,5 +7451,94 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-13","badge":"미션","title":"GTA 6 �
   else setTimeout(ensureTab, 250);
 })();
 </script><!-- /gta6CheatsTabBridge -->
+
+<!-- GTA6_SYNC_CODE_START -->
+<script id="gta6SyncCodeModule">
+(function(){
+  var KEYS=["gta6_farming_hub_v1","gta6_mission_progress_v1","gta6_legendary47_v1","gta6_master_guide_v7","gta6_map_extra_done_v1","gta6_watches_v1","gta6_safecodes_v2","gta6_legendary39_v1","gta6_hidden_cars_v1","gta6_card_sets18_v1","gta6_books_swaps_v1","gta6_100pct_tracker_v1"];
+  function b64e(str){return btoa(unescape(encodeURIComponent(str)));}
+  function b64d(str){return decodeURIComponent(escape(atob(str.replace(/\s+/g,''))));}
+  function exportCode(){
+    var data={app:"gta6-guide",v:1,exportedAt:new Date().toISOString(),keys:{}};
+    KEYS.forEach(function(k){var v=localStorage.getItem(k); if(v!==null) data.keys[k]=v;});
+    return b64e(JSON.stringify(data));
+  }
+  function mergeValue(oldV,newV){
+    try{
+      var a=JSON.parse(oldV), b=JSON.parse(newV);
+      if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){
+        var out={}; Object.keys(a).forEach(function(k){out[k]=a[k];});
+        Object.keys(b).forEach(function(k){
+          if(b[k]===true||out[k]===undefined) out[k]=b[k];
+          else if(typeof b[k]==='object'&&b[k]!==null&&typeof out[k]==='object'&&out[k]!==null) out[k]=JSON.parse(mergeValue(JSON.stringify(out[k]),JSON.stringify(b[k])));
+        });
+        return JSON.stringify(out);
+      }
+      if(Array.isArray(a)&&Array.isArray(b)){
+        var seen={},res=[]; a.concat(b).forEach(function(x){var key=JSON.stringify(x); if(!seen[key]){seen[key]=1;res.push(x);}});
+        return JSON.stringify(res);
+      }
+    }catch(e){}
+    return newV;
+  }
+  function importCode(code,mode){
+    var data=JSON.parse(b64d(code));
+    if(!data||data.app!=="gta6-guide"||!data.keys) throw new Error("bad code");
+    var applied=0;
+    KEYS.forEach(function(k){
+      if(!(k in data.keys)) return;
+      var incoming=data.keys[k];
+      if(mode==='merge'){
+        var cur=localStorage.getItem(k);
+        localStorage.setItem(k, cur===null?incoming:mergeValue(cur,incoming));
+      }else{
+        localStorage.setItem(k,incoming);
+      }
+      applied++;
+    });
+    return applied;
+  }
+  function build(){
+    if(document.getElementById('gta6SyncCodeBox')) return;
+    var box=document.createElement('div');
+    box.id='gta6SyncCodeBox';
+    box.style.cssText='margin:16px auto;max-width:960px;padding:16px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(20,16,40,.55);color:#fff;font-family:inherit';
+    box.innerHTML='<div style="font-weight:700;font-size:17px;margin-bottom:6px">🔄 체크 동기화 (기기 간 코드)</div>'
+      +'<div style="font-size:13px;opacity:.85;margin-bottom:10px">한 기기에서 내보낸 코드를 다른 기기에 붙여넣으면 체크 상태가 옮겨져요. 병합은 양쪽 체크를 합치고, 교체는 코드 내용으로 덮어써요.</div>'
+      +'<button id="gta6SyncExportBtn" style="padding:9px 14px;border-radius:9px;border:0;background:#ff4fa3;color:#fff;font-weight:700;cursor:pointer">체크 내보내기</button> '
+      +'<button id="gta6SyncCopyBtn" style="padding:9px 14px;border-radius:9px;border:0;background:#22c7d6;color:#062a30;font-weight:700;cursor:pointer;display:none">코드 복사</button>'
+      +'<textarea id="gta6SyncCodeText" rows="3" placeholder="내보내기 코드가 여기 나와요. 다른 기기 코드를 붙여넣을 때도 여기예요." style="width:100%;margin-top:10px;border-radius:9px;padding:9px;box-sizing:border-box;color:#111"></textarea>'
+      +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      +'<button id="gta6SyncMergeBtn" style="padding:9px 14px;border-radius:9px;border:0;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer">병합해서 불러오기</button>'
+      +'<button id="gta6SyncReplaceBtn" style="padding:9px 14px;border-radius:9px;border:1px solid #ff8a8a;background:transparent;color:#ffb3b3;font-weight:700;cursor:pointer">교체해서 불러오기</button>'
+      +'<span id="gta6SyncMsg" style="font-size:13px"></span></div>';
+    var host=document.querySelector('main')||document.body;
+    host.appendChild(box);
+    var ta=box.querySelector('#gta6SyncCodeText'), msg=box.querySelector('#gta6SyncMsg'), copyBtn=box.querySelector('#gta6SyncCopyBtn');
+    box.querySelector('#gta6SyncExportBtn').addEventListener('click',function(){
+      ta.value=exportCode(); copyBtn.style.display=''; msg.textContent='코드를 만들었어요. 복사해서 다른 기기에 붙여넣으세요.';
+    });
+    copyBtn.addEventListener('click',function(){
+      ta.select();
+      function done(){msg.textContent='복사했어요.';}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){document.execCommand('copy');done();});}
+      else{document.execCommand('copy');done();}
+    });
+    function doImport(mode){
+      if(!ta.value.trim()){msg.textContent='코드를 먼저 붙여넣으세요.';return;}
+      if(mode==='replace'&&!confirm('현재 기기의 체크를 코드 내용으로 교체할까요?')) return;
+      try{
+        var n=importCode(ta.value,mode);
+        msg.textContent=n+'개 항목을 불러왔어요. 새로고침합니다.';
+        setTimeout(function(){location.reload();},700);
+      }catch(e){msg.textContent='코드를 읽지 못했어요. 전체가 복사됐는지 확인하세요.';}
+    }
+    box.querySelector('#gta6SyncMergeBtn').addEventListener('click',function(){doImport('merge');});
+    box.querySelector('#gta6SyncReplaceBtn').addEventListener('click',function(){doImport('replace');});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+})();
+</script>
+<!-- GTA6_SYNC_CODE_END -->
 </body>
 </html>
