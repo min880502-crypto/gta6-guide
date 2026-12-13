@@ -159,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v35 (12/13)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v36 (12/13)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -205,7 +205,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-13 21:47 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-13 21:54 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -7409,14 +7409,17 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-13","badge":"미션","title":"GTA 6 �
     { key: "L3 + R3", title: "포커스 모드 (루팅 색상·신고자·동물 냄새 추적)", note: "초록=현금, 보라=마약, 금색=보석·시계, 노랑=수집품·무기 및 동물 냄새 흔적 식별" }
   ];
   function ensureTab(){
-    var nav = document.getElementById("mainTabs") || document.querySelector("nav");
-    if (!nav || document.getElementById("cheatTabBtn")) return;
+    if (document.getElementById("cheatTabBtn")) return;
+    var resetBtn = document.getElementById("openResetBtn");
+    var host = resetBtn ? resetBtn.parentNode : (document.getElementById("mainTabs") || document.querySelector("nav"));
+    if (!host) return;
     var btn = document.createElement("button");
     btn.id = "cheatTabBtn"; btn.type = "button"; btn.className = "tab-btn";
     btn.textContent = "🎮 조작·치트키";
-    btn.style.cssText = "padding:7px 11px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(168,85,247,0.45);background:rgba(168,85,247,0.16);color:#e9d5ff;white-space:nowrap;";
+    btn.style.cssText = "display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(168,85,247,0.45);background:rgba(168,85,247,0.16);color:#e9d5ff;white-space:nowrap;";
     btn.addEventListener("click", function(e){ e.preventDefault(); openPanel(); });
-    nav.appendChild(btn);
+    if (resetBtn && resetBtn.parentNode === host) host.insertBefore(btn, resetBtn.nextSibling);
+    else host.appendChild(btn);
   }
   function openPanel(){
     document.querySelectorAll("[id^=\"view-\"]").forEach(function(v){ v.classList.add("hidden"); });
