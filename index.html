@@ -159,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39 (12/13)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.1 (12/13)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -205,7 +205,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-13 23:00 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-13 23:10 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -3983,7 +3983,8 @@
         const ytIdMatch = (it.yt || '').match(/(?:watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         const ytId = ytIdMatch ? ytIdMatch[1] : '';
         const gmapHref = 'https://gamemap.co.kr/games/gta6/map/';
-        const gtbHref = 'https://www.google.com/search?q=' + enc('site:gtabase.com/gta-6 ' + it.title);
+        const gtbFeature = ({ safe: 'safe', gear: 'weapon-spawn', hidden: 'easter-eggs', vehicle: 'standout-vehicle', collectible: 'hidden-packages', collect: 'hidden-packages', money: /은행|bank/i.test(it.title + ' ' + (it.region || '')) ? 'bank' : 'hidden-packages' })[it.cat] || '';
+        const gtbHref = 'https://www.gtabase.com/gta-6/map/' + (gtbFeature ? '?feature=' + gtbFeature : '');
 
         return '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.8)') + ';">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
@@ -4002,9 +4003,9 @@
             '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
             (it.ig ? '<a href="' + it.ig + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(217,70,239,0.14);border:1px solid rgba(217,70,239,0.35);color:#f5d0fe;font-size:10px;font-weight:700;text-decoration:none;">📸 릴스 ↗</a>' : '') + 
             (ytId ? '<button type="button" data-yt-embed="' + ytId + '" data-yt-target="ytEmbed-' + escHtml(it.id) + '" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.28);border:1px solid rgba(244,63,94,0.55);color:#ffe4e6;font-size:10px;font-weight:800;cursor:pointer;">🎬 영상 보기</button>' : '') +
-            '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.32);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase ↗</a>' +
-            '<a href="' + gmapHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.32);color:#a7f3d0;font-size:10px;font-weight:700;text-decoration:none;">🗺️ 게임맵 한글 ↗</a>' +
-            '<button type="button" data-map-jump="' + escHtml(it.title) + '" data-map-region="' + escHtml(it.region || '') + '" style="padding:4px 8px;border-radius:7px;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer;">🗺️ 전술 지도</button>' +
+            '<button type="button" data-map-jump="' + escHtml(it.title) + '" data-map-region="' + escHtml(it.region || '') + '" style="padding:6px 11px;border-radius:8px;background:rgba(16,185,129,0.32);border:1.5px solid rgba(16,185,129,0.75);color:#d1fae5;font-size:11.5px;font-weight:900;cursor:pointer;">🗺️ 전술 지도에서 위치 보기</button>' +
+            '<a href="' + gtbHref + '" target="_blank" rel="noopener noreferrer" title="GTABase 지도에서 해당 카테고리 핀으로 열립니다" style="padding:4px 8px;border-radius:7px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.28);color:#a5f3fc;font-size:10px;font-weight:700;text-decoration:none;">🧭 GTABase 지도 ↗</a>' +
+            '<a href="' + gmapHref + '" target="_blank" rel="noopener noreferrer" title="한글 지도 전체 화면이 열립니다. 위치는 지도에서 검색하세요" style="padding:4px 8px;border-radius:7px;background:rgba(148,163,184,0.1);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;font-size:10px;font-weight:700;text-decoration:none;">🗺️ 게임맵 한글 지도 ↗</a>' +
           '</div>' +
           (ytId ? '<div id="ytEmbed-' + escHtml(it.id) + '" style="display:none;margin-top:8px;"></div>' : '') +
         '</div>';
@@ -5117,7 +5118,7 @@
         "    </label>",
         "  </div>",
         "  <p style=\"margin:8px 0 9px;font-size:12px;color:#cbd5e1;line-height:1.5;\">" + selectedPin.tip + "</p>",
-        "  <div style=\"display:flex;flex-wrap:wrap;gap:6px;align-items:center;\">" + codeBtn + ytBtn + "<a href=\"https://gamemap.co.kr/games/gta6/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"padding:3px 9px;border-radius:7px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:11px;font-weight:800;text-decoration:none;\">🗺️ 게임맵 정밀위치 ↗</a></div>",
+        "  <div style=\"display:flex;flex-wrap:wrap;gap:6px;align-items:center;\">" + codeBtn + ytBtn + "<a href=\"https://gamemap.co.kr/games/gta6/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"padding:3px 9px;border-radius:7px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:11px;font-weight:800;text-decoration:none;\">🗺️ 게임맵 한글 지도 ↗</a></div>",
         "</div>"
       ].join("");
     }
@@ -6738,9 +6739,30 @@
       banner.id = 'mapJumpBanner';
       banner.style.cssText = 'padding:12px 14px;border-radius:14px;border:1px solid rgba(16,185,129,0.45);background:rgba(6,78,59,0.35);color:#d1fae5;font-size:13px;';
       banner.innerHTML = '🗺️ <strong>' + escMap(title) + '</strong>' + (region ? '<br><span style="color:#a7f3d0;font-size:12px;">지역: ' + escMap(region) + '</span>' : '')
-        + '<br><span style="color:#94a3b8;font-size:11.5px;">아래 지도에서 해당 지역 핀을 확인하세요. 정확한 위치는 카드의 게임맵 링크가 가장 정확해요.</span>';
+        + '<br><span style="color:#94a3b8;font-size:11.5px;">지도에서 흰 테두리로 강조된 핀이 이 항목 위치예요 (지역 단위 근사). 정밀 위치는 GTABase 지도 카테고리 핀에서 확인하세요.</span>';
       view.insertBefore(banner, view.firstChild);
       banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var tries = 0;
+      (function focusPin(){
+        tries++;
+        var layer = document.getElementById('farmingPinsLayer');
+        var pin = null;
+        if (layer) {
+          var btns = layer.querySelectorAll('button');
+          for (var i = 0; i < btns.length; i++) { if (btns[i].title === title) { pin = btns[i]; break; } }
+        }
+        if (pin) {
+          pin.style.width = '28px'; pin.style.height = '28px';
+          pin.style.border = '3.5px solid #ffffff';
+          pin.style.boxShadow = '0 0 0 4px rgba(16,185,129,0.65), 0 0 22px rgba(16,185,129,0.95)';
+          pin.style.zIndex = '30';
+          pin.click();
+          var vp = document.getElementById('mapViewport');
+          if (vp) setTimeout(function(){ vp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
+        } else if (tries < 10) {
+          setTimeout(focusPin, 300);
+        }
+      })();
     }, 250);
   });
 
