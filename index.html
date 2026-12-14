@@ -65,23 +65,35 @@
   </style>
 
 <style id="gta6ViceTheme">
-  /* v39.5 readability theme: light background, dark text, high contrast */
-  body { background:#f3f5f7 !important; color:#111827 !important; font-size:16px; line-height:1.55; }
-  .glass-card { background:#ffffff !important; border:1px solid #cbd5e1 !important; box-shadow:0 2px 10px rgba(15,23,42,.08) !important; color:#111827 !important; }
-  .tab-btn { background:#ffffff !important; border:1px solid #94a3b8 !important; color:#111827 !important; font-weight:700; }
-  .tab-btn:hover { background:#e2e8f0 !important; color:#000 !important; }
-  .text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-pink-100,.text-cyan-100 { color:#111827 !important; }
-  .text-slate-400,.text-slate-500 { color:#475569 !important; }
-  .text-cyan-300,.text-cyan-400 { color:#0369a1 !important; }
-  .text-pink-300,.text-pink-400,.text-rose-300 { color:#be185d !important; }
-  .text-emerald-300,.text-emerald-400 { color:#047857 !important; }
-  .text-amber-300,.text-yellow-300 { color:#b45309 !important; }
-  [class*="bg-[#"],[class*="bg-white/"],[class*="bg-black/"] { background-color:#eef2f7 !important; }
-  [class*="border-white/"] { border-color:#cbd5e1 !important; }
-  input[type="search"],input[type="text"],select { background:#fff !important; color:#111827 !important; border:1px solid #94a3b8 !important; }
-  a { text-decoration-thickness:1px; }
-  ::selection { background:#bfdbfe; }
-  #mapViewport { border:1px solid #94a3b8 !important; box-shadow:0 4px 16px rgba(15,23,42,.15) !important; }
+  body {
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(255, 46, 151, 0.28), transparent 60%),
+      radial-gradient(900px 520px at -10% 0%, rgba(34, 211, 238, 0.20), transparent 55%),
+      linear-gradient(180deg, #160a2e 0%, #0b0620 45%, #070312 100%) !important;
+    color: #f1eaff;
+  }
+  .glass-card {
+    background: linear-gradient(160deg, rgba(46, 16, 84, 0.72), rgba(16, 8, 40, 0.88)) !important;
+    border: 1px solid rgba(255, 120, 200, 0.22) !important;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .tab-btn {
+    background: rgba(30, 12, 62, 0.78) !important;
+    border: 1px solid rgba(167, 139, 250, 0.28) !important;
+    color: #d9ccff !important;
+  }
+  .tab-btn:hover { color: #ffffff !important; border-color: rgba(255, 46, 151, 0.55) !important; }
+  h1, h2 { letter-spacing: -0.01em; }
+  ::selection { background: rgba(255, 46, 151, 0.45); }
+  input[type="search"], input[type="text"] { outline: none; }
+  input[type="search"]:focus, input[type="text"]:focus {
+    border-color: rgba(255, 46, 151, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.18);
+  }
+  #mapViewport {
+    border: 1px solid rgba(255, 120, 200, 0.35) !important;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.12), 0 0 42px rgba(255, 46, 151, 0.14);
+  }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-pink-500/30 selection:text-pink-100">
@@ -147,7 +159,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.6 (12/14)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.5 (12/14)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
