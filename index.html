@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GTA6 공략" />
-  <meta name="theme-color" content="#070910" />
+  <meta name="theme-color" content="#fff7ed" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2e97'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23070910'/%3E%3Crect x='10' y='10' width='160' height='160' rx='34' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3Ctext x='90' y='106' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='54' font-weight='900' fill='url(%23g)'%3EVI%3C/text%3E%3Ctext x='90' y='142' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='700' fill='%23ffffff'%3EGUIDE%3C/text%3E%3C/svg%3E" />
   <title>VICE COMPANION · GTA 6 한국어 마스터 공략 앱</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -65,23 +65,79 @@
   </style>
 
 <style id="gta6ViceTheme">
-  /* v39.5 readability theme: light background, dark text, high contrast */
-  body { background:#f3f5f7 !important; color:#111827 !important; font-size:16px; line-height:1.55; }
-  .glass-card { background:#ffffff !important; border:1px solid #cbd5e1 !important; box-shadow:0 2px 10px rgba(15,23,42,.08) !important; color:#111827 !important; }
-  .tab-btn { background:#ffffff !important; border:1px solid #94a3b8 !important; color:#111827 !important; font-weight:700; }
-  .tab-btn:hover { background:#e2e8f0 !important; color:#000 !important; }
-  .text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-pink-100,.text-cyan-100 { color:#111827 !important; }
-  .text-slate-400,.text-slate-500 { color:#475569 !important; }
-  .text-cyan-300,.text-cyan-400 { color:#0369a1 !important; }
-  .text-pink-300,.text-pink-400,.text-rose-300 { color:#be185d !important; }
-  .text-emerald-300,.text-emerald-400 { color:#047857 !important; }
-  .text-amber-300,.text-yellow-300 { color:#b45309 !important; }
-  [class*="bg-[#"],[class*="bg-white/"],[class*="bg-black/"] { background-color:#eef2f7 !important; }
-  [class*="border-white/"] { border-color:#cbd5e1 !important; }
-  input[type="search"],input[type="text"],select { background:#fff !important; color:#111827 !important; border:1px solid #94a3b8 !important; }
-  a { text-decoration-thickness:1px; }
-  ::selection { background:#bfdbfe; }
-  #mapViewport { border:1px solid #94a3b8 !important; box-shadow:0 4px 16px rgba(15,23,42,.15) !important; }
+  /* v39.7 — readable Vice sunset: warm paper, deep ink, restrained coral/teal accents */
+  :root{
+    --ink:#172033; --ink-2:#43516b; --muted:#64748b;
+    --paper:#f6f1ea; --card:#fffdf9; --card-2:#fbf7f0;
+    --line:#e5d9c8; --line-strong:#cbb99e;
+    --coral:#c2410c; --coral-soft:#fff1e6;
+    --teal:#0f766e; --teal-soft:#e6f4f1;
+    --pink:#be185d; --pink-soft:#fdf2f8;
+    --amber:#92400e; --amber-soft:#fef3c7;
+    --shadow:0 1px 2px rgba(60,42,20,.05),0 10px 28px -18px rgba(60,42,20,.35);
+    --shadow-hover:0 2px 4px rgba(60,42,20,.06),0 18px 36px -20px rgba(60,42,20,.42);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 420px at 8% -80px, rgba(249,115,22,.16), transparent 62%),
+      radial-gradient(820px 400px at 96% -60px, rgba(20,184,166,.14), transparent 60%),
+      linear-gradient(180deg,#fbf6ee 0%,var(--paper) 340px,#f3efe8 100%) !important;
+    color:var(--ink) !important; font-size:16px; line-height:1.6;
+    letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  }
+  /* header: warm translucent bar with sunset hairline */
+  header{ background:rgba(255,251,244,.88) !important; border-bottom:1px solid var(--line) !important;
+    box-shadow:0 10px 30px -24px rgba(60,42,20,.55); }
+  header::after{ content:""; display:block; height:3px;
+    background:linear-gradient(90deg,#f97316,#ec4899 46%,#14b8a6); opacity:.85; }
+  h1,h2,h3{ letter-spacing:-.025em; }
+  /* cards */
+  .glass-card{ background:linear-gradient(180deg,var(--card),var(--card-2)) !important;
+    border:1px solid var(--line) !important; border-radius:20px !important;
+    box-shadow:var(--shadow) !important; color:var(--ink) !important; }
+  /* tabs */
+  .tab-btn{ background:rgba(255,253,249,.92) !important; border:1px solid var(--line-strong) !important;
+    color:var(--ink-2) !important; font-weight:700; border-radius:999px !important;
+    padding:.55rem .95rem !important; box-shadow:0 1px 2px rgba(60,42,20,.05);
+    transition:background .15s,color .15s,border-color .15s,transform .15s; }
+  .tab-btn:hover{ background:var(--coral-soft) !important; color:var(--coral) !important;
+    border-color:#fdba74 !important; transform:translateY(-1px); }
+  .tab-btn[class*="bg-cyan-500/20"]{ background:linear-gradient(135deg,#0f766e,#115e59) !important;
+    border-color:#0f766e !important; color:#fff !important;
+    box-shadow:0 8px 18px -10px rgba(15,118,110,.8); }
+  button{ -webkit-tap-highlight-color:transparent; }
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid rgba(20,184,166,.45); outline-offset:2px; }
+  /* text hierarchy (all AA on warm paper) */
+  .text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-pink-100,.text-cyan-100{ color:var(--ink) !important; }
+  .text-slate-400,.text-slate-500{ color:#5b6b82 !important; }
+  .text-cyan-200,.text-cyan-300,.text-cyan-400{ color:var(--teal) !important; }
+  .text-pink-200,.text-pink-300,.text-pink-400,.text-rose-200,.text-rose-300{ color:var(--pink) !important; }
+  .text-emerald-200,.text-emerald-300,.text-emerald-400{ color:#047857 !important; }
+  .text-amber-200,.text-amber-300,.text-yellow-300{ color:var(--amber) !important; }
+  .vice-gradient-text{ background:linear-gradient(90deg,#c2410c,#db2777 52%,#0f766e) !important;
+    -webkit-background-clip:text !important; background-clip:text !important; -webkit-text-fill-color:transparent !important; }
+  /* tinted surfaces instead of flat grey */
+  [class*="bg-[#"],[class*="bg-white/"],[class*="bg-black/"]{ background-color:#f7f1e7 !important; }
+  [class*="bg-cyan-500/"]{ background-color:var(--teal-soft) !important; }
+  [class*="bg-pink-500/"],[class*="bg-rose-500/"]{ background-color:var(--pink-soft) !important; }
+  [class*="bg-amber-500/"],[class*="bg-yellow-500/"]{ background-color:var(--amber-soft) !important; }
+  [class*="bg-emerald-500/"]{ background-color:#ecfdf5 !important; }
+  [class*="border-white/"],[class*="border-cyan-"],[class*="border-pink-"]{ border-color:var(--line) !important; }
+  /* primary gradient buttons: keep vivid, ensure white text contrast */
+  [class*="bg-gradient-to-r"]{ color:#fff !important; text-shadow:0 1px 2px rgba(0,0,0,.25); }
+  /* inputs */
+  input[type="search"],input[type="text"],select{ background:#fff !important; color:var(--ink) !important;
+    border:1px solid var(--line-strong) !important; border-radius:14px !important;
+    box-shadow:inset 0 1px 3px rgba(60,42,20,.06); }
+  input::placeholder{ color:#8a97a8 !important; }
+  a{ color:var(--teal); text-decoration-thickness:1px; text-underline-offset:2px; }
+  ::selection{ background:#fed7aa; color:#7c2d12; }
+  #mapViewport{ border:1px solid var(--line-strong) !important; border-radius:18px !important;
+    box-shadow:var(--shadow) !important; overflow:hidden; }
+  main{ padding-bottom:2.5rem; }
+  @media (max-width:640px){ body{font-size:15.5px} .glass-card{border-radius:16px !important} }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-pink-500/30 selection:text-pink-100">
@@ -147,7 +203,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.6 (12/14)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.7 (12/14)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -193,7 +249,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-14 10:06 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-14 15:54 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
