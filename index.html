@@ -65,9 +65,9 @@
   </style>
 
 <style id="gta6ViceTheme">
-  /* v39.7 — readable Vice sunset: warm paper, deep ink, restrained coral/teal accents */
+  /* v39.8 — high-contrast readability: dark tab/header text, AA+ body text on warm paper */
   :root{
-    --ink:#172033; --ink-2:#43516b; --muted:#64748b;
+    --ink:#111827; --ink-2:#2f3d55; --muted:#3f4c63;
     --paper:#f6f1ea; --card:#fffdf9; --card-2:#fbf7f0;
     --line:#e5d9c8; --line-strong:#cbb99e;
     --coral:#c2410c; --coral-soft:#fff1e6;
@@ -97,11 +97,11 @@
     border:1px solid var(--line) !important; border-radius:20px !important;
     box-shadow:var(--shadow) !important; color:var(--ink) !important; }
   /* tabs */
-  .tab-btn{ background:rgba(255,253,249,.92) !important; border:1px solid var(--line-strong) !important;
-    color:var(--ink-2) !important; font-weight:700; border-radius:999px !important;
+  .tab-btn{ background:#ffffff !important; border:1.5px solid #a98f6d !important;
+    color:#111827 !important; font-weight:800; font-size:13px; border-radius:999px !important;
     padding:.55rem .95rem !important; box-shadow:0 1px 2px rgba(60,42,20,.05);
     transition:background .15s,color .15s,border-color .15s,transform .15s; }
-  .tab-btn:hover{ background:var(--coral-soft) !important; color:var(--coral) !important;
+  .tab-btn:hover{ background:var(--coral-soft) !important; color:#9a3412 !important;
     border-color:#fdba74 !important; transform:translateY(-1px); }
   .tab-btn[class*="bg-cyan-500/20"]{ background:linear-gradient(135deg,#0f766e,#115e59) !important;
     border-color:#0f766e !important; color:#fff !important;
@@ -111,7 +111,7 @@
     outline:3px solid rgba(20,184,166,.45); outline-offset:2px; }
   /* text hierarchy (all AA on warm paper) */
   .text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-pink-100,.text-cyan-100{ color:var(--ink) !important; }
-  .text-slate-400,.text-slate-500{ color:#5b6b82 !important; }
+  .text-slate-400,.text-slate-500{ color:#3f4c63 !important; }
   .text-cyan-200,.text-cyan-300,.text-cyan-400{ color:var(--teal) !important; }
   .text-pink-200,.text-pink-300,.text-pink-400,.text-rose-200,.text-rose-300{ color:var(--pink) !important; }
   .text-emerald-200,.text-emerald-300,.text-emerald-400{ color:#047857 !important; }
@@ -131,13 +131,29 @@
   input[type="search"],input[type="text"],select{ background:#fff !important; color:var(--ink) !important;
     border:1px solid var(--line-strong) !important; border-radius:14px !important;
     box-shadow:inset 0 1px 3px rgba(60,42,20,.06); }
-  input::placeholder{ color:#8a97a8 !important; }
+  input::placeholder{ color:#52627a !important; opacity:1; }
   a{ color:var(--teal); text-decoration-thickness:1px; text-underline-offset:2px; }
   ::selection{ background:#fed7aa; color:#7c2d12; }
   #mapViewport{ border:1px solid var(--line-strong) !important; border-radius:18px !important;
     box-shadow:var(--shadow) !important; overflow:hidden; }
   main{ padding-bottom:2.5rem; }
   @media (max-width:640px){ body{font-size:15.5px} .glass-card{border-radius:16px !important} }
+
+  /* v39.8 tab/header contrast — inline light mint/cyan tab text was unreadable on light tints */
+  #mainTabs .tab-btn, #mainTabs button{ color:#111827 !important; background:#ffffff !important;
+    border:1.5px solid #a98f6d !important; font-weight:800 !important; font-size:13px !important; }
+  #mainTabs .tab-btn[class*="bg-cyan-500/20"]{ background:linear-gradient(135deg,#0b5e57,#083f3a) !important;
+    border-color:#083f3a !important; color:#ffffff !important; }
+  #farmingHubTabBtn{ color:#064e3b !important; background:#bbf7d0 !important;
+    border:1.5px solid #059669 !important; font-weight:900 !important; font-size:13px !important; }
+  #missionTabBtn{ color:#164e63 !important; background:#a5f3fc !important;
+    border:1.5px solid #0891b2 !important; font-weight:900 !important; font-size:13px !important; }
+  #goHomeBtn{ color:#164e63 !important; background:#cffafe !important; border:1.5px solid #0891b2 !important; font-weight:900 !important; }
+  #headerReloadBtn{ color:#064e3b !important; background:#bbf7d0 !important; border:1.5px solid #059669 !important; font-weight:900 !important; }
+  #openResetBtn{ color:#111827 !important; background:#ffffff !important; border:1.5px solid #a98f6d !important; font-weight:800 !important; }
+  #gta6SyncTabBtn,#cheatTabBtn{ color:#111827 !important; background:#ffffff !important;
+    border:1.5px solid #a98f6d !important; font-weight:800 !important; }
+  button{ font-weight:700; }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-pink-500/30 selection:text-pink-100">
@@ -203,7 +219,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.7 (12/14)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.8 (12/14)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -249,7 +265,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-14 15:54 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-14 17:12 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -7710,5 +7726,76 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-14","badge":"파밍","title":"GTA 6 �
   else setTimeout(ensureTab, 250);
 })();
 </script><!-- /gta6CheatsTabBridge -->
+
+<script>
+/* === GTA6_CONTRAST_FIX_START === */
+/* v39.8: dynamically injected cards/buttons use light inline colors from the old
+   dark theme. Darken text that sits on a light background (and lighten text on
+   dark cards) until it reaches ~4.5:1, preserving hue. Dark cards keep light text. */
+(function(){
+  function parseRGB(str){
+    var m=String(str||'').match(/rgba?\(([^)]+)\)/); if(!m) return null;
+    var p=m[1].split(',').map(function(x){return parseFloat(x);});
+    return {r:p[0],g:p[1],b:p[2],a:(p.length>3?p[3]:1)};
+  }
+  function lum(c){
+    function f(v){ v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+    return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);
+  }
+  function ratio(a,b){ var l1=lum(a),l2=lum(b); if(l1<l2){var t=l1;l1=l2;l2=t;} return (l1+0.05)/(l2+0.05); }
+  function effBg(el){
+    var n=el;
+    while(n && n!==document.documentElement){
+      var cls=(n.className && typeof n.className==='string')? n.className : '';
+      if(/bg-gradient/.test(cls)) return null; /* vivid gradient: leave text alone */
+      if(/bg-(cyan|pink|rose|emerald|teal|orange|amber|red|violet|purple|blue|green)-[456]00(?![\/\d])/.test(cls)) return null;
+      var bg=parseRGB(getComputedStyle(n).backgroundColor);
+      if(bg && bg.a>=0.55) return bg;
+      n=n.parentElement;
+    }
+    return {r:246,g:241,b:234,a:1}; /* warm paper */
+  }
+  function fixEl(el){
+    if(!el || el.nodeType!==1) return;
+    if(el.closest && el.closest('svg,canvas,#mapViewport')) return;
+    if(el.classList && el.classList.contains('vice-gradient-text')) return;
+    var hasText=false;
+    for(var i=0;i<el.childNodes.length;i++){ var nd=el.childNodes[i];
+      if(nd.nodeType===3 && nd.textContent.trim()){ hasText=true; break; } }
+    if(!hasText) return;
+    var cs=getComputedStyle(el);
+    if(cs.visibility==='hidden' || cs.display==='none') return;
+    var fg=parseRGB(cs.color); if(!fg || fg.a<0.6) return;
+    var bg=effBg(el); if(!bg) return;
+    if(ratio(fg,bg)>=4.5) return;
+    var darkBg=lum(bg)<0.35, c={r:fg.r,g:fg.g,b:fg.b}, guard=0;
+    while(ratio(c,bg)<4.6 && guard++<40){
+      if(darkBg){ c.r+=(255-c.r)*0.18; c.g+=(255-c.g)*0.18; c.b+=(255-c.b)*0.18; }
+      else { c.r*=0.82; c.g*=0.82; c.b*=0.82; }
+    }
+    el.style.setProperty('color','rgb('+Math.round(c.r)+','+Math.round(c.g)+','+Math.round(c.b)+')','important');
+  }
+  var running=false, timer=null;
+  function run(){
+    if(running) return; running=true;
+    try{
+      var els=document.body.querySelectorAll('button,a,span,div,p,h1,h2,h3,h4,li,td,th,label,strong,small,summary');
+      for(var i=0;i<els.length;i++) fixEl(els[i]);
+    }catch(e){}
+    running=false;
+  }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(run,120); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ run(); schedule(); });
+  else { run(); schedule(); }
+  setTimeout(run,600); setTimeout(run,1600);
+  try{
+    var mo=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes && muts[i].addedNodes.length){ schedule(); return; } }
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
+})();
+/* === GTA6_CONTRAST_FIX_END === */
+</script>
 </body>
 </html>
