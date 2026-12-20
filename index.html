@@ -219,7 +219,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.25 (12/20)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.26 (12/20)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -265,7 +265,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-20 20:45 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-20 21:12 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -8268,7 +8268,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-19","badge":"파밍","title":"GTA 6 �
       if(nav && !document.getElementById("gta6TabScrollHint")){
         var hint = document.createElement("div");
         hint.id = "gta6TabScrollHint";
-        hint.textContent = "탭은 옆으로 밀면 더 있어요 ›  전설 무기 · 🏆 무기 등급 · 금고 · 지도 · 도감";
+        hint.textContent = "탭은 옆으로 밀면 더 있어요 ›  전설 무기 · 🏆 무기 등급 · 🏪 상점별 유니크(등급 탭 안) · 금고 · 지도 · 도감";
         hint.style.cssText = "margin:2px 2px 0;font-size:11px;font-weight:700;color:#7c4a12;text-align:right;";
         nav.parentNode.insertBefore(hint, nav.nextSibling);
       }
@@ -8315,6 +8315,75 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-19","badge":"파밍","title":"GTA 6 �
 })();
 </script>
 <!-- GTA6_WEAPON_TIER_END -->
+
+
+<!-- GTA6_SHOP_WEAPONS_START -->
+<script id="gta6ShopWeaponsModule">
+(function(){
+  var SHOPS = [["비프 건 서플라이", "Biff's Gun Supply", "앰브로시아 · 켈리 카운티", [["Jack Sheepe H&L .38", "리볼버", "$2,260", "얼티밋 에디션 전용 여부 출처 상충 · 미검증"]]], ["택티컬 아울렛 건즈", "Tactical Outlet Guns", "벨빌 · 레너드 카운티", [["Watcher Pro Moreland 850", "펌프액션 샷건", "$1,470", ""]]], ["블랙 이글", "Black Eagle", "발세로 · 바이스데일 카운티", [["Nite Raptor K17", "피스톨", "$2,050", ""], ["Nitepower AZ1200", "반자동 샷건", "$4,830", "무기 등급 산탄총 1위"]]], ["제논 전당포", "Zenon's Pawn Shop", "라 펄 · 바이스 시티 북부", [["Backdoor Hobo", "소드오프 샷건", "$2,780", ""]]], ["아이언 & 오크", "Iron & Oak", "스톡야드 · 바이스 시티 북부", [["Iron & Oak WCR1", "컴팩트 리볼버", "$1,260", "상점 전용 중 최저가"], ["Dazzler DW-9", "컴뱃 SMG", "$3,680", ""]]], ["바이스 시티 총포사 & 전당포", "Vice City Gun & Pawn", "록리지 남부 · 바이스 시티", [["Bruiser Super400", "헤비 샷건", "$5,930", "상점 전용 중 최고가"]]], ["잭슨 파이어암즈", "Jackson Firearms", "발세로 남동부", [["Spangled Vatra", "헤비 SMG", "$2,520", "성조기 도색"]]], ["전당포 & 총포사 - 크로스타운", "Pawn & Gun (Crosstown)", "크로스타운", []], ["전당포 & 총포사 - 포트 겔혼", "Pawn & Gun (Port Gellhorn)", "포트 겔혼 남부", [["Basher Gorse 425", "펌프액션 샷건", "$1,790", ""]]], ["마르테즈 엠페뇨스", "Martez Empeños", "리틀 쿠바 · 바이스 시티", [["Little Cuba Hind", "컴팩트 돌격소총", "$3,570", ""]]], ["퀵스코프", "Quickscope", "다운타운 · 바이스 시티", [["Rogue Alpha DRX", "전술 권총", "$4,410", "광학 장비 사전 장착"]]], ["겔혼 아웃피터", "Gellhorn Outfitters", "포트 겔혼 북서쪽 · 켈리 카운티", [["Darknite Drifter", "더블배럴 샷건", "$2,420", ""]]], ["바이스 시티 파이어암즈", "Vice City Firearms", "살튼 · 바이스 시티 남부", [["Neon Sunset Type 9", "기관권총/SMG", "$2,310", "네온 그래피티 도색"]]], ["리처드슨 헌팅 서플라이", "Richardson Hunting Supplies", "빅 파인 · 그래스리버스 북서부", [["Shack Attack W-14", "전술 소총", "$2,940", ""]]], ["필 아뮤네이션", "Phil's Ammu-Nation", "사우스사이드 · 바이스 시티", [["Honky Tonk Mustang .357", "매그넘 리볼버", "$3,780", ""], ["Star Spangled 556", "돌격소총", "$3,050", ""]]], ["햄릿 트레이더스", "Hamlet Traders", "햄릿 · 바이스데일 카운티", []], ["빅 샷", "Big Shots", "동부 햄릿 · 바이스데일 카운티", [["Sand Storm ES9", "군용 권총", "$1,470", ""], ["The Silver 1922", "헤비 피스톨", "$2,210", ""]]], ["건즈 어플렌티!", "Guns Aplenty!", "왓슨 베이 · 마리아나 카운티", [["Fincredible Laird 350", "저격총", "$2,000", "무기 등급 저격총 공동 1위"]]], ["척 태클 & 샷", "Chuck's Tackle & Shot", "키 렌토 · 마리아나 카운티", [["Mahi Nipper .38", "소형 권총", "$1,160", ""]]], ["배라지 건 서플라이", "Barrage Gun Supply", "사우스윈드 · 마리아나 카운티", [["Mossy Mediator", "전술 소총", "$1,890", ""]]], ["우드해치", "Woodhatch", "카프리 · 마리아나 카운티", [["Woodhatch Longshot", "스포츠 샷건", "$2,990", "사진 외 상점"]]], ["테퀘스타 총기·탄약점", "Tequesta Guns & Ammo", "테퀘스타 남서부 · 바이스 시티", [["Moneymaker W-10", "마이크로 SMG", "$1,557~$1,730", "가격 출처 상이 · 미검증 / 사진 외 상점"]]], ["프레스티지 총포상", "Prestige Firearms", "오션 비치 북부 · 바이스 비치", [["Vice City Heathen", "불펍 돌격소총", "$5,150", "개조 4개 사전 장착 / 사진 외 상점"]]], ["러스티 윌리스 주니어 사냥용품점", "Rusty Willis Jr. Hunting Supplies", "마운트 칼라가 · 러먹스 카운티", [["Firebreak SM-69", "사냥용 저격소총", "$3,890", "사진 외 상점"]]], ["그리핀 사격장", "Griffin Shooting Range", "발세로 북부 (블랙 이글 옆)", [["Pocketblast DSG", "SMG", "$2,840", "사격장 금메달 18개 전부 필요"]]], ["로저스 랜치 사격장", "Rodgers Ranch & Shooting Range", "포트 겔혼 북동쪽 · 켈리 카운티", [["Nightmare KZ-59", "돌격소총", "$2,630", "사격장 금메달 24개 전부 필요"]]]];
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function build(){
+    if(document.getElementById("gta6ShopWeapons")) return;
+    var host = document.getElementById("view-weapontier");
+    if(!host){ setTimeout(build, 600); return; }
+    var box = document.createElement("section");
+    box.id = "gta6ShopWeapons";
+    box.style.cssText = "margin:0 0 16px;padding:14px;border:2px solid #b45309;border-radius:14px;background:#ffffff;color:#172033;";
+    var html = "<h3 style=\"margin:0 0 6px;font-size:17px;font-weight:900;\">🏪 상점별 유니크 무기 — 전용 무기 총정리 (상점 24곳 + 사격장 2곳)</h3>"
+      + "<p style=\"margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#334155;\">진열 케이스에 <b>EXCLUSIVE</b>로 표시되는 상점 전용 무기예요. 공통 조건: 챕터 1 <b>Gear Up</b> 이후 + <b>BuckMe 계좌</b>(챕터 1 Buck Me, $999 초과라 계좌 결제). <b>전부 개조 불가</b>(고정 파츠·도색)이고, 사면 제이슨·루시아 양쪽 해금 + 무기 보관함에서 재수령 가능해요. 가격은 정가 기준이라 약 10% 할인 표시가 보일 수 있어요(할인 조건 미검증). 전용 무기가 없는 상점은 <b>햄릿 트레이더스</b>와 <b>전당포 & 총포사 - 크로스타운</b> 2곳뿐이에요.</p>"
+      + "<input id=\"gta6ShopWeaponsSearch\" type=\"search\" placeholder=\"상점·도시·무기명 검색 (예: 빅 샷, 포트 겔혼, Laird)\" style=\"width:100%;box-sizing:border-box;padding:10px 12px;margin:0 0 10px;border:1.5px solid #94a3b8;border-radius:10px;font-size:14px;color:#172033;background:#f8fafc;\">"
+      + "<div id=\"gta6ShopWeaponsList\">";
+    SHOPS.forEach(function(sh){
+      var searchText = (sh[0]+" "+sh[1]+" "+sh[2]+" "+sh[3].map(function(w){return w[0]+" "+w[1];}).join(" ")).toLowerCase();
+      html += "<div class=\"gta6-shop-group\" data-name=\"" + esc(searchText) + "\" style=\"margin:0 0 12px;\">"
+        + "<div style=\"font-size:14px;font-weight:900;color:#b45309;margin:0 0 4px;\">" + esc(sh[0]) + " <span style=\"color:#64748b;font-weight:700;font-size:12px;\">" + esc(sh[1]) + " · 📍 " + esc(sh[2]) + "</span></div>";
+      if(!sh[3].length){
+        html += "<div style=\"padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:13.5px;color:#64748b;font-weight:700;\">전용 무기 없음 — 표준 재고만 판매</div>";
+      }
+      sh[3].forEach(function(w){
+        html += "<div style=\"display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:13.5px;\">"
+          + "<span style=\"flex:1;font-weight:700;\">" + esc(w[0]) + " <span style=\"font-weight:600;font-size:11.5px;color:#0f766e;\">· " + esc(w[1]) + (w[3] ? " · " + esc(w[3]) : "") + "</span></span>"
+          + "<span style=\"font-weight:900;\">" + esc(w[2]) + "</span></div>";
+      });
+      html += "</div>";
+    });
+    html += "</div><p style=\"margin:4px 0 0;font-size:12px;color:#475569;\">출처: <a href=\"https://www.keengamer.com/articles/guides/gta-6-all-24-gun-store-locations-and-where-to-buy-lmgs-snipers-and-launchers/\" target=\"_blank\" rel=\"noopener\" style=\"color:#b45309;font-weight:800;\">KeenGamer 상점 24곳</a> · <a href=\"https://games.gg/grand-theft-auto-vi/guides/all-ammu-nation-gun-store-locations-gta-6/\" target=\"_blank\" rel=\"noopener\" style=\"color:#b45309;font-weight:800;\">games.gg 상점 위치</a> · <a href=\"https://liveinleonida.com/guides/gta-6-ammu-nation-locations\" target=\"_blank\" rel=\"noopener\" style=\"color:#b45309;font-weight:800;\">liveinleonida 전용 무기·가격</a> · <a href=\"https://lamian.dev/ko/gta6/guides/unique-weapons/\" target=\"_blank\" rel=\"noopener\" style=\"color:#b45309;font-weight:800;\">한국어 유니크 무기 가이드</a> (2026-12-20 확인)</p>";
+    box.innerHTML = html;
+    host.appendChild(box);
+    var input = document.getElementById("gta6ShopWeaponsSearch");
+    input.addEventListener("input", function(){
+      var q = input.value.trim().toLowerCase();
+      box.querySelectorAll(".gta6-shop-group").forEach(function(g){
+        g.style.display = (!q || g.getAttribute("data-name").indexOf(q) > -1) ? "" : "none";
+      });
+    });
+    // 전설 무기 도감 상단에 상점별 바로가기 버튼 (등급 버튼 아래)
+    function ensureShopJump(){
+      var wv = document.getElementById("view-weapons");
+      if(!wv || document.getElementById("gta6ShopWeaponsJumpBtn")) return;
+      var tierJump = document.getElementById("gta6WeaponTierJumpBtn");
+      var jump = document.createElement("button");
+      jump.type = "button";
+      jump.id = "gta6ShopWeaponsJumpBtn";
+      jump.textContent = "🏪 상점별 유니크 무기 보기 — 상점 24곳 + 사격장 2곳 · 도시별";
+      jump.style.cssText = "display:block;width:100%;box-sizing:border-box;min-height:52px;padding:14px 16px;margin:0 0 4px;border:2px solid #0f766e;border-radius:16px;background:linear-gradient(135deg,#14b8a6,#0d9488);color:#04211d;font-size:16px;font-weight:900;cursor:pointer;text-align:center;box-shadow:0 6px 18px rgba(20,184,166,0.35);";
+      jump.addEventListener("click", function(){
+        var tierBtn = document.getElementById("gta6WeaponTierTabBtn");
+        if(tierBtn) tierBtn.click();
+        setTimeout(function(){ box.scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
+      });
+      if(tierJump && tierJump.parentNode === wv) wv.insertBefore(jump, tierJump.nextSibling);
+      else wv.insertBefore(jump, wv.firstChild);
+    }
+    ensureShopJump();
+    setInterval(ensureShopJump, 900);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+  setTimeout(build, 900);
+})();
+</script>
+<!-- GTA6_SHOP_WEAPONS_END -->
 
 <!-- GTA6_IG_COPY_START -->
 <script>
