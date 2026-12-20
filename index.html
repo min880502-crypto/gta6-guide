@@ -219,7 +219,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.28 (12/20)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v39.29 (12/20)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -265,7 +265,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신: 2026-12-20 21:24 KST</span>
+            <span class="text-slate-400">최종 갱신: 2026-12-20 22:02 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -8341,26 +8341,32 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-19","badge":"파밍","title":"GTA 6 �
     var ownedState = loadOwned();
     var box = document.createElement("section");
     box.id = "gta6ShopWeapons";
-    box.style.cssText = "margin:0 0 16px;padding:14px;border:2px solid #b45309;border-radius:14px;background:#ffffff;color:#172033;";
-    var html = "<h3 style=\"margin:0 0 6px;font-size:17px;font-weight:900;\">🏪 상점별 유니크 무기 — 전용 무기 총정리 (상점 24곳 + 사격장 2곳)</h3>"
-      + "<p style=\"margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#334155;\">진열 케이스에 <b>EXCLUSIVE</b>로 표시되는 상점 전용 무기예요. 공통 조건: 챕터 1 <b>Gear Up</b> 이후 + <b>BuckMe 계좌</b>(챕터 1 Buck Me, $999 초과라 계좌 결제). <b>전부 개조 불가</b>(고정 파츠·도색)이고, 사면 제이슨·루시아 양쪽 해금 + 무기 보관함에서 재수령 가능해요. 가격은 정가 기준이라 약 10% 할인 표시가 보일 수 있어요(할인 조건 미검증). 전용 무기가 없는 상점은 <b>햄릿 트레이더스</b>와 <b>전당포 & 총포사 - 크로스타운</b> 2곳뿐이에요. <b>⭐1~3순위</b>는 먼저 살 가치가 큰 무기, <b>수집용</b>은 기본형과 스탯이 같아 후순위예요.</p>"
+    box.style.cssText = "margin:0 0 16px;padding:14px;border:2px solid #b45309;border-radius:14px;background:#ffffff;color:#172033;word-break:keep-all;overflow-wrap:break-word;";
+    var html = "<h3 style=\"margin:0 0 6px;font-size:17px;font-weight:900;\">🏪 상점별 유니크 무기<br><span style=\"font-size:13px;color:#92400e;\">전용 무기 총정리 · 상점 24곳 + 사격장 2곳</span></h3>"
+      + "<div style=\"margin:0 0 10px;font-size:12.5px;line-height:1.6;color:#334155;\"><p style=\"margin:0 0 4px;\">진열 케이스에 <b>EXCLUSIVE</b>로 표시되는 상점 전용 무기예요.</p><p style=\"margin:0 0 4px;\">공통 조건: 챕터 1 <b>Gear Up</b> 이후 + <b>BuckMe 계좌</b> (챕터 1 Buck Me, $999 초과라 계좌 결제)</p><p style=\"margin:0 0 4px;\"><b>전부 개조 불가</b> (고정 파츠·도색) · 사면 제이슨·루시아 양쪽 해금 · 무기 보관함에서 재수령 가능</p><p style=\"margin:0 0 4px;\">가격은 정가 기준이라 약 10% 할인 표시가 보일 수 있어요 (할인 조건 미검증).</p><p style=\"margin:0 0 4px;\">전용 무기가 없는 상점은 <b>햄릿 트레이더스</b>와 <b>전당포 &amp; 총포사 - 크로스타운</b> 2곳뿐이에요.</p><p style=\"margin:0;\"><b>⭐1~3순위</b>는 먼저 살 가치가 큰 무기, <b>수집용</b>은 기본형과 스탯이 같아 후순위예요. 산 무기는 왼쪽 체크를 눌러 소유 표시하세요.</p></div>"
       + "<input id=\"gta6ShopWeaponsSearch\" type=\"search\" placeholder=\"상점·도시·무기명 검색 (예: 빅 샷, 포트 겔혼, Laird)\" style=\"width:100%;box-sizing:border-box;padding:10px 12px;margin:0 0 10px;border:1.5px solid #94a3b8;border-radius:10px;font-size:14px;color:#172033;background:#f8fafc;\">"
       + "<div id=\"gta6ShopWeaponsProgress\" style=\"margin:0 0 10px;font-size:13.5px;font-weight:900;color:#b45309;\"></div>"
       + "<div id=\"gta6ShopWeaponsList\">";
     SHOPS.forEach(function(sh){
       var searchText = (sh[0]+" "+sh[1]+" "+sh[2]+" "+sh[3].map(function(w){return w[0]+" "+w[1]+(PRIORITY[w[0]] ? " "+PRIORITY[w[0]][0]+" "+PRIORITY[w[0]][3] : "");}).join(" ")).toLowerCase();
       html += "<div class=\"gta6-shop-group\" data-name=\"" + esc(searchText) + "\" style=\"margin:0 0 12px;\">"
-        + "<div style=\"font-size:14px;font-weight:900;color:#b45309;margin:0 0 4px;\">" + esc(sh[0]) + " <span style=\"color:#64748b;font-weight:700;font-size:12px;\">" + esc(sh[1]) + " · 📍 " + esc(sh[2]) + "</span></div>";
+        + "<div style=\"margin:0 0 5px;line-height:1.45;\"><div style=\"font-size:15px;font-weight:900;color:#b45309;\">" + esc(sh[0]) + "</div><div style=\"font-size:12.5px;font-weight:800;color:#334155;\">📍 " + esc(sh[2]) + "</div><div style=\"font-size:11px;font-weight:600;color:#64748b;\">" + esc(sh[1]) + "</div></div>";
       if(!sh[3].length){
         html += "<div style=\"padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:13.5px;color:#64748b;font-weight:700;\">전용 무기 없음 — 표준 재고만 판매</div>";
       }
       sh[3].forEach(function(w){
         var key = weaponKey(sh[1], w[0]);
         var owned = !!ownedState[key];
-        html += "<label class=\"gta6-shop-weapon\" data-key=\"" + esc(key) + "\" style=\"display:flex;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid #e2e8f0;font-size:13.5px;cursor:pointer;" + (owned ? "opacity:0.55;" : "") + "\">"
-          + "<input type=\"checkbox\" class=\"gta6-shop-weapon-check\" data-key=\"" + esc(key) + "\"" + (owned ? " checked" : "") + " style=\"width:20px;height:20px;flex:none;accent-color:#b45309;cursor:pointer;\">"
-          + "<span class=\"gta6-shop-weapon-name\" style=\"flex:1;font-weight:700;" + (owned ? "text-decoration:line-through;" : "") + "\">" + (PRIORITY[w[0]] ? "<span style=\"display:inline-block;padding:1px 7px;margin-right:5px;border-radius:999px;font-size:11px;font-weight:900;color:" + PRIORITY[w[0]][1] + ";background:" + PRIORITY[w[0]][2] + ";border:1px solid " + PRIORITY[w[0]][1] + ";\">" + PRIORITY[w[0]][0] + "</span>" : "") + esc(w[0]) + " <span style=\"font-weight:600;font-size:11.5px;color:#0f766e;\">· " + esc(w[1]) + (w[3] ? " · " + esc(w[3]) : "") + "</span>" + (PRIORITY[w[0]] ? "<span style=\"display:block;font-weight:600;font-size:11.5px;color:#92400e;margin-top:1px;\">" + esc(PRIORITY[w[0]][3]) + "</span>" : "") + "</span>"
-          + "<span style=\"font-weight:900;\">" + esc(w[2]) + "</span></label>";
+        html += "<label class=\"gta6-shop-weapon\" data-key=\"" + esc(key) + "\" style=\"display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-bottom:1px solid #e2e8f0;font-size:13.5px;cursor:pointer;line-height:1.45;" + (owned ? "opacity:0.6;background:#f0fdf4;" : "") + "\">"
+          + "<input type=\"checkbox\" class=\"gta6-shop-weapon-check\" data-key=\"" + esc(key) + "\"" + (owned ? " checked" : "") + " style=\"width:26px;height:26px;flex:none;margin-top:1px;accent-color:#16a34a;cursor:pointer;\">"
+          + "<span class=\"gta6-shop-weapon-name\" style=\"flex:1;min-width:0;font-weight:800;" + (owned ? "text-decoration:line-through;" : "") + "\">"
+          + (PRIORITY[w[0]] ? "<span style=\"display:inline-block;padding:1px 7px;margin:0 5px 2px 0;border-radius:999px;font-size:11px;font-weight:900;color:" + PRIORITY[w[0]][1] + ";background:" + PRIORITY[w[0]][2] + ";border:1px solid " + PRIORITY[w[0]][1] + ";white-space:nowrap;\">" + PRIORITY[w[0]][0] + "</span>" : "")
+          + esc(w[0])
+          + "<span class=\"gta6-shop-owned-badge\" style=\"display:" + (owned ? "inline-block" : "none") + ";padding:1px 7px;margin-left:5px;border-radius:999px;font-size:11px;font-weight:900;color:#ffffff;background:#16a34a;white-space:nowrap;\">✅ 소유</span>"
+          + "<span style=\"display:block;font-weight:600;font-size:12px;color:#0f766e;margin-top:2px;\">" + esc(w[1]) + (w[3] ? " · " + esc(w[3]) : "") + "</span>"
+          + (PRIORITY[w[0]] ? "<span style=\"display:block;font-weight:600;font-size:11.5px;color:#92400e;margin-top:2px;\">" + esc(PRIORITY[w[0]][3]) + "</span>" : "")
+          + "</span>"
+          + "<span style=\"font-weight:900;white-space:nowrap;text-align:right;\">" + esc(w[2]) + "</span></label>";
       });
       html += "</div>";
     });
@@ -8378,7 +8384,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-19","badge":"파밍","title":"GTA 6 �
       var n = 0;
       box.querySelectorAll(".gta6-shop-weapon-check").forEach(function(c){ if(c.checked) n++; });
       var el = document.getElementById("gta6ShopWeaponsProgress");
-      if(el) el.textContent = "✅ 보유 체크 " + n + "/" + TOTAL_WEAPONS + "종" + (n >= TOTAL_WEAPONS ? " — 전부 모았어요! 🎉" : " (산 무기를 체크하면 이 기기에 저장돼요)");
+      if(el) el.textContent = "✅ 보유 체크 " + n + "/" + TOTAL_WEAPONS + "종" + (n >= TOTAL_WEAPONS ? " — 전부 모았어요! 🎉" : " (산 무기를 체크하면 ✅ 소유로 표시되고 이 기기에 저장돼요)");
     }
     updateProgress();
     box.addEventListener("change", function(e){
@@ -8389,9 +8395,12 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-19","badge":"파밍","title":"GTA 6 �
       saveOwned(ownedState);
       var row = c.closest ? c.closest(".gta6-shop-weapon") : null;
       if(row){
-        row.style.opacity = c.checked ? "0.55" : "";
+        row.style.opacity = c.checked ? "0.6" : "";
+        row.style.background = c.checked ? "#f0fdf4" : "";
         var name = row.querySelector(".gta6-shop-weapon-name");
         if(name) name.style.textDecoration = c.checked ? "line-through" : "";
+        var badge = row.querySelector(".gta6-shop-owned-badge");
+        if(badge) badge.style.display = c.checked ? "inline-block" : "none";
       }
       updateProgress();
     });
