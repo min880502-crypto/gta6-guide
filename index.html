@@ -227,7 +227,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v40.3 (12/25)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41 (12/25)</span>
               <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -273,7 +273,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-25 23:12 KST</span>
+            <span class="text-slate-400">최종 갱신 2026-12-25 23:24 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -6586,7 +6586,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 <!-- GTA6_SYNC_CODE_START -->
 <script id="gta6SyncCodeModule">
 (function(){
-  var KEYS=["gta6_farming_hub_v1","gta6_mission_progress_v1","gta6_legendary47_v1","gta6_master_guide_v7","gta6_map_extra_done_v1","gta6_map_pins_done_v1","gta6_shop_weapons_owned_v1","gta6_watches_v1","gta6_safecodes_v2","gta6_legendary39_v1","gta6_hidden_cars_v1","gta6_card_sets18_v1","gta6_books_swaps_v1","gta6_100pct_tracker_v1"];
+  var KEYS=["gta6_farming_hub_v1","gta6_mission_progress_v1","gta6_legendary47_v1","gta6_master_guide_v7","gta6_map_extra_done_v1","gta6_map_pins_done_v1","gta6_shop_weapons_owned_v1","gta6_watches_v1","gta6_safecodes_v2","gta6_legendary39_v1","gta6_hidden_cars_v1","gta6_card_sets18_v1","gta6_books_swaps_v1","gta6_100pct_tracker_v1","gta6_flow_essential_v1"];
   function b64e(str){return btoa(unescape(encodeURIComponent(str)));}
   function b64d(str){return decodeURIComponent(escape(atob(str.replace(/\s+/g,''))));}
   function exportCode(){
@@ -13172,5 +13172,370 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   else setTimeout(ensureTab, 250);
 })();
 </script><!-- /gta6CheatsTabBridge -->
+<script id="gta6ChapterFlowModule">
+/* === GTA6_CHAPTER_FLOW_START === */
+/* v41 (2026-12-25): 챕터 동선 뷰.
+   사용자 요청: 내용이 섞여 찾기 어려움 → 챕터 선택 시 그 챕터 내용만
+   미션 진행 순서(동선)대로 + 필수 체크리스트를 맨 위에.
+   데이터는 기존 window.FARMING_ITEMS / window.MISSION_CHAPTERS 재사용,
+   체크 상태는 기존 키(gta6_farming_hub_v1 / gta6_mission_progress_v1)와
+   동기화하고, 카드 없는 필수 항목만 새 키 gta6_flow_essential_v1 사용.
+   필수 항목 문구는 기존 카드 내용에서만 가져왔고 카드로 연결한다. */
+(function(){
+  'use strict';
+  var ESS_KEY = 'gta6_flow_essential_v1';
+  var FARM_KEY = 'gta6_farming_hub_v1';
+  var MISS_KEY = 'gta6_mission_progress_v1';
+
+  /* 챕터별 필수 체크리스트: when=시점, text=할 일, card=근거 파밍 카드 id */
+  var ESSENTIALS = {
+    1: [
+      { when:'관광사기 전', text:'BuckMe 가족 저축(Family Savings)에 $5,000 입금 — 이월 한도. 소지 현금·초과분은 챕터 2로 넘어갈 때 사라지니 나머지는 무기 구매·개조·문신에 소비', card:'f_ch1_money_buckme' },
+      { when:'관광사기 전', text:'별도 수동 저장 슬롯 2개 분리 (Point of No Return 진입 전)', card:'f_ch1_salim_final_check' },
+      { when:'관광사기 전', text:'무기 구매·개조는 챕터 2 락커로 이월됨 — 현금 남기지 말고 총·개조에 쓰기 (루시아 탄약·방탄복 포함)', card:'daily_20261205_early_budget' },
+      { when:'Don Gone 전', text:'도니 차량 파괴 전 트렁크 H&L .38 전설 권총 + 트레일러 욕실 선글라스 회수', card:'f_ch1_gear_donnie' },
+      { when:'관광사기 전', text:'제이슨 집 안팎 기간 한정 서적/잡지 5권 회수', card:'f_ch1_col_books' },
+      { when:'관광사기 전', text:'이웃 셜리 퀘스트 2종 완료', card:'f_ch1_hid_shirley' },
+      { when:'Day Release 후', text:'루시아 퇴근 픽업(Clock Out) 1회 한정 전화 받기', card:'f_ch1_hid_clockout' },
+      { when:'관광사기 전', text:'분실된 마약 찾기(Find the Lost Drugs) 완료', card:'f_ch1_hid_drugs' },
+      { when:'Down to Earth 직후', text:'발코니 명상 트로피 챙기기', card:'f_ch1_col_meditation' },
+      { when:'Swamped 전', text:'게 연구소 마킹 지폐 가방 → 도니 공구 상자로 환전', card:'f_ch1_money_crab' },
+      { when:'루시아 오기 전', text:'제이슨 집 수리 5종 — 놓치면 영구 불가', card:'f_ch1_growth_hot_home_repairs_1213' },
+      { when:'상시', text:'제이슨 개인 차량 과도한 개조 금지 — 챕터 2로 이월 불가', card:'f_ch1_veh_ganado' }
+    ],
+    2: [
+      { when:'진입 직후', text:'첫 1시간 순서: 모텔 Vicki 카드 → Girls\' Trip 후 락커에서 챕터 1 총 회수 → Linda $900 → Moses → Coffee Break', card:'f_ch2_hidden_entry_order_1220' },
+      { when:'쇼핑 전 먼저', text:'Linda 방값 $900 현금 정산 — 장보기 먼저 하면 $1,080부터, 방치하면 더 오름. Lucia 목걸이 회수', card:'f_ch2_hidden_starlet_sweep_1221' },
+      { when:'Checking Out 전', text:'Starlet Motel 카드 3장(Victor·Bryson·Vicki) + 잡지 2권 — 챕터 종료 시 모텔 소멸', card:'f_ch2_hidden_starlet_sweep_1221' },
+      { when:'Girls\' Trip 직후 같은 날', text:'Vicki Delights 댄스 장면 — Afternoon Delight 시작 시 소멸', card:'f_ch2_hidden_timed_missables_1220' },
+      { when:'Slam Dunk 전', text:'Ambulance Chaser 완료 — Slam Dunk 시작하면 소멸', card:'f_ch2_hidden_timed_missables_1220' },
+      { when:'Girls\' Trip 후', text:'무장강도 샵(Stick Ups) 해금 — 지도 Robberies > Stick Ups, 복면→계산대→CCTV 삭제→이탈', card:'f_ch2_money_stickups_shops_1225' },
+      { when:'Moses 미션', text:'첫 차량 등록은 무료 — 아껴서 원하는 무추적 차량에 사용', card:'f_ch2_veh_moses' },
+      { when:'Coffee Break 후', text:'불탄 제이슨 집터 마룻바닥 비상금 $5,000 회수 (챕터 1 이월 $5,000과 합쳐 $10,000+)', card:'f_ch2_money_floor' },
+      { when:'실종자 사건 전', text:'Missing Persons 진행 전 별도 수동 저장 — 소프트락 버그 주의', card:'f_ch2_hid_bug' },
+      { when:'Checking Out 전', text:'BuckMe 당좌 $15,000 확보 + 별도 수동 저장 분리 (Point of No Return, 모텔 재입장 불가)', card:'f_ch2_checkpoints_master' }
+    ],
+    3: [
+      { when:'The Missing Link 중', text:'몬티의 금색 1922 권총 회수 (사진방 바닥)', card:'f_ch3_gear_monty' },
+      { when:'Safe Word 중', text:'연습 금고 포기하지 말고 끝까지 열기 — Gil Kalinga .50 + 현금', card:'f_ch3_hid_missable4_1212' },
+      { when:'챕터 4 전', text:'한정 보상 4종: Yago Elegy · Halifax Hustler · 몬티 1922 · Gil Kalinga .50', card:'f_ch3_hid_missable4_1212' },
+      { when:'Boobie Time 후', text:'스냅 건(Snap Gun) 수령 — 잠긴 문 은신 개방, 보석상 강도 루트', card:'f_ch3_gear_snapgun' },
+      { when:'The Cartel Heist 전', text:'방탄복·탄약 보급 + 수동 저장', card:'f_ch3_money_heist' }
+    ],
+    4: [
+      { when:'Ocean Beach 직후', text:'Pool Day 기간 한정 선택 미션 확인', card:'f_ch4_hid_poolday' },
+      { when:'공항 강도 전', text:'Ajax Gym Three Plate Club — 공항 강도 시작하면 접근 상실 보고', card:'f_ch4_hidden_ajax_threeplate_1218' },
+      { when:'시간제한', text:'Shayna 픽업 (Lucia 전용) — 만료 시 영구 소실', card:'f_ch4_hidden_hot_shayna_1219' },
+      { when:'챕터 종료 전', text:'Dragon Gate Furia — Y Hotel 발렛 랜덤 이벤트, 챕터 끝나면 소멸 보고', card:'f_ch4_vehicle_dragon_gate_furia_1223' },
+      { when:'VCIA 후 주의', text:'Sunset 쪽지(Y 호텔 데스크) 집기 전 별도 수동 저장 — 경고 없이 자유탐색 잠금 보고', card:'f_ch4_money_vcia' },
+      { when:'Starting From Zero 전', text:'별도 슬롯 수동 저장 + 탄약·방탄복·현금 준비 (최종 챕터 Point of No Return)', card:'f_ch4_money_vcia' }
+    ],
+    5: [
+      { when:'Honest Abe 전', text:'가족 저축(Family Savings) $2,000,000 입금 + Abe 수수료 $150,000은 당좌 별도 = 합계 $2,150,000 준비', card:'f_ch5_money_ending' },
+      { when:'Honest Abe 전', text:'최고 엔딩 3조건 점검: 가족 저축 $2M · 루시아 관계도 MAX · 프로페셔널 범죄 프로필', card:'f_ch5_growth_best_ending' },
+      { when:'분기 전', text:'Honest Abe 후 별도 슬롯 저장, Protective Custody 수락 전 저장 (더 파밍하려면 Postpone)', card:'f_ch5_hid_vc_custody' }
+    ]
+  };
+
+  var CAT_ORDER = [
+    ['missable','⚠️ 미스어블 — 놓치면 사라짐'],
+    ['money','💰 자금 파밍'],
+    ['gear','🔫 장비·무기'],
+    ['safe','🔐 금고·코드'],
+    ['growth','📈 영구 성장'],
+    ['vehicle','🚗 차량·거점'],
+    ['collect','📦 수집품'],
+    ['collectible','📦 수집품'],
+    ['hidden','🕵️ 히든·이스터에그'],
+    ['base','🏠 거점·기타']
+  ];
+  var CAT_LABEL = {};
+  CAT_ORDER.forEach(function(p){ CAT_LABEL[p[0]] = p[1]; });
+
+  var state = { ch: null, q: '', todoOnly: false };
+
+  function load(key){ try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch(e){ return {}; } }
+  function save(key, obj){ try { localStorage.setItem(key, JSON.stringify(obj)); } catch(e){} }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function farming(){ return window.FARMING_ITEMS || []; }
+  function chapters(){ return (window.MISSION_CHAPTERS || []).filter(function(c){ return c.chapterNum >= 1 && c.chapterNum <= 5; }); }
+  function missionsOf(ch){
+    var c = chapters().filter(function(x){ return x.chapterNum === ch; })[0];
+    if (!c) return [];
+    return (c.missions || []).filter(function(m){ return !(m.num != null && m.num >= 900); })
+      .slice().sort(function(a,b){ return (a.num||0) - (b.num||0); });
+  }
+  function currentChapter(){
+    var prog = load(MISS_KEY), cur = 0;
+    chapters().forEach(function(c){
+      missionsOf(c.chapterNum).forEach(function(m){ if (prog[m.id]) cur = Math.max(cur, c.chapterNum); });
+    });
+    return cur || 2; /* 체크 기록이 없으면 사용자 현재 구간인 챕터 2부터 */
+  }
+  function nextMission(ch){
+    var prog = load(MISS_KEY);
+    var list = missionsOf(ch);
+    for (var i = 0; i < list.length; i++) if (!prog[list[i].id]) return list[i];
+    return null;
+  }
+
+  function openCard(id){
+    var host = document.getElementById('view-flow');
+    if (host) host.classList.add('hidden');
+    var target = '#card=' + encodeURIComponent(id);
+    if (window.location.hash === target) {
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    } else {
+      window.location.hash = target;
+    }
+  }
+
+  function badge(text, bg, fg){
+    return '<span style="padding:1px 6px;border-radius:6px;background:' + bg + ';color:' + fg + ';font-size:10px;font-weight:800;white-space:nowrap;">' + esc(text) + '</span>';
+  }
+
+  function render(){
+    var host = document.getElementById('view-flow');
+    if (!host) return;
+    if (!state.ch) state.ch = currentChapter();
+    var ch = state.ch;
+    var fProg = load(FARM_KEY), mProg = load(MISS_KEY), eProg = load(ESS_KEY);
+    var items = farming().filter(function(it){ return Number(it.ch) === ch; });
+    var miss = items.filter(function(it){ return it.missable; });
+    var missDone = miss.filter(function(it){ return fProg[it.id]; }).length;
+    var done = items.filter(function(it){ return fProg[it.id]; }).length;
+    var ess = ESSENTIALS[ch] || [];
+    var essDone = ess.filter(function(e, i){ return eProg[ch + ':' + i] || (e.card && fProg[e.card]); }).length;
+    var missions = missionsOf(ch);
+    var mDone = missions.filter(function(m){ return mProg[m.id]; }).length;
+    var next = nextMission(ch);
+    var q = state.q.trim().toLowerCase();
+
+    var chBtns = [1,2,3,4,5].map(function(n){
+      var cnt = farming().filter(function(it){ return Number(it.ch) === n; }).length;
+      var on = n === ch;
+      return '<button type="button" data-flow-ch="' + n + '" style="flex:1;min-height:44px;padding:8px 2px;border-radius:12px;border:1.5px solid ' + (on ? '#0b5e57' : '#a98f6d') + ';background:' + (on ? 'linear-gradient(135deg,#0b5e57,#083f3a)' : '#ffffff') + ';color:' + (on ? '#ffffff' : '#172033') + ';font-size:13px;font-weight:900;cursor:pointer;word-break:keep-all;">챕터 ' + n + '<br><span style="font-size:10px;font-weight:700;opacity:.85;">카드 ' + cnt + '개</span></button>';
+    }).join('');
+
+    var essHtml = ess.map(function(e, i){
+      var checked = !!(eProg[ch + ':' + i] || (e.card && fProg[e.card]));
+      return '<div style="display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:12px;border:1px solid ' + (checked ? '#a7f3d0' : '#fcd34d') + ';background:' + (checked ? '#ecfdf5' : '#fffbeb') + ';">'
+        + '<input type="checkbox" data-flow-ess="' + i + '" ' + (checked ? 'checked' : '') + ' style="margin-top:2px;width:20px;height:20px;accent-color:#059669;flex:0 0 auto;">'
+        + '<div style="flex:1;min-width:0;">'
+        + '<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">' + badge('⏰ ' + e.when, '#fef3c7', '#92400e') + '</div>'
+        + '<div style="margin-top:3px;font-size:13.5px;font-weight:700;line-height:1.5;color:#172033;word-break:keep-all;' + (checked ? 'text-decoration:line-through;opacity:.65;' : '') + '">' + esc(e.text) + '</div>'
+        + (e.card ? '<button type="button" data-flow-card="' + esc(e.card) + '" style="margin-top:5px;padding:4px 9px;border-radius:8px;border:1px solid #0f766e;background:#ccfbf1;color:#134e4a;font-size:11px;font-weight:800;cursor:pointer;">상세 카드 보기 →</button>' : '')
+        + '</div></div>';
+    }).join('');
+
+    /* 미션 동선: 미션 순서 + 그 미션 이름이 언급된 미스어블 카드 연결 */
+    var missionHtml = missions.map(function(m){
+      var checked = !!mProg[m.id];
+      var isNext = next && next.id === m.id;
+      var keys = [m.enTitle, m.title].filter(Boolean).map(function(s){ return String(s).toLowerCase(); });
+      var linked = miss.filter(function(it){
+        var hay = (it.title + ' ' + (it.steps || []).join(' ') + ' ' + (it.tip || '')).toLowerCase();
+        return keys.some(function(k){ return k.length >= 4 && hay.indexOf(k) !== -1; });
+      });
+      return '<div style="display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:12px;border:1.5px solid ' + (isNext ? '#0891b2' : '#e2e8f0') + ';background:' + (isNext ? '#ecfeff' : '#ffffff') + ';">'
+        + '<input type="checkbox" data-flow-mission="' + esc(m.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:2px;width:20px;height:20px;accent-color:#0891b2;flex:0 0 auto;">'
+        + '<div style="flex:1;min-width:0;">'
+        + '<div style="font-size:13.5px;font-weight:800;color:#172033;word-break:keep-all;' + (checked ? 'text-decoration:line-through;opacity:.6;' : '') + '">'
+        + '<span style="color:#0891b2;">#' + esc(m.num) + '</span> ' + esc(m.title)
+        + (isNext ? ' ' + badge('▶ 다음 미션', '#a5f3fc', '#164e63') : '')
+        + (m.missable ? ' ' + badge('⚠️ 미스어블', '#fef3c7', '#92400e') : '')
+        + (m.saveWarn ? ' ' + badge('💾 저장 먼저', '#ffe4e6', '#881337') : '')
+        + '</div>'
+        + (linked.length ? '<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:4px;">' + linked.map(function(it){
+            return '<button type="button" data-flow-card="' + esc(it.id) + '" style="padding:4px 8px;border-radius:8px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:11px;font-weight:700;cursor:pointer;text-align:left;word-break:keep-all;">⚠️ ' + esc(it.title) + '</button>';
+          }).join('') + '</div>' : '')
+        + '</div></div>';
+    }).join('');
+
+    /* 카테고리별 압축 목록 (미스어블 먼저) */
+    function rowHtml(it){
+      var checked = !!fProg[it.id];
+      return '<div style="display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:11px;border:1px solid #e2e8f0;background:' + (checked ? '#f0fdf4' : '#ffffff') + ';">'
+        + '<input type="checkbox" data-flow-fcheck="' + esc(it.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:2px;width:18px;height:18px;accent-color:#059669;flex:0 0 auto;">'
+        + '<button type="button" data-flow-card="' + esc(it.id) + '" style="flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;">'
+        + '<span style="display:block;font-size:13px;font-weight:700;line-height:1.45;color:#172033;word-break:keep-all;' + (checked ? 'text-decoration:line-through;opacity:.6;' : '') + '">' + esc(it.title) + '</span>'
+        + '<span style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">'
+        + (it.missable ? badge('⚠️ 미스어블', '#fef3c7', '#92400e') : '')
+        + (it.saveWarn ? badge('💾 저장', '#ffe4e6', '#881337') : '')
+        + (it.reward ? badge(it.reward, '#d1fae5', '#065f46') : '')
+        + (it.region ? badge('📍 ' + it.region, '#e0f2fe', '#075985') : '')
+        + '</span></button></div>';
+    }
+    function matchQ(it){
+      if (state.todoOnly && fProg[it.id]) return false;
+      if (!q) return true;
+      var hay = [it.title, it.region, it.code, it.reward, it.tip, (it.steps || []).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+    var seenCat = {}, groupsHtml = '';
+    CAT_ORDER.forEach(function(pair){
+      var cat = pair[0];
+      if (seenCat[cat]) return; seenCat[cat] = 1;
+      var list;
+      if (cat === 'missable') list = miss.filter(matchQ);
+      else if (cat === 'collectible') list = items.filter(function(it){ return (it.cat === 'collect' || it.cat === 'collectible') && !it.missable && matchQ(it); });
+      else if (cat === 'collect') return; /* collectible 그룹으로 합침 */
+      else list = items.filter(function(it){ return it.cat === cat && !it.missable && matchQ(it); });
+      if (!list.length) return;
+      var gDone = list.filter(function(it){ return fProg[it.id]; }).length;
+      var open = (cat === 'missable' || q) ? ' open' : '';
+      groupsHtml += '<details' + open + ' style="border:1px solid #d8c9ae;border-radius:14px;background:#fffdf8;padding:10px 12px;">'
+        + '<summary style="font-size:14px;font-weight:900;color:#172033;cursor:pointer;word-break:keep-all;">' + esc(pair[1]) + ' <span style="font-size:11px;color:#5b6b82;font-weight:700;">' + gDone + '/' + list.length + ' 완료</span></summary>'
+        + '<div style="display:grid;gap:6px;margin-top:9px;">' + list.map(rowHtml).join('') + '</div></details>';
+    });
+    /* 분류에 없는 카테고리도 빠뜨리지 않기 */
+    var rest = items.filter(function(it){ return !it.missable && !CAT_LABEL[it.cat] && matchQ(it); });
+    if (rest.length) {
+      groupsHtml += '<details style="border:1px solid #d8c9ae;border-radius:14px;background:#fffdf8;padding:10px 12px;">'
+        + '<summary style="font-size:14px;font-weight:900;color:#172033;cursor:pointer;">기타 <span style="font-size:11px;color:#5b6b82;font-weight:700;">' + rest.length + '개</span></summary>'
+        + '<div style="display:grid;gap:6px;margin-top:9px;">' + rest.map(rowHtml).join('') + '</div></details>';
+    }
+
+    host.innerHTML =
+      '<section style="border:2px solid #0b5e57;border-radius:18px;background:#ffffff;padding:14px;box-shadow:0 10px 28px rgba(60,42,20,.12);">'
+      + '<h2 style="margin:0;font-size:19px;font-weight:900;color:#172033;word-break:keep-all;">🧭 챕터 동선 · 필수 체크리스트</h2>'
+      + '<p style="margin:5px 0 0;font-size:12.5px;line-height:1.55;color:#3f4c63;word-break:keep-all;">챕터를 고르면 그 챕터 내용만 순서대로 보여줍니다. 위에서부터 <b>필수 체크 → 미션 동선 → 종류별 목록</b> 순서로 따라가면 됩니다. 항목을 누르면 상세 카드가 열립니다.</p>'
+      + '<div style="display:flex;gap:6px;margin-top:12px;">' + chBtns + '</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;">'
+      + badge('📌 필수 ' + essDone + '/' + ess.length, '#fef3c7', '#92400e')
+      + badge('🎬 미션 ' + mDone + '/' + missions.length, '#cffafe', '#164e63')
+      + badge('⚠️ 미스어블 ' + missDone + '/' + miss.length, '#ffe4e6', '#881337')
+      + badge('🎒 카드 ' + done + '/' + items.length, '#d1fae5', '#065f46')
+      + (next ? badge('▶ 다음: #' + next.num + ' ' + next.title, '#a5f3fc', '#164e63') : badge('✅ 이 챕터 미션 전부 체크됨', '#d1fae5', '#065f46'))
+      + '</div>'
+      + '<h3 style="margin:16px 0 8px;font-size:16px;font-weight:900;color:#92400e;word-break:keep-all;">📌 필수 체크리스트 — 챕터 ' + ch + '에서 꼭 챙길 것</h3>'
+      + '<div style="display:grid;gap:7px;">' + essHtml + '</div>'
+      + '<h3 style="margin:18px 0 8px;font-size:16px;font-weight:900;color:#164e63;word-break:keep-all;">🎬 미션 동선 — 진행 순서대로</h3>'
+      + '<p style="margin:0 0 8px;font-size:12px;color:#5b6b82;word-break:keep-all;">미션 아래 주황 버튼은 그 구간에 걸린 미스어블 카드입니다. 체크하면 미션 탭과 같이 반영됩니다.</p>'
+      + '<div style="display:grid;gap:6px;">' + missionHtml + '</div>'
+      + '<h3 style="margin:18px 0 8px;font-size:16px;font-weight:900;color:#065f46;word-break:keep-all;">🎒 챕터 ' + ch + ' 카드 종류별 — 미스어블 먼저</h3>'
+      + '<div style="display:flex;gap:6px;margin-bottom:9px;">'
+      + '<input id="flowSearchInput" type="search" value="' + esc(state.q) + '" placeholder="이 챕터 안에서 검색 (예: 금고, $5,000, Moses)" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid #a98f6d;background:#ffffff;color:#172033;font-size:13px;">'
+      + '<button type="button" data-flow-todo style="padding:0 12px;border-radius:12px;border:1.5px solid ' + (state.todoOnly ? '#059669' : '#a98f6d') + ';background:' + (state.todoOnly ? '#bbf7d0' : '#ffffff') + ';color:#172033;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">⬜ 미완료만</button>'
+      + '</div>'
+      + '<div style="display:grid;gap:8px;">' + (groupsHtml || '<p style="font-size:13px;color:#5b6b82;">검색 결과가 없습니다.</p>') + '</div>'
+      + '</section>';
+
+    var inp = document.getElementById('flowSearchInput');
+    if (inp) inp.addEventListener('input', function(){
+      state.q = this.value;
+      var pos = this.selectionStart;
+      render();
+      var again = document.getElementById('flowSearchInput');
+      if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch(e){} }
+    });
+  }
+
+  function openFlow(){
+    var host = document.getElementById('view-flow');
+    if (!host) return;
+    document.querySelectorAll('[id^="view-"]').forEach(function(el){ el.classList.add('hidden'); });
+    ['farmingHubPanel','missionGuidePanel','missionChapterTipView','missionSubTreeBar'].forEach(function(id){
+      var el = document.getElementById(id); if (el) el.style.display = 'none';
+    });
+    host.style.display = '';
+    host.classList.remove('hidden');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function build(){
+    if (document.getElementById('gta6FlowTabBtn')) return;
+    var nav = document.getElementById('mainTabs');
+    var main = document.querySelector('main');
+    if (!nav || !main) return;
+    var host = document.createElement('div');
+    host.id = 'view-flow';
+    host.className = 'hidden space-y-5';
+    main.appendChild(host);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'gta6FlowTabBtn';
+    btn.setAttribute('data-tab', 'flow');
+    btn.className = 'tab-btn rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap';
+    btn.textContent = '🧭 동선';
+    btn.setAttribute('aria-label', '챕터 동선·필수 체크리스트');
+    btn.style.cssText = 'border-radius:12px;border:1.5px solid #b45309 !important;background:#fde68a !important;color:#78350f !important;font-weight:900 !important;';
+    var missionBtn = document.getElementById('missionTabBtn');
+    if (missionBtn && missionBtn.parentNode === nav) nav.insertBefore(btn, missionBtn.nextSibling);
+    else nav.insertBefore(btn, nav.children[1] || null);
+    btn.addEventListener('click', function(){
+      if (btn.scrollIntoView) btn.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+      openFlow();
+      setTimeout(openFlow, 160); /* 다른 탭 전환 핸들러가 늦게 덮는 경우 대비 */
+    });
+
+    /* 홈 바로가기 */
+    var home = document.getElementById('view-home');
+    if (home && !document.getElementById('gta6FlowHomeBtn')) {
+      var jump = document.createElement('button');
+      jump.type = 'button';
+      jump.id = 'gta6FlowHomeBtn';
+      jump.textContent = '🧭 챕터 동선 · 필수 체크리스트 보기 — 지금 챕터에서 챙길 것 순서대로';
+      jump.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-height:52px;padding:14px 16px;margin:0 0 4px;border:2px solid #b45309;border-radius:16px;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#451a03;font-size:15px;font-weight:900;cursor:pointer;text-align:center;box-shadow:0 6px 18px rgba(245,158,11,.35);word-break:keep-all;';
+      jump.addEventListener('click', function(){ btn.click(); });
+      home.insertBefore(jump, home.firstChild);
+    }
+
+    /* 다른 탭을 누르면 동선 뷰 닫기 */
+    document.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!b || b.id === 'gta6FlowTabBtn' || b.id === 'gta6FlowHomeBtn') return;
+      if (b.closest('#mainTabs') || b.id === 'goHomeBtn') {
+        var h = document.getElementById('view-flow');
+        if (h) h.classList.add('hidden');
+      }
+    }, true);
+
+    /* 동선 뷰 내부 조작 */
+    host.addEventListener('click', function(e){
+      var t = e.target;
+      var chBtn = t.closest('[data-flow-ch]');
+      if (chBtn) { state.ch = Number(chBtn.getAttribute('data-flow-ch')); state.q = ''; render(); return; }
+      if (t.closest('[data-flow-todo]')) { state.todoOnly = !state.todoOnly; render(); return; }
+      var cardBtn = t.closest('[data-flow-card]');
+      if (cardBtn) { openCard(cardBtn.getAttribute('data-flow-card')); return; }
+    });
+    host.addEventListener('change', function(e){
+      var t = e.target;
+      if (t.matches('[data-flow-ess]')) {
+        var i = Number(t.getAttribute('data-flow-ess'));
+        var eProg = load(ESS_KEY);
+        eProg[state.ch + ':' + i] = !!t.checked;
+        save(ESS_KEY, eProg);
+        var ess = (ESSENTIALS[state.ch] || [])[i];
+        if (ess && ess.card) {
+          var fProg = load(FARM_KEY);
+          fProg[ess.card] = !!t.checked;
+          save(FARM_KEY, fProg);
+        }
+        render();
+      } else if (t.matches('[data-flow-mission]')) {
+        var mProg = load(MISS_KEY);
+        mProg[t.getAttribute('data-flow-mission')] = !!t.checked;
+        save(MISS_KEY, mProg);
+        render();
+      } else if (t.matches('[data-flow-fcheck]')) {
+        var fProg2 = load(FARM_KEY);
+        fProg2[t.getAttribute('data-flow-fcheck')] = !!t.checked;
+        save(FARM_KEY, fProg2);
+        render();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(build, 350); });
+  else setTimeout(build, 350);
+  setTimeout(build, 1200); /* 파밍·미션 탭이 늦게 붙는 경우 순서 보정 */
+})();
+/* === GTA6_CHAPTER_FLOW_END === */
+</script>
+
 </body>
 </html>
