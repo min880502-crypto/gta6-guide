@@ -163,6 +163,27 @@
     padding:.55rem .28rem !important; white-space:nowrap !important; word-break:keep-all;
     flex:0 0 auto; letter-spacing:-.02em; }
 </style>
+
+<style id="gta6TabFixV411">
+/* v41.1 탭 모양 통일 + 줄바꿈 정리 (2026-12-25 사용자 스크린샷 피드백) */
+body,p,li,td,th,span,div,button,a,label{ word-break:keep-all; overflow-wrap:break-word; }
+h1,h2,h3,h4{ word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; }
+p,li{ text-wrap:pretty; }
+#mainTabs{ display:flex !important; flex-wrap:nowrap !important; gap:3px !important;
+  overflow-x:hidden !important; padding-bottom:2px !important; }
+#mainTabs .tab-btn,#mainTabs button{
+  flex:1 1 auto !important; min-width:0 !important; height:38px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  border-radius:12px !important; border-width:1.5px !important; border-style:solid !important;
+  padding:0 .18rem !important; margin:0 !important; box-sizing:border-box !important;
+  font-size:clamp(10.5px,2.9vw,12px) !important; line-height:1.15 !important;
+  white-space:nowrap !important; word-break:keep-all !important; letter-spacing:-.03em !important;
+  text-align:center !important; }
+#headerActionRow button{ border-radius:12px !important; height:38px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  white-space:nowrap !important; word-break:keep-all !important; box-sizing:border-box !important; }
+button{ text-wrap:balance; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-pink-500/30 selection:text-pink-100">
 
@@ -227,8 +248,8 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41 (12/25)</span>
-              <span class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">PS5 SLIM · CH.1</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.1 (12/25)</span>
+              <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
           </div>
@@ -273,7 +294,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-25 23:24 KST</span>
+            <span class="text-slate-400">최종 갱신 2026-12-25 23:45 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -6047,6 +6068,9 @@
       if (!progress[missions[i].id]) { next = missions[i]; break; }
     }
     var chLabel = last.chapterNum ? ('챕터 ' + last.chapterNum) : '진행 중';
+    var badge = document.getElementById('gta6ChapterBadge');
+    if (badge) { var bch = (next && next.chapterNum) ? next.chapterNum : last.chapterNum;
+      badge.textContent = 'PS5 SLIM' + (bch ? ' · CH.' + bch : ''); }
     var html = '현재 위치: <strong class="text-white">' + esc(chLabel) + ' · 마지막 완료 「' + esc(last.title) + '」</strong>';
     if (next) {
       var nextCh = next.chapterNum && next.chapterNum !== last.chapterNum ? ('챕터 ' + next.chapterNum + ' ') : '';
