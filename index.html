@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.6 (12/26)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.7 (12/26)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-26 14:26 KST</span>
+            <span class="text-slate-400">최종 갱신 2026-12-26 14:35 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -7060,6 +7060,101 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 })();
 </script>
 <!-- GTA6_SHOP_WEAPONS_END -->
+<!-- GTA6_WEAPON_GUIDE_START -->
+<script id="gta6WeaponGuideModule">
+(function(){
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  var CRITERIA = [
+    ["✅ 줍기 (공짜 유니크)","데미지는 베이스 총과 같지만 돈이 안 듦. 초반 화력·전용 부착물(Black Eagle TMR 소음기+20발, Gun Nut SMS 01 3인칭 조준)은 개조로 못 만듦"],
+    ["🛒 사기 (하위호환 없는 6정만)","Hostile Super400 · San4San KZ-59 · Throttler Verro · Gil's Kalinga .50 · The Silver 1922 · Woodhatch Longshot — 베이스보다 나쁘지 않으면서 정확도/사거리↑"],
+    ["⏭️ 건너뛰기 (수집용)","상점 유니크는 베이스의 2.1배 가격인데 개조 불가. Bruiser Super400($5,930)·Sand Storm ES9 등은 수치 차이 없이 비싸기만 함 — 수집용으로만"],
+    ["🔧 주력은 개조 일반판","유니크는 소음기·탄창·스코프를 못 바꿈. 같은 돈이면 일반 총+개조가 실전 우위. 구매 총은 양 캐릭터 공유, 개조는 캐릭터별 별도 구매"]
+  ];
+  var CHAPTERS = [
+    {ch:"챕터 1", note:"Gear Up 반값 + Buck Me 계좌 이후", rows:[
+      ["보조1","Girardi ES9 · 개조","$700 · 보조 무기 > Pistols","30발 탄창 $130 + 마이크로 도트 $130~165 + Deever 소음기 $765","명중 5.2 권총 최고, 은신·연사 겸용"],
+      ["보조2","Swamp Bait Akulus (유니크)","공짜 · Pelican Valley 사냥꾼 오두막","개조 불가","데미지 7.0 초반 최강 한 방"],
+      ["장총1","Moreland 850 · 개조","Gear Up $350 (이후 $700) · 장총 > Shotguns","8발 튜브 $110 + Modified Choke $160 + 마이크로 도트 $155","실내전 가성비 1위"],
+      ["장총2","Duke 556 · 개조","$1,450 · 장총 > Assault Rifles (계좌 필요)","40발 탄창 $235 + 포어그립 $100 + 도트 + Aftermath 소음기 $900","전 구간 주력, 개조 폭 가장 넓음"]]},
+    {ch:"챕터 2", note:"상점 신규 해금 거의 없음 — 총 사지 말고 탄약·방탄복($250)에 돈 쓰기", rows:[
+      ["보조1","Girardi ES9 소음기형 · 개조","챕터 1 유지 (루시아 개조 재구매)","챕터 1 레시피 유지","검증된 조합"],
+      ["보조2","Swamp Bait Akulus (유니크)","유지","개조 불가","챕터 2에 더 센 보조 없음"],
+      ["장총1","Duke 556 · 개조","유지","40발+그립+도트+소음기 완성","돈 쓸 이유 없음"],
+      ["장총2","Gutterball Moreland 850 (유니크)","공짜 · Port Gellhorn Kingpin Bowling","개조 불가 (8발 내장)","명중 5.7 산탄총 최고, 일반 Moreland 대체"],
+      ["스왑","Killtelligence SM-69 / Scrapper VF5C","Bret 사냥 보상 / La Cascara Motel 공짜","개조 불가","저격·소음 SMG는 트렁크 대기"]]},
+    {ch:"챕터 3", note:"Welcome to Vice City 이후 대량 해금", rows:[
+      ["보조1","Gil's Kalinga .50 (유니크)","공짜 · Safe Word 연습 금고 (Cartel Heist 전, 미스어블)","개조 불가","데미지 7.0 권총 1위, 상점판 $3,100 살 이유 없음"],
+      ["보조2","Girardi ES9 소음기형 · 개조","유지","30발+도트+소음기","Kalinga 7발 재장전 공백 메움"],
+      ["장총1","Duke 556 개조 완성형","유지 (VF-G1 $3,700은 체감 미미)","40발+그립+도트+소음기","Cold War 556(공짜, Russo 벙커)은 장거리 스왑"],
+      ["장총2","Fairview FF-SR · 개조","$2,950 · 장총 > Sniper Rifles (Expanded, 구매 9정)","소음기+확장 탄창 (가격 미검증)","데미지 8.0·10발 저격 가성비 1위"],
+      ["스왑","Black Eagle M306 TMR (유니크)","공짜 · Balsero Black Eagle 창고","소음기+20발 내장","전술소총 사실상 정답"]]},
+    {ch:"챕터 4", note:"전용 상점 해금 없음 — 챕터 3 총 + 미스어블 챙기기", rows:[
+      ["보조1","Gil's Kalinga .50 (유니크)","유지","개조 불가","여전히 보조 최강"],
+      ["보조2","Girardi ES9 소음기형 · 개조","유지","유지","은신·탄막 담당"],
+      ["장총1","AdB FRA · 개조","$2,900 · 장총 > Assault Rifles","확장 탄창 필수 + 포어그립 + 도트 + 소음기","데미지 5.8 장갑 적·차량 대응 (20발이라 탄창 필수)"],
+      ["장총2","Kozlov KVGA-12 · 개조","$3,650 · 장총 > Shotguns (챕터 3+구매 9정)","확장 탄창 + 도트 (가격 미검증)","풀오토 산탄총, 실내 정리 속도 1위"],
+      ["미스어블","DWNPLY's K17 / Francisco's LMG 6","Headliners 뒷방 / VCIA Takedown","개조 불가","LMG 100발 지속사격 피날레용"]]},
+    {ch:"챕터 5", note:"피날레 — 재장전 공백이 치명적이라 개조 일반판 우위", rows:[
+      ["보조1","Gil's Kalinga .50 (유니크)","유지","개조 불가","근접 한 방"],
+      ["보조2","Girardi ES9 소음기형 · 개조","유지","유지","검증된 조합"],
+      ["장총1","AdB FRA / Vom Feuer VF-G1 · 개조","유지","확장 탄창 필수","지속사격 우선"],
+      ["장총2","Kozlov KVGA-12 · 개조","유지 · 차량전이면 FF-50($3,975)/런처 스왑","확장 탄창+도트","FF-50 데미지 8.5 저격 최고, 런처는 트렁크 대기"]]}
+  ];
+  var SETS = [
+    ["🤫 은신 세트","ES9 소음기형(개조) + Assassin Nipper/Scrapper VF5C","Black Eagle M306 TMR + Duke 556 소음기형","갱 거점·강도 잠입. 소음기는 필드에서 탈착 가능하니 평소엔 떼고 다녀도 됨"],
+    ["🔥 정면 전투 세트","Gil's Kalinga .50 + ES9 30발(개조)","Duke 556/FRA 40발(개조) + KVGA-12(개조)","미션 총격전. 확장 탄창이 핵심, 소음기 대신 머즐브레이크도 가능"],
+    ["🎯 장거리 세트","Kalinga .50 + ES9(개조)","FF-SR/FF-50 소음기(개조) + Cold War 556","저격·차량 저지. 장총 2정째는 손에 들고 다녀 경찰 반응 — 임무 직전 트렁크에서 꺼내기"],
+    ["💰 무장강도·돈벌이 세트","ES9 소음기형(개조) + Kalinga .50","Moreland/Gutterball + Duke 556(개조)","Stick Ups·보석상. 복면+소음기, sticky bomb 폭발물 칸, 탄약 팩 트렁크 상비"],
+    ["🚗 차량전 세트","Type 9/W-10 소형 SMG(보조 칸) + Kalinga .50","Boomer/H-AT 런처 + FRA(개조)","추격·장갑차. 런처는 평소 트렁크 대기, 필요할 때만 교체"]
+  ];
+  function rowHtml(r){
+    return "<div style=\"padding:8px 10px;border:1px solid #e7ddc8;border-radius:10px;background:#fffdf7;margin:6px 0;word-break:keep-all;\">"
+      + "<div style=\"font-weight:900;font-size:14px;\"><span style=\"color:#b45309;\">"+esc(r[0])+"</span> "+esc(r[1])+"</div>"
+      + "<div style=\"font-size:12.5px;color:#475569;\">📍 "+esc(r[2])+"</div>"
+      + "<div style=\"font-size:12.5px;\">🔧 "+esc(r[3])+"</div>"
+      + "<div style=\"font-size:12.5px;color:#0f766e;\">💡 "+esc(r[4])+"</div></div>";
+  }
+  function build(){
+    if(document.getElementById("gta6WeaponGuide")) return;
+    var host = document.getElementById("view-weapontier");
+    if(!host) return;
+    var box = document.createElement("div");
+    box.id = "gta6WeaponGuide";
+    box.style.cssText = "margin:14px 0;padding:14px;border:1.5px solid #f59e0b;border-radius:14px;background:#fffbeb;word-break:keep-all;";
+    var html = "<h3 style=\"margin:0 0 6px;font-size:17px;font-weight:900;\">🧭 레전더리 vs 개조 — 뭘 사고 뭘 주울까</h3>"
+      + "<p style=\"margin:0 0 8px;font-size:13px;color:#475569;\">레전더리(유니크 변형)는 베이스 총과 <b>데미지 동일</b>(82정·121정 비교), <b>개조 불가</b>, 상점 유니크는 베이스 <b>2.1배 가격</b>. 소지는 보조 2 + 장총 2 (+근접·폭발물·장비 각 1). 장총 2정째는 손에 들고 다녀 평소엔 보조 2 + 장총 1이 편함.</p>";
+    CRITERIA.forEach(function(c){
+      html += "<div style=\"padding:8px 10px;border:1px solid #fde68a;border-radius:10px;background:#fff;margin:6px 0;\"><div style=\"font-weight:900;font-size:14px;\">"+esc(c[0])+"</div><div style=\"font-size:12.5px;color:#334155;\">"+esc(c[1])+"</div></div>";
+    });
+    html += "<h3 style=\"margin:16px 0 6px;font-size:17px;font-weight:900;\">🎒 챕터별 베스트 구성 (보조 2 + 장총 2)</h3>"
+      + "<p style=\"margin:0 0 8px;font-size:13px;color:#475569;\">개조 우선순위: ① 확장 탄창(페널티 없음) ② 마이크로 도트/레드닷(1인칭 조준 해금) ③ 소음기($720~1,125, 필드 탈착 가능) ④ 포어그립. 개조는 구매한 일반 총만, Ammu-Nation Modify &gt; Attachments.</p>";
+    CHAPTERS.forEach(function(c){
+      html += "<div style=\"margin:12px 0 4px;font-weight:900;font-size:15px;\">"+esc(c.ch)+" <span style=\"font-size:12px;color:#92400e;font-weight:700;\">"+esc(c.note)+"</span></div>";
+      c.rows.forEach(function(r){ html += rowHtml(r); });
+    });
+    html += "<h3 style=\"margin:16px 0 6px;font-size:17px;font-weight:900;\">🚙 트렁크 로테이션 세트 — 돌려쓰기</h3>"
+      + "<p style=\"margin:0 0 8px;font-size:13px;color:#475569;\">맞아, 트렁크에 넣어두고 상황 따라 교체하는 게 정석이야. <b>조작법:</b> 개인 차량 뒤에서 △ 트렁크 열기 → L1 길게 로드아웃 → 슬롯 선택 후 방향키 ←/→(또는 L2/R2)로 총 교체, □로 장총 수납, ✕ 탄약 팩 / ○ 폭발물 팩 보충. 소유·유니크 총은 어느 개인 차량 트렁크에서도 열리고, 주운 총은 넣은 그 트렁크에만 남음(차량 파괴·압류 시 소실 주의). Ammu-Nation 녹색 무기 보관함에서도 같은 교체 가능.</p>";
+    SETS.forEach(function(s){
+      html += "<div style=\"padding:8px 10px;border:1px solid #fde68a;border-radius:10px;background:#fff;margin:6px 0;\">"
+        + "<div style=\"font-weight:900;font-size:14px;\">"+esc(s[0])+"</div>"
+        + "<div style=\"font-size:12.5px;\">🔫 보조: "+esc(s[1])+"</div>"
+        + "<div style=\"font-size:12.5px;\">🎯 장총: "+esc(s[2])+"</div>"
+        + "<div style=\"font-size:12.5px;color:#0f766e;\">💡 "+esc(s[3])+"</div></div>";
+    });
+    html += "<p style=\"margin:10px 0 0;font-size:12px;color:#64748b;\">미검증: 구매 수 해금 정확한 기준(상점 화면 표시가 정본), 개조 해금 임계값, 일부 부착물 가격, Black Eagle TMR 챕터 1 획득 동선. 출처: <a href=\"https://gta6gang.com/guides/gta6-special-guns.html\" target=\"_blank\" rel=\"noopener\" style=\"color:#0f766e;font-weight:800;\">GTA6Gang 특수 총 비교</a> · <a href=\"https://gtasixvicecity.com/articles/gta-6-best-weapons-loadouts\" target=\"_blank\" rel=\"noopener\" style=\"color:#0f766e;font-weight:800;\">베스트 무기·구성</a> · <a href=\"https://neoncoast.org/weapon-attachments\" target=\"_blank\" rel=\"noopener\" style=\"color:#0f766e;font-weight:800;\">개조 부착물</a> · <a href=\"https://gta6guides.cc/guides/gta-6-weapon-locker-and-storage/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0f766e;font-weight:800;\">트렁크·보관함</a> (2026-12-26 확인)</p>";
+    box.innerHTML = html;
+    var shop = document.getElementById("gta6ShopWeapons");
+    if(shop && shop.parentNode === host) host.insertBefore(box, shop);
+    else host.appendChild(box);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+  setTimeout(build, 700);
+  setTimeout(build, 1600);
+})();
+</script>
+<!-- GTA6_WEAPON_GUIDE_END -->
+
 
 <!-- GTA6_IG_COPY_START -->
 <script>
