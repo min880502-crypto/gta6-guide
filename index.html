@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.5 (12/26)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.6 (12/26)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-26 14:18 KST</span>
+            <span class="text-slate-400">최종 갱신 2026-12-26 14:26 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
@@ -12850,13 +12850,15 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     if (cur && cur.type === type && cur.id === id) return;
     var url = window.location.pathname + window.location.search + buildHash(type, id);
     try {
-      if (cur && cur.type === type) window.history.replaceState(null, '', url);
+      /* v41.6: 카드 해시는 화면 전환이 아니라 replace (뒤로가기 죽은 단계 방지).
+         핀 상세만 push해 뒤로가기로 상세를 닫고 지도에 남는다. */
+      if (type === 'card' || (cur && cur.type === type)) window.history.replaceState(window.history.state, '', url);
       else window.history.pushState(null, '', url);
     } catch(e){ window.location.hash = buildHash(type, id); }
   }
   function clearHash(){
     if (!window.location.hash) return;
-    try { window.history.replaceState(null, '',
+    try { window.history.replaceState(window.history.state, '',
       window.location.pathname + window.location.search); }
     catch(e){ window.location.hash = ''; }
   }
@@ -13575,6 +13577,137 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   setTimeout(build, 1200); /* 파밍·미션 탭이 늦게 붙는 경우 순서 보정 */
 })();
 /* === GTA6_CHAPTER_FLOW_END === */
+</script>
+
+
+<script id="gta6NavHistoryModule">
+/* === GTA6_NAV_HISTORY_START === */
+/* v41.6 뒤로가기 복원: 탭/화면 전환을 히스토리에 쌓고 popstate에서
+   이전 화면+스크롤을 복원한다. 기존에는 핀/카드 해시만 push돼서
+   탭을 옮겨 다닌 뒤 뒤로가기를 누르면 이전 화면이 안 뜨고
+   페이지를 나가거나 아무 반응이 없었다. */
+(function(){
+  'use strict';
+  var suppress = false;      /* popstate 복원 중 재push 방지 */
+  var current = null;        /* 현재 화면 키 */
+  var depth = 0;
+
+  var SCREENS = {
+    home:    function(){ return document.getElementById('goHomeBtn'); },
+    news:    function(){ return document.querySelector('[data-tab="news"]'); },
+    farming: function(){ return document.getElementById('farmingHubTabBtn'); },
+    mission: function(){ return document.getElementById('missionTabBtn'); },
+    flow:    function(){ return document.getElementById('gta6FlowTabBtn'); },
+    weapons: function(){ return document.querySelector('[data-tab="weapons"]'); },
+    tier:    function(){ return document.getElementById('gta6WeaponTierTabBtn'); },
+    safes:   function(){ return document.querySelector('[data-tab="safes"]'); },
+    map:     function(){ return document.querySelector('[data-tab="map"]'); },
+    codex:   function(){ return document.querySelector('[data-tab="codex"]'); },
+    cheat:   function(){ return document.getElementById('cheatTabBtn'); },
+    sync:    function(){ return document.getElementById('gta6SyncTabBtn'); }
+  };
+  var PANELS = [
+    ['farming','farmingHubPanel'], ['mission','missionGuidePanel'],
+    ['flow','view-flow'], ['cheat','cheatKeysPanel'],
+    ['tier','view-weapontier'], ['sync','gta6SyncPanel']
+  ];
+  function visible(el){
+    return !!(el && !el.classList.contains('hidden') &&
+      el.style.display !== 'none' && el.offsetParent !== null);
+  }
+  function detectScreen(){
+    for (var i = 0; i < PANELS.length; i++) {
+      if (visible(document.getElementById(PANELS[i][1]))) return PANELS[i][0];
+    }
+    var views = ['home','news','map','weapons','safes','codex'];
+    for (var j = 0; j < views.length; j++) {
+      if (visible(document.getElementById('view-' + views[j]))) return views[j];
+    }
+    return current || 'home';
+  }
+  function screenOfButton(b){
+    if (!b) return null;
+    if (b.id === 'goHomeBtn' || b.id === 'gta6FlowHomeBtn') return b.id === 'goHomeBtn' ? 'home' : 'flow';
+    if (b.id === 'farmingHubTabBtn') return 'farming';
+    if (b.id === 'missionTabBtn') return 'mission';
+    if (b.id === 'gta6FlowTabBtn') return 'flow';
+    if (b.id === 'cheatTabBtn') return 'cheat';
+    if (b.id === 'gta6SyncTabBtn') return 'sync';
+    if (b.id === 'gta6WeaponTierTabBtn') return 'tier';
+    var t = b.getAttribute && b.getAttribute('data-tab');
+    if (t && SCREENS[t]) return t;
+    return null;
+  }
+  function push(screen){
+    if (suppress || !screen || screen === current) return;
+    try {
+      /* 떠나는 화면의 스크롤을 현재 엔트리에 저장 */
+      var st = window.history.state;
+      if (st && st.gta6nav) {
+        window.history.replaceState(
+          { gta6nav: st.gta6nav, scrollY: window.scrollY, depth: st.depth },
+          '', window.location.href);
+      }
+      depth++;
+      window.history.pushState(
+        { gta6nav: screen, scrollY: 0, depth: depth },
+        '', window.location.pathname + window.location.search);
+    } catch(e){}
+    current = screen;
+  }
+  function restore(screen, scrollY){
+    var btn = SCREENS[screen] && SCREENS[screen]();
+    suppress = true;
+    if (btn) btn.click();
+    current = screen;
+    setTimeout(function(){
+      suppress = false;
+      if (typeof scrollY === 'number' && scrollY > 0) window.scrollTo(0, scrollY);
+    }, 560); /* 탭 핸들러의 맨 위 smooth 스크롤·파밍 복원 뒤에 최종 복원 */
+  }
+
+  function bind(){
+    current = detectScreen();
+    try {
+      if (!window.history.state || !window.history.state.gta6nav) {
+        window.history.replaceState(
+          { gta6nav: current, scrollY: 0, depth: 0 }, '', window.location.href);
+      } else {
+        depth = window.history.state.depth || 0;
+      }
+    } catch(e){}
+
+    /* 탭 버튼 클릭(프로그램 클릭 포함) 감지 — 핸들러 실행 뒤 버블 단계 */
+    document.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('button') : null;
+      var screen = screenOfButton(b);
+      if (screen) { setTimeout(function(){ push(screen); }, 30); return; }
+      /* 홈 바로가기 등 activateTab 인라인 호출 버튼 */
+      var oc = b && b.getAttribute && b.getAttribute('onclick');
+      var m = oc && /activateTab\('([a-z0-9]+)'\)/.exec(oc);
+      if (m && SCREENS[m[1]]) setTimeout(function(){ push(m[1]); }, 30);
+    });
+
+    window.addEventListener('popstate', function(e){
+      var st = e.state;
+      if (st && st.gta6nav) {
+        depth = st.depth || 0;
+        if (st.gta6nav !== current) restore(st.gta6nav, st.scrollY);
+        else if (typeof st.scrollY === 'number') window.scrollTo(0, st.scrollY);
+        return;
+      }
+      /* 핀/카드 해시 엔트리: 딥링크 모듈의 hashchange가 처리한다.
+         해시도 상태도 없으면 최초 화면으로 복귀 */
+      if (!window.location.hash && current && current !== 'home') {
+        restore('home', 0);
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(bind, 400); });
+  } else setTimeout(bind, 400);
+})();
+/* === GTA6_NAV_HISTORY_END === */
 </script>
 
 </body>
