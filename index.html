@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.15 (12/31)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.16 (12/31)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,10 +307,10 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-31 10:28 KST</span>
+            <span class="text-slate-400">최종 갱신 2026-12-31 10:32 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
-            현재 위치: <strong class="text-white">챕터 1 (아기 침대 조립 구간)</strong> · 관광사기(Tourist Trap) 진입 전 8단계 파밍($15,634)과 전설 무기·서적 회수를 우선 진행하세요.
+            현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 관광사기 시작 전 점검 내용은 홈 아래쪽에 그대로 있어요.
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -6086,7 +6086,7 @@ button{ text-wrap:balance; }
       if (progress[m.id]) { doneCount++; if (i > doneIdx) doneIdx = i; }
     });
     if (doneCount === 0) {
-      el.innerHTML = '현재 위치: <strong class="text-white">미션 체크 전</strong> · 챕터별 미션 탭에서 완료한 미션을 체크하면 여기에 자동으로 표시돼요. (기존 기준: 챕터 1 아기 침대 조립 구간 · 관광사기 진입 전)';
+      var manualCh = 2; try { manualCh = Number(localStorage.getItem('gta6_manual_chapter_v1')) || 2; } catch(e){} el.innerHTML = '현재 위치: <strong class="text-white">챕터 ' + manualCh + ' 진행 중 (수동 선택)</strong> · 챕터별 미션 탭에서 완료한 미션을 체크하면 자동으로 표시돼요. 챕터는 홈 상단에서 바꿀 수 있어요.';
       return;
     }
     var last = missions[doneIdx];
@@ -6544,10 +6544,10 @@ button{ text-wrap:balance; }
     missions.forEach(function(m, i){ if (mProg[m.id]) { mDone++; if (i > lastIdx) lastIdx = i; } });
     var next = null;
     for (var i = lastIdx + 1; i < missions.length; i++) { if (!mProg[missions[i].id]) { next = missions[i]; break; } }
-    var curCh = next ? next.chapterNum : (missions.length ? missions[missions.length - 1].chapterNum : 1);
+    var manualCh = 0; try { manualCh = Number(localStorage.getItem('gta6_manual_chapter_v1')) || 0; } catch(e){} var curCh = manualCh || (next ? next.chapterNum : (missions.length ? missions[missions.length - 1].chapterNum : 2));
     var missable = farming.filter(function(it){
       return it.missable && Number(it.ch) === Number(curCh) && !fProg[it.id];
-    }).slice(0, 5);
+    }).slice(0, 3);
     var fDone = farming.filter(function(it){ return fProg[it.id]; }).length;
 
     var html =
@@ -6587,6 +6587,7 @@ button{ text-wrap:balance; }
   document.addEventListener('change', function(e){
     if (e.target && e.target.matches && e.target.matches('[data-mission-check],[data-fcheck]')) schedule();
   }, true);
+  document.addEventListener('gta6-manual-chapter', schedule);
 })();
 /* === HOME_DASHBOARD_END === */
 </script>
@@ -13821,5 +13822,60 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 /* === GTA6_NAV_HISTORY_END === */
 </script>
 
+
+<script id="gta6ReorgHomeModule">
+/* === REORG_HOME_START === v41.16 개편 1단계: 홈 첫 화면 = 검색(상단 배너) + 내 진행 + 오늘 챙길 것 3개.
+   기존 홈 섹션은 삭제 없이 순서만 이동(뉴스 맨 아래). 챕터 수동 선택 키 gta6_manual_chapter_v1 추가(기존 키 불변). */
+(function(){
+  function curCh(){ try { return Number(localStorage.getItem('gta6_manual_chapter_v1')) || 2; } catch(e){ return 2; } }
+  function mount(){
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('reorgChapterBar')) return;
+    var bar = document.createElement('section');
+    bar.id = 'reorgChapterBar';
+    bar.style.cssText = 'padding:14px;border-radius:16px;border:1.5px solid rgba(34,211,238,0.45);background:rgba(15,23,42,0.92);box-sizing:border-box;max-width:100%;';
+    function renderBar(){
+      var c = curCh(), btns = '';
+      for (var i = 1; i <= 5; i++) {
+        var on = i === c;
+        btns += '<button type="button" data-reorg-ch="' + i + '" aria-pressed="' + on + '" style="flex:1 1 0;min-width:0;padding:10px 4px;border-radius:12px;border:1.5px solid ' + (on ? '#22d3ee' : 'rgba(255,255,255,0.18)') + ';background:' + (on ? 'rgba(34,211,238,0.25)' : 'rgba(2,6,23,0.7)') + ';color:' + (on ? '#a5f3fc' : '#cbd5e1') + ';font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;">챕터 ' + i + '</button>';
+      }
+      bar.innerHTML = '<div style="font-size:13px;font-weight:900;color:#67e8f9;word-break:keep-all;">🧭 내 현재 챕터 — 챕터 ' + c + ' 진행 중</div>'
+        + '<p style="margin:6px 0 10px;font-size:12px;color:#94a3b8;word-break:keep-all;">챕터를 고르면 아래 ⚠️ 오늘 챙길 것(미체크 미스어블 상위 3개)과 내 진행도가 그 챕터 기준으로 바뀌어요. 검색은 화면 위쪽 통합 검색에서 파밍·미션·지도 핀·코드를 한 번에 찾아요.</p>'
+        + '<div style="display:flex;gap:6px;max-width:100%;box-sizing:border-box;">' + btns + '</div>';
+      bar.querySelectorAll('[data-reorg-ch]').forEach(function(b){
+        b.addEventListener('click', function(){
+          try { localStorage.setItem('gta6_manual_chapter_v1', b.getAttribute('data-reorg-ch')); } catch(e){}
+          renderBar();
+          document.dispatchEvent(new Event('gta6-manual-chapter'));
+        });
+      });
+    }
+    renderBar();
+    home.insertBefore(bar, home.firstChild);
+    /* 섹션 순서 이동만: 챕터바 → 대시보드(내 진행/오늘 챙길 것) → 기존 3카드 → PONR 점검 → 뉴스(맨 아래) */
+    function reorder(){
+      var dash = document.getElementById('homeDashboardBox');
+      var kids = Array.prototype.slice.call(home.children).filter(function(el){ return el !== bar && el !== dash; });
+      var news = null, ponr = null, rest = [];
+      kids.forEach(function(el){
+        var t = el.textContent || '';
+        if (el.querySelector && el.querySelector('#homeNewsList')) news = el;
+        else if (t.indexOf('POINT OF NO RETURN') !== -1) ponr = el;
+        else rest.push(el);
+      });
+      var order = [bar]; if (dash) order.push(dash);
+      rest.forEach(function(el){ order.push(el); });
+      if (ponr) order.push(ponr);
+      if (news) order.push(news);
+      order.forEach(function(el){ home.appendChild(el); });
+    }
+    reorder(); setTimeout(reorder, 700);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(mount, 500); });
+  else setTimeout(mount, 500);
+})();
+/* === REORG_HOME_END === */
+</script>
 </body>
 </html>
