@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.18 (12/31)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.19 (12/31)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -274,7 +274,7 @@ button{ text-wrap:balance; }
           <div class="hidden items-center gap-3 rounded-2xl border border-white/10 bg-[#121728] px-3.5 py-2 text-xs md:flex">
             <span class="text-slate-400">챕터 1 <strong id="headerCh1Pct" class="text-cyan-300">0%</strong></span>
             <span class="h-3 w-px bg-white/15"></span>
-            <span class="text-slate-400">전설 무기 <strong id="headerWepCount" class="text-amber-300">0/18</strong></span>
+            <span class="text-slate-400">전설 무기 <strong id="headerWepCount" class="text-amber-300">0/–</strong></span>
           </div>
           <button id="goHomeBtn" type="button" class="inline-flex items-center rounded-xl border border-cyan-400/35 bg-cyan-500/15 font-extrabold text-cyan-200 transition hover:bg-cyan-500/25" style="gap:3px;padding:7px 8px;font-size:11px;white-space:nowrap;flex:0 0 auto;">
             <span>🏠 홈</span>
@@ -305,12 +305,12 @@ button{ text-wrap:balance; }
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
-            <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-31 11:52 KST</span>
+            <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오늘 브리핑 반영됨</span>
+            <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 업데이트 · 최종 갱신 시각 기준</span>
+            <span class="text-slate-400">최종 갱신 2026-12-31 15:25 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
-            현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 관광사기 시작 전 점검 내용은 홈 아래쪽에 그대로 있어요.
+            현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 챕터 1 관광사기 전 점검 내용은 홈 아래쪽 접힌 아카이브에 그대로 있어요.
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -322,21 +322,21 @@ button{ text-wrap:balance; }
 
     <!-- HOME VIEW -->
     <div id="view-home" class="space-y-6">
-      <section class="grid gap-3.5 sm:grid-cols-3">
+      <section id="homeDynamicSummary" class="grid gap-3.5 sm:grid-cols-3" aria-label="현재 챕터 기준 요약">
         <div class="glass-card rounded-2xl p-4">
-          <div class="text-xs font-bold text-cyan-300">챕터 1 파밍 루트</div>
-          <div class="mt-1 text-xl font-black text-white">8단계 · $15,634</div>
-          <p class="mt-1 text-xs text-slate-400">관광사기 전 완료 후 BuckMe 계좌 $5,000 이월 저축</p>
+          <div id="homeSummaryChapterLabel" class="text-xs font-bold text-cyan-300">현재 챕터 파밍 현황</div>
+          <div id="homeSummaryChapterValue" class="mt-1 text-xl font-black text-white">계산 중…</div>
+          <p id="homeSummaryChapterSub" class="mt-1 text-xs text-slate-400">파밍·미스어블·체크 진행도를 실제 데이터에서 계산해요</p>
         </div>
         <div class="glass-card rounded-2xl p-4">
           <div class="text-xs font-bold text-amber-300">전설 무기 & 금고</div>
-          <div class="mt-1 text-xl font-black text-white">무기 18종 · 금고 30종</div>
-          <p class="mt-1 text-xs text-slate-400">턴트 리퍼 38 & 도니 H&L .38 포함 · 코드 원터치 복사</p>
+          <div id="homeSummaryWeaponsValue" class="mt-1 text-xl font-black text-white">계산 중…</div>
+          <p class="mt-1 text-xs text-slate-400">실제 목록 기준 자동 계산 · 코드 원터치 복사</p>
         </div>
         <div class="glass-card rounded-2xl p-4">
-          <div class="text-xs font-bold text-pink-300">매일 정기 업데이트</div>
-          <div class="mt-1 text-xl font-black text-white">매일 오전 09:00 통합</div>
-          <p class="mt-1 text-xs text-slate-400">뉴스 카드를 누르면 상세 요약 창이 즉시 열립니다</p>
+          <div class="text-xs font-bold text-pink-300">최근 반영</div>
+          <div id="homeSummaryUpdateValue" class="mt-1 text-xl font-black text-white">계산 중…</div>
+          <p id="homeSummaryUpdateSub" class="mt-1 text-xs text-slate-400">파밍 항목의 최신 반영일 기준</p>
         </div>
       </section>
 
@@ -354,11 +354,14 @@ button{ text-wrap:balance; }
       <section class="glass-card rounded-2xl border-pink-500/30 p-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-pink-400">POINT OF NO RETURN</span>
-            <h2 class="text-base font-extrabold text-white sm:text-lg">관광사기(Tourist Trap) 시작 전 필수 점검</h2>
+            <span id="homePonrEyebrow" class="text-[11px] font-black uppercase tracking-wider text-pink-400">POINT OF NO RETURN</span>
+            <h2 id="homePonrTitle" class="text-base font-extrabold text-white sm:text-lg">관광사기(Tourist Trap) 시작 전 필수 점검</h2>
           </div>
-          <button onclick="activateTab('ch1')" class="rounded-xl bg-pink-500/20 px-3 py-1.5 text-xs font-bold text-pink-200 hover:bg-pink-500/30">체크리스트 열기</button>
+          <button id="homePonrChecklistBtn" onclick="activateTab('ch1')" class="rounded-xl bg-pink-500/20 px-3 py-1.5 text-xs font-bold text-pink-200 hover:bg-pink-500/30">관광사기 전 체크리스트 열기</button>
         </div>
+        <div id="homeChapterEndCheck" class="mt-4"></div>
+        <details id="homePonrArchive" class="mt-4">
+          <summary style="cursor:pointer;font-size:12px;font-weight:900;color:#f9a8d4;word-break:keep-all;">챕터 1 관광사기 전 점검 아카이브 (내용 보존 · 눌러서 펼치기)</summary>
         <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
           <div class="rounded-xl border border-emerald-400/25 bg-emerald-500/5 p-4">
             <h3 class="text-xs font-extrabold text-emerald-300">챕터 2로 유지되는 자산</h3>
@@ -377,6 +380,7 @@ button{ text-wrap:balance; }
             </ul>
           </div>
         </div>
+        </details>
       </section>
     </div>
 
@@ -389,7 +393,7 @@ button{ text-wrap:balance; }
             <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 09:00 공략 반영 현황</h2>
             <p class="mt-1 text-xs text-slate-400">각 뉴스 카드를 터치하면 전체 요약과 플레이어 영향 분석 상세 창이 열립니다.</p>
           </div>
-          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">2026년 12월 2일 업데이트</span>
+          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2026-12-31 15:25 KST</span>
         </div>
         <div id="fullNewsList" class="mt-4 grid gap-3.5 sm:grid-cols-2"></div>
       </section>
@@ -1538,8 +1542,9 @@ button{ text-wrap:balance; }
       document.getElementById('ch1ProgressBadge').textContent = `${doneCh1} / ${CHECKLIST_ITEMS.length} (${pctCh1}%)`;
 
       const doneWep = WEAPONS_LIST.filter(w => state.weapons[w.id]).length;
-      document.getElementById('headerWepCount').textContent = `${doneWep}/18`;
-      document.getElementById('weaponProgressBadge').textContent = `획득: ${doneWep} / 18`;
+      document.getElementById('headerWepCount').textContent = `${doneWep}/${WEAPONS_LIST.length}`;
+      window.GTA6_HOME_COUNTS = { weapons: WEAPONS_LIST.length, safes: SAFES_LIST.length, checklist: CHECKLIST_ITEMS.length };
+      document.getElementById('weaponProgressBadge').textContent = `획득: ${doneWep} / ${WEAPONS_LIST.length}`;
 
       document.getElementById('buckmeText').textContent = `$${state.buckme.toLocaleString()} / $5,000`;
       document.getElementById('buckmeBar').style.width = `${Math.min(100, (state.buckme / 5000) * 100)}%`;
@@ -10245,7 +10250,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   }
   function reorder(){
     var n = nav(); if(!n) return;
-    var seq = [btnFor('farming'), btnFor('mission'), btnFor('flow'), btnFor('map'), btnFor('weapons'), btnFor('tier'), btnFor('news')];
+    var seq = [btnFor('farming'), btnFor('mission'), btnFor('flow'), btnFor('map'), btnFor('weapons'), btnFor('tier'), btnFor('news'), btnFor('cheat')];
     seq.forEach(function(b){ if(b && b.parentElement===n) n.appendChild(b); });
     /* 남은 버튼(예상 밖)은 뒤에 그대로 유지 — 삭제 금지 */
   }
@@ -10283,6 +10288,88 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 })();
 </script>
 <!-- REORG_STAGE3_TABS_END -->
+
+
+<script id="gta6HomeStaticFixModule">
+/* === HOME_STATIC_FIX_START === v41.19: 낡은 정적 홍보 카드 제거.
+   홈 요약 3카드는 현재 챕터·실제 데이터 기준 동적 계산으로 교체하고,
+   챕터 1 PONR 점검 내용은 삭제 없이 접힌 아카이브로 보존한다.
+   데이터·체크 키·항목 ID는 건드리지 않는다. */
+(function(){
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function curCh(){ try { return Number(localStorage.getItem('gta6_manual_chapter_v1')) || 2; } catch(e){ return 2; } }
+  function load(key){ try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch(e){ return {}; } }
+  function setText(id, txt){ var el = document.getElementById(id); if (el && el.textContent !== txt) el.textContent = txt; }
+  function render(){
+    var farming = window.FARMING_ITEMS || [];
+    if (!farming.length) return;
+    var ch = curCh();
+    var fProg = load('gta6_farming_hub_v1');
+    var inCh = farming.filter(function(it){ return Number(it.ch) === ch; });
+    var miss = inCh.filter(function(it){ return it.missable; });
+    var missLeft = miss.filter(function(it){ return !fProg[it.id]; });
+    var doneCh = inCh.filter(function(it){ return fProg[it.id]; }).length;
+    setText('homeSummaryChapterLabel', '챕터 ' + ch + ' 파밍 현황');
+    setText('homeSummaryChapterValue', '파밍 ' + inCh.length + '개 · 미스어블 ' + miss.length + '개');
+    setText('homeSummaryChapterSub', '체크 완료 ' + doneCh + '/' + inCh.length + ' · 미체크 미스어블 ' + missLeft.length + '개 (현재 챕터 기준 자동 계산)');
+    var counts = window.GTA6_HOME_COUNTS || {};
+    var wepN = counts.weapons || document.querySelectorAll('#weaponsContainer label').length;
+    var safeN = counts.safes || document.querySelectorAll('#safesContainer button').length;
+    if (wepN || safeN) setText('homeSummaryWeaponsValue', '무기 ' + wepN + '종 · 금고 ' + safeN + '종');
+    var maxUpdated = farming.reduce(function(mx, it){ return (it.updatedAt && it.updatedAt > mx) ? it.updatedAt : mx; }, '');
+    var freshN = farming.filter(function(it){ return it.updatedAt === maxUpdated; }).length;
+    setText('homeSummaryUpdateValue', maxUpdated || '–');
+    setText('homeSummaryUpdateSub', '최근 반영 파밍 ' + freshN + '개 · 전체 파밍 ' + farming.length + '개');
+    /* PONR 섹션: 현재 챕터 종료 전 점검으로 교체, 챕터 1 내용은 아카이브 details에 보존 */
+    var eyebrow = document.getElementById('homePonrEyebrow');
+    var title = document.getElementById('homePonrTitle');
+    var box = document.getElementById('homeChapterEndCheck');
+    var archive = document.getElementById('homePonrArchive');
+    if (eyebrow && title && box) {
+      if (ch === 1) {
+        eyebrow.textContent = 'POINT OF NO RETURN';
+        title.textContent = '관광사기(Tourist Trap) 시작 전 필수 점검';
+        box.innerHTML = '';
+        if (archive) archive.open = true;
+      } else {
+        eyebrow.textContent = 'CHAPTER ' + ch + ' CHECK';
+        title.textContent = '챕터 ' + ch + ' 종료 전 점검';
+        if (archive) archive.open = false;
+        var top = missLeft.slice(0, 3);
+        box.innerHTML = '<div style="padding:12px;border-radius:12px;border:1px solid rgba(245,158,11,0.4);background:rgba(15,23,42,0.85);">'
+          + '<div style="font-size:12.5px;font-weight:900;color:#fcd34d;word-break:keep-all;">⚠️ 챕터 ' + ch + ' 미체크 미스어블 ' + missLeft.length + '개</div>'
+          + (top.length ? top.map(function(it){
+              return '<button type="button" data-home-end-farming="' + esc(it.title) + '" style="display:block;width:100%;text-align:left;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(2,6,23,0.75);color:#e2e8f0;font-size:12px;cursor:pointer;word-break:keep-all;">• ' + esc(it.title) + '</button>';
+            }).join('') : '<p style="margin:8px 0 0;font-size:12px;color:#94a3b8;">현재 챕터 미스어블은 전부 체크됐어요.</p>')
+          + '<p style="margin:8px 0 0;font-size:11.5px;color:#94a3b8;word-break:keep-all;">챕터 1 관광사기 전 점검은 아래 아카이브에 그대로 보존돼 있어요.</p></div>';
+        box.querySelectorAll('[data-home-end-farming]').forEach(function(b){
+          b.addEventListener('click', function(){
+            var btn = document.getElementById('farmingHubTabBtn');
+            if (btn) btn.click();
+            setTimeout(function(){
+              var inp = document.getElementById('farmingSearchInput');
+              if (inp) { inp.value = b.getAttribute('data-home-end-farming'); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            }, 250);
+          });
+        });
+      }
+    }
+    /* 탭 순서 보장: 치트키는 맨 뒤 (파밍→미션→동선→지도→전설 무기→등급→뉴스→치트키) */
+    var nav = document.getElementById('mainTabs');
+    var cheat = document.getElementById('cheatTabBtn');
+    if (nav && cheat && cheat.parentElement === nav && nav.lastElementChild !== cheat) nav.appendChild(cheat);
+  }
+  function schedule(){ setTimeout(render, 250); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  [700, 1500, 3000].forEach(function(t){ setTimeout(render, t); });
+  document.addEventListener('gta6-manual-chapter', schedule);
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.matches && e.target.matches('[data-fcheck],[data-mission-check]')) schedule();
+  }, true);
+})();
+/* === HOME_STATIC_FIX_END === */
+</script>
 
 </body>
 </html>
