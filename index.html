@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.17 (12/31)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.18 (12/31)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오전 뉴스 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 09:00 뉴스·공략 자동 동기화</span>
-            <span class="text-slate-400">최종 갱신 2026-12-31 11:20 KST</span>
+            <span class="text-slate-400">최종 갱신 2026-12-31 11:52 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 관광사기 시작 전 점검 내용은 홈 아래쪽에 그대로 있어요.
@@ -3322,6 +3322,7 @@ button{ text-wrap:balance; }
       const cardsHtml = filtered.map(m => {
         const checked = !!progress[m.id];
         const miniBadges = [
+          '<span style="padding:1px 5px;border-radius:5px;background:rgba(15,118,110,0.25);color:#5eead4;font-size:9.5px;font-weight:900;">' + escHtml(isHiddenCh ? '히든' : ('챕터 ' + (ch.chapterNum || ''))) + '</span>',
           (m.hidden || isHiddenCh) ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(168,85,247,0.22);color:#e9d5ff;font-size:9.5px;font-weight:800;">히든</span>' : '',
           m.missable ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(245,158,11,0.18);color:#fcd34d;font-size:9.5px;font-weight:800;">기간한정</span>' : '',
           m.saveWarn ? '<span style="padding:1px 5px;border-radius:5px;background:rgba(244,63,94,0.22);color:#fda4af;font-size:9.5px;font-weight:800;">저장필수</span>' : ''
@@ -3359,6 +3360,7 @@ button{ text-wrap:balance; }
             (m.summary ? '<p style="margin:5px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">' + escHtml(m.summary) + '</p>' : '') +
             stepsHtml +
             (m.tips ? '<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + escHtml(m.tips) + '</div>' : '') +
+            '<div style="margin-top:7px;font-size:10px;color:#94a3b8;">출처: ' + (m.yt ? '유튜브 영상' : '유튜브 검색') + ' · IGN/Gameta 위키 검색 · 확인일 ' + escHtml(m.updatedAt || '미표기') + '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
               '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">' + ytLabel + '</a>' +
               '<a href="' + ignHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.32);color:#fca5a5;font-size:10px;font-weight:700;text-decoration:none;">📘 IGN ↗</a>' +
@@ -3578,7 +3580,7 @@ button{ text-wrap:balance; }
       matched += list.length;
 
       const isLocked = chNum > 1;
-      const openAttr = (preserveOpen && chNum in openChapters) ? (openChapters[chNum] ? 'open' : '') : ((!isLocked || q || fState.ch !== 'all' || fState.cat !== 'all' || fState.tag !== 'all') ? 'open' : '');
+      const openAttr = (preserveOpen && chNum in openChapters) ? (openChapters[chNum] ? 'open' : '') : 'open';
       const chBadge = isLocked
         ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">⚠️ 스포일러 주의 · 터치해서 열기</span>'
         : '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:10px;font-weight:800;">현재 진행 구간</span>';
@@ -3587,6 +3589,7 @@ button{ text-wrap:balance; }
         const checked = !!prog[it.id];
         const catMeta = CATS.find(c => c.id === it.cat) || { label: it.cat };
         const badges = [
+          '<span style="padding:2px 6px;border-radius:6px;background:rgba(15,118,110,0.22);color:#5eead4;font-size:10px;font-weight:900;">챕터 ' + escHtml(it.ch) + '</span>',
           '<span style="padding:2px 6px;border-radius:6px;background:rgba(34,211,238,0.15);color:#67e8f9;font-size:10px;font-weight:800;">' + escHtml(catMeta.label) + '</span>',
           it.reward ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:10px;font-weight:800;">' + escHtml(it.reward) + '</span>' : '',
           it.code ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.2);color:#e9d5ff;font-size:10px;font-weight:800;">🔑 ' + escHtml(it.code) + '</span>' : '',
@@ -3605,6 +3608,10 @@ button{ text-wrap:balance; }
         const ytId = ytIdMatch ? ytIdMatch[1] : '';
         const mapKw = it.mapKw || '';
         const kwLabel = mapKw ? ' · ' + escHtml(mapKw.length > 26 ? mapKw.slice(0, 26) + '…' : mapKw) : '';
+        const oneLine = it.reward || (it.steps && it.steps[0]) || '';
+        const qSub = it.missable ? '챕터 ' + it.ch + ' 끝나기 전에 챙겼어?' : (((it.title || '').indexOf('🔥') === 0) ? '지금 핫한 거, 어떻게 하는 거야?' : '');
+        const srcParts = [it.yt ? '유튜브 영상' : '', it.ig ? '인스타 릴스' : '', it.krMapUrl ? '한국어 지도(gta6map.kr)' : '', it.mapUrl ? '외부 지도' : ''].filter(Boolean);
+        const srcLine = '출처: ' + (srcParts.length ? srcParts.join(' · ') : '링크 없음(본문 근거 표기)') + ' · 확인일 ' + (it.updatedAt || '미표기');
 
         return '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.8)') + ';">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
@@ -3613,6 +3620,8 @@ button{ text-wrap:balance; }
               '<div>' +
                 '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' + (checked ? 'text-decoration:line-through;' : '') + '">' + escHtml(it.title) + '</div>' +
                 (it.region ? '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">📍 ' + escHtml(it.region) + '</div>' : '') +
+                (qSub ? '<div style="font-size:11px;font-weight:800;color:#fcd34d;margin-top:2px;">' + escHtml(qSub) + '</div>' : '') +
+                (oneLine ? '<div style="font-size:11.5px;font-weight:700;color:#a7f3d0;margin-top:2px;">→ ' + escHtml(oneLine) + '</div>' : '') +
               '</div>' +
             '</label>' +
             '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + badges + '</div>' +
@@ -3627,6 +3636,7 @@ button{ text-wrap:balance; }
             (it.mapUrl ? '<a href="' + escHtml(it.mapUrl) + '" target="_blank" rel="noopener noreferrer" title="외부 지도에서 해당 핀 위치로 바로 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(16,185,129,0.3);border:1.5px solid rgba(16,185,129,0.75);color:#ecfdf5;font-size:11.5px;font-weight:900;text-decoration:none;">🗺️ 지도에서 찾기' + kwLabel + ' ↗</a>' : '') +
           '</div>' +
           (ytId ? '<div id="ytEmbed-' + escHtml(it.id) + '" style="display:none;margin-top:8px;"></div>' : '') +
+          '<div style="margin-top:7px;font-size:10px;color:#94a3b8;">' + escHtml(srcLine) + '</div>' +
         '</div>';
       }).join('');
 
@@ -10179,5 +10189,100 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 })();
 /* === REORG_HOME_END === */
 </script>
+
+<script>
+/* === REORG_STAGE3_TABS_START (v41.18) ===
+   탭 재편: 파밍/미션/동선/지도/전설무기/등급/뉴스 순서, 금고·도감은 파밍 패널 입구로 흡수(이동만, 삭제 없음).
+   무기/등급 분리 유지. 해시 딥링크 + 뒤로가기 스크롤 복원. */
+(function(){
+  var ORDER = ['farmingHubTabBtn','missionTabBtn','gta6FlowTabBtn',null,'weapons','gta6WeaponTierTabBtn','news'];
+  var scrollMem = {}, current = 'home', guard = false;
+  function nav(){ return document.getElementById('mainTabs'); }
+  function btnFor(key){
+    if(key==='home') return document.getElementById('goHomeBtn');
+    if(key==='farming') return document.getElementById('farmingHubTabBtn');
+    if(key==='mission') return document.getElementById('missionTabBtn');
+    if(key==='flow') return document.getElementById('gta6FlowTabBtn');
+    if(key==='tier') return document.getElementById('gta6WeaponTierTabBtn');
+    if(key==='cheat') return document.getElementById('cheatTabBtn');
+    if(key==='sync') return document.getElementById('gta6SyncTabBtn');
+    return document.querySelector('#mainTabs [data-tab="'+key+'"], [data-tab="'+key+'"]');
+  }
+  function keyForBtn(b){
+    if(!b) return null;
+    if(b.id==='goHomeBtn') return 'home';
+    if(b.id==='farmingHubTabBtn') return 'farming';
+    if(b.id==='missionTabBtn') return 'mission';
+    if(b.id==='gta6FlowTabBtn') return 'flow';
+    if(b.id==='gta6WeaponTierTabBtn') return 'tier';
+    if(b.id==='cheatTabBtn') return 'cheat';
+    if(b.id==='gta6SyncTabBtn') return 'sync';
+    if(b.dataset && b.dataset.tab) return b.dataset.tab;
+    return null;
+  }
+  function absorb(){
+    var panel = document.getElementById('farmingHubPanel');
+    if(!panel || document.getElementById('gta6AbsorbBar')) return !!panel;
+    var bar = document.createElement('div');
+    bar.id = 'gta6AbsorbBar';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center;';
+    bar.innerHTML = '<span style="font-size:11px;font-weight:900;color:#52627a;">함께 보기</span>';
+    panel.insertBefore(bar, panel.firstChild);
+    [['safes','🔐 금고·수집 전체 보기'],['codex','📚 도감·수집품 전체 보기']].forEach(function(pair){
+      var b = document.querySelector('#mainTabs [data-tab="'+pair[0]+'"]');
+      if(b){ b.textContent = pair[1]; b.style.cssText += ';flex:0 0 auto;'; bar.appendChild(b); }
+      var view = document.getElementById('view-'+pair[0]);
+      if(view && !view.querySelector('.gta6-back-farming')){
+        var back = document.createElement('button');
+        back.type='button'; back.className='gta6-back-farming';
+        back.textContent='← 파밍으로 돌아가기';
+        back.style.cssText='margin:0 0 10px;padding:7px 11px;border-radius:999px;border:1.5px solid #a98f6d;background:#ffffff;color:#172033;font-size:12px;font-weight:900;cursor:pointer;';
+        back.addEventListener('click', function(){ var f=btnFor('farming'); if(f) f.click(); });
+        view.insertBefore(back, view.firstChild);
+      }
+    });
+    return true;
+  }
+  function reorder(){
+    var n = nav(); if(!n) return;
+    var seq = [btnFor('farming'), btnFor('mission'), btnFor('flow'), btnFor('map'), btnFor('weapons'), btnFor('tier'), btnFor('news')];
+    seq.forEach(function(b){ if(b && b.parentElement===n) n.appendChild(b); });
+    /* 남은 버튼(예상 밖)은 뒤에 그대로 유지 — 삭제 금지 */
+  }
+  function activate(key, push){
+    var b = btnFor(key); if(!b) return false;
+    scrollMem[current] = window.scrollY;
+    guard = true; b.click(); guard = false;
+    current = key;
+    if(push){ try{ history.pushState({tab:key}, '', '#tab='+key); }catch(e){} }
+    var y = scrollMem[key];
+    if(typeof y === 'number') setTimeout(function(){ window.scrollTo(0,y); }, 60);
+    return true;
+  }
+  document.addEventListener('click', function(e){
+    if(guard) return;
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    var key = keyForBtn(b);
+    if(!key || key===current) { if(key) current=key; return; }
+    scrollMem[current] = window.scrollY;
+    current = key;
+    try{ history.pushState({tab:key}, '', '#tab='+key); }catch(err){}
+  }, true);
+  window.addEventListener('popstate', function(e){
+    var key = (e.state && e.state.tab) || (location.hash.match(/tab=([a-z0-9]+)/)||[])[1] || 'home';
+    activate(key, false);
+  });
+  function init(){
+    reorder(); absorb();
+    var m = location.hash.match(/tab=([a-z0-9]+)/);
+    if(m && m[1] !== 'home') setTimeout(function(){ activate(m[1], false); }, 350);
+  }
+  var tries=0;
+  var iv=setInterval(function(){ tries++; reorder(); var ok=absorb(); if((ok && btnFor('tier') && btnFor('flow')) || tries>20){ clearInterval(iv); init(); } }, 300);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 500);
+})();
+</script>
+<!-- REORG_STAGE3_TABS_END -->
+
 </body>
 </html>
