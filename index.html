@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.21 (1/1)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.22 (1/1)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오늘 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 업데이트 · 최종 갱신 시각 기준</span>
-            <span class="text-slate-400">최종 갱신 2027-01-01 10:15 KST</span>
+            <span class="text-slate-400">최종 갱신 2027-01-01 16:07 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 챕터 1 관광사기 전 점검 내용은 홈 아래쪽 접힌 아카이브에 그대로 있어요.
@@ -393,7 +393,7 @@ button{ text-wrap:balance; }
             <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 09:00 공략 반영 현황</h2>
             <p class="mt-1 text-xs text-slate-400">각 뉴스 카드를 터치하면 전체 요약과 플레이어 영향 분석 상세 창이 열립니다.</p>
           </div>
-          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-01 10:15 KST</span>
+          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-01 16:07 KST</span>
         </div>
         <div id="fullNewsList" class="mt-4 grid gap-3.5 sm:grid-cols-2"></div>
       </section>
@@ -9273,6 +9273,8 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 
   function setHash(type, id){
     if (applyingHash) return;
+    /* v41.22: 히스토리는 GTA6Nav 단일 매니저가 소유 */
+    if (window.GTA6Nav && window.GTA6Nav.setSubHash) { window.GTA6Nav.setSubHash(type, id); return; }
     var cur = currentHash();
     if (cur && cur.type === type && cur.id === id) return;
     var url = window.location.pathname + window.location.search + buildHash(type, id);
@@ -9284,6 +9286,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     } catch(e){ window.location.hash = buildHash(type, id); }
   }
   function clearHash(){
+    if (window.GTA6Nav && window.GTA6Nav.clearSubHash) { window.GTA6Nav.clearSubHash(); return; }
     if (!window.location.hash) return;
     try { window.history.replaceState(window.history.state, '',
       window.location.pathname + window.location.search); }
@@ -9441,7 +9444,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     if (!btn) return Promise.resolve(false);
     suppressRestoreOnce = true;
     firstFarmingOpen = false;
-    if (!farmingVisible()) btn.click();
+    btn.click(); /* v41.22: 패널이 뒤에 떠 있어도 탭 전환을 거쳐 히스토리에 남긴다 */
     return new Promise(function(resolve){
       setTimeout(function(){
         observeList();
@@ -9455,7 +9458,10 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
           if (!card) { resolve(false); return; }
           var det = card.closest ? card.closest('details') : null;
           if (det) det.open = true;
-          card.scrollIntoView({ behavior:'smooth', block:'center' });
+          /* v41.22: 먼 카드 smooth 스크롤은 뒤로가기와 싸운다(CSS smooth 우회) */
+          document.documentElement.style.scrollBehavior = 'auto';
+          card.scrollIntoView({ behavior:'auto', block:'center' });
+          document.documentElement.style.scrollBehavior = '';
           highlight(card);
           if (!fromHash) setHash('card', id);
           resolve(true);
@@ -9485,7 +9491,12 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   /* ---------- 이벤트 연결 ---------- */
   function bind(){
     loadFarmState();
-    window.addEventListener('hashchange', function(){ applyHash(); });
+    window.addEventListener('hashchange', function(){
+      /* v41.22: 뒤로/앞으로(popstate)로 인한 해시 변경은 GTA6Nav가 복원한다.
+         여기서 또 열면 필터 초기화·스크롤 충돌이 생긴다. */
+      if (window.__gta6NavPopstateAt && Date.now() - window.__gta6NavPopstateAt < 1200) return;
+      applyHash();
+    });
 
     document.addEventListener('input', function(e){
       if (e.target && e.target.id === 'farmingSearchInput') {
@@ -9755,6 +9766,12 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   function openCard(id){
     var host = document.getElementById('view-flow');
     if (host) host.classList.add('hidden');
+    /* v41.22: location.hash 직접 대입은 상태 없는 엔트리를 쌓아 뒤로가기를
+       깨뜨린다. 딥링크 openCard(파밍 탭 전환+카드 replace)로 위임 */
+    if (window.GTA6DeepLink && window.GTA6DeepLink.openCard) {
+      window.GTA6DeepLink.openCard(id);
+      return;
+    }
     var target = '#card=' + encodeURIComponent(id);
     if (window.location.hash === target) {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -10013,15 +10030,25 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 
 <script id="gta6NavHistoryModule">
 /* === GTA6_NAV_HISTORY_START === */
-/* v41.6 뒤로가기 복원: 탭/화면 전환을 히스토리에 쌓고 popstate에서
-   이전 화면+스크롤을 복원한다. 기존에는 핀/카드 해시만 push돼서
-   탭을 옮겨 다닌 뒤 뒤로가기를 누르면 이전 화면이 안 뜨고
-   페이지를 나가거나 아무 반응이 없었다. */
+/* v41.22 뒤로가기 단일 매니저: 화면 전환 1번 = 히스토리 엔트리 1개.
+   v41.6 모듈과 v41.18 개편 모듈이 각자 pushState를 해 탭 1번에 엔트리가
+   2개씩 쌓였고, popstate 복원 클릭이 다시 push를 일으켜 뒤로/앞으로가
+   깨졌다. 이제 이 모듈만 히스토리를 소유한다.
+   - 탭/화면 전환: push {gta6nav, scrollY, depth}, URL #tab=<화면>
+   - 지도 핀 상세: push {gta6nav:'map', pin} #pin=<id> (뒤로 = 상세만 닫기)
+   - 파밍 카드: 현재 엔트리 replace #card=<id> (뒤로 = 이전 화면)
+   - 떠나는 화면 스크롤은 그 엔트리에 저장, popstate에서 화면+스크롤 복원
+   - 스크롤 중에도 현재 엔트리 scrollY를 디바운스로 갱신(바로 뒤로 눌러도 복원) */
 (function(){
   'use strict';
-  var suppress = false;      /* popstate 복원 중 재push 방지 */
-  var current = null;        /* 현재 화면 키 */
+  var current = 'home';
   var depth = 0;
+  var stack = [];               /* depth -> {screen, pin, card} 거울 */
+  var suppress = false;         /* 복원 클릭이 재push 하지 않게(시간창 아님: 렌더가 길 수 있음) */
+  var restoreUntil = 0;         /* 복원 스크롤 강제 구간(저장 가드) */
+  var enforceTimer = null;
+  var pendingScroll = null;      /* 클릭 캡처 시점의 떠나는 화면 스크롤 */
+  var pendingAt = 0;
 
   var SCREENS = {
     home:    function(){ return document.getElementById('goHomeBtn'); },
@@ -10035,7 +10062,9 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     map:     function(){ return document.querySelector('[data-tab="map"]'); },
     codex:   function(){ return document.querySelector('[data-tab="codex"]'); },
     cheat:   function(){ return document.getElementById('cheatTabBtn'); },
-    sync:    function(){ return document.getElementById('gta6SyncTabBtn'); }
+    sync:    function(){ return document.getElementById('gta6SyncTabBtn'); },
+    ch1:     function(){ return null; },
+    ch2:     function(){ return null; }
   };
   var PANELS = [
     ['farming','farmingHubPanel'], ['mission','missionGuidePanel'],
@@ -10050,7 +10079,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     for (var i = 0; i < PANELS.length; i++) {
       if (visible(document.getElementById(PANELS[i][1]))) return PANELS[i][0];
     }
-    var views = ['home','news','map','weapons','safes','codex'];
+    var views = ['ch1','ch2','news','map','weapons','safes','codex','home'];
     for (var j = 0; j < views.length; j++) {
       if (visible(document.getElementById('view-' + views[j]))) return views[j];
     }
@@ -10058,7 +10087,8 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   }
   function screenOfButton(b){
     if (!b) return null;
-    if (b.id === 'goHomeBtn' || b.id === 'gta6FlowHomeBtn') return b.id === 'goHomeBtn' ? 'home' : 'flow';
+    if (b.id === 'goHomeBtn') return 'home';
+    if (b.id === 'gta6FlowHomeBtn') return 'flow';
     if (b.id === 'farmingHubTabBtn') return 'farming';
     if (b.id === 'missionTabBtn') return 'mission';
     if (b.id === 'gta6FlowTabBtn') return 'flow';
@@ -10067,76 +10097,303 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     if (b.id === 'gta6WeaponTierTabBtn') return 'tier';
     var t = b.getAttribute && b.getAttribute('data-tab');
     if (t && SCREENS[t]) return t;
+    var oc = b.getAttribute && b.getAttribute('onclick');
+    var m = oc && /activateTab\('([a-z0-9]+)'\)/.exec(oc);
+    if (m && SCREENS[m[1]]) return m[1];
     return null;
   }
-  function push(screen){
-    if (suppress || !screen || screen === current) return;
+  function urlFor(screen){
+    return window.location.pathname + window.location.search +
+      (screen === 'home' ? '' : '#tab=' + screen);
+  }
+  function copyState(st){
+    var o = {}, k;
+    if (st) for (k in st) o[k] = st[k];
+    return o;
+  }
+  function saveScrollIntoCurrentEntry(y){
     try {
-      /* 떠나는 화면의 스크롤을 현재 엔트리에 저장 */
       var st = window.history.state;
       if (st && st.gta6nav) {
-        window.history.replaceState(
-          { gta6nav: st.gta6nav, scrollY: window.scrollY, depth: st.depth },
-          '', window.location.href);
+        var ns = copyState(st);
+        ns.scrollY = (typeof y === 'number') ? y : window.scrollY;
+        window.history.replaceState(ns, '', window.location.href);
       }
-      depth++;
+    } catch(e){}
+  }
+
+  function push(screen){
+    if (!screen || !SCREENS[screen]) return;
+    if (suppress) { current = screen; return; }
+    if (screen === current) {
+      /* 같은 탭 재클릭: 카드 해시만 정리(엔트리 추가 없음) */
+      try {
+        var st = window.history.state;
+        if (st && st.card) {
+          var ns = copyState(st); delete ns.card; ns.scrollY = window.scrollY;
+          window.history.replaceState(ns, '', urlFor(screen));
+          if (stack[depth]) delete stack[depth].card;
+        }
+      } catch(e){}
+      return;
+    }
+    saveScrollIntoCurrentEntry(Date.now() - pendingAt < 1500 ? pendingScroll : window.scrollY);
+    depth++;
+    stack.length = depth;
+    stack[depth] = { screen: screen };
+    try {
       window.history.pushState(
-        { gta6nav: screen, scrollY: 0, depth: depth },
-        '', window.location.pathname + window.location.search);
+        { gta6nav: screen, scrollY: 0, depth: depth }, '', urlFor(screen));
     } catch(e){}
     current = screen;
   }
-  function restore(screen, scrollY){
+
+  function instantScroll(y){
+    /* html{scroll-behavior:smooth} 때문에 scrollTo가 애니메이션이 된다 */
+    var de = document.documentElement;
+    de.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+  }
+  function endEnforce(){
+    if (enforceTimer) { clearInterval(enforceTimer); enforceTimer = null; }
+    document.documentElement.style.scrollBehavior = '';
+  }
+  function enforceScroll(st){
+    endEnforce();
+    restoreUntil = Date.now() + 1320;
+    var target = (typeof st.scrollY === 'number') ? st.scrollY : 0;
+    var ticks = 0;
+    var apply = function(){
+      ticks++;
+      if (st.card) {
+        var card = document.querySelector('[data-card-id="' + st.card + '"]');
+        if (card) {
+          var det = card.closest ? card.closest('details') : null;
+          if (det && !det.open) det.open = true;
+          var y = card.getBoundingClientRect().top + window.scrollY - 110;
+          if (Math.abs(window.scrollY - y) > 4) instantScroll(Math.max(0, y));
+          if (ticks === 1) {
+            card.style.outline = '2.5px solid #22d3ee';
+            card.style.outlineOffset = '2px';
+            setTimeout(function(){ card.style.outline = ''; card.style.outlineOffset = ''; }, 2600);
+          }
+        } else if (target > 0) instantScroll(target);
+      } else if (Math.abs(window.scrollY - target) > 2) {
+        instantScroll(target);
+      }
+      if (ticks >= 21) endEnforce();
+    };
+    apply();
+    enforceTimer = setInterval(apply, 60);
+  }
+  ['touchstart','wheel','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){
+      endEnforce();
+      restoreUntil = 0;
+    }, { passive:true, capture:true });
+  });
+
+  function restore(st, skipSub){
+    var screen = st.gta6nav;
+    if (!screen || !SCREENS[screen]) screen = 'home';
+    current = screen;
+    if (typeof st.depth === 'number') depth = st.depth;
+    stack[depth] = { screen: screen, pin: st.pin, card: st.card };
     var btn = SCREENS[screen] && SCREENS[screen]();
     suppress = true;
-    if (btn) btn.click();
-    current = screen;
-    setTimeout(function(){
-      suppress = false;
-      if (typeof scrollY === 'number' && scrollY > 0) window.scrollTo(0, scrollY);
-    }, 560); /* 탭 핸들러의 맨 위 smooth 스크롤·파밍 복원 뒤에 최종 복원 */
+    try {
+      if (btn) btn.click();
+      else if ((screen === 'ch1' || screen === 'ch2') && window.activateTab) {
+        var h = document.getElementById('goHomeBtn');
+        if (h) h.click();
+        window.activateTab(screen);
+      }
+    } finally { suppress = false; }
+    if (!skipSub) {
+      if (st.pin && window.GTA6Map && window.GTA6Map.openPin) {
+        window.GTA6Map.openPin(st.pin);
+      } else if (screen === 'map' && window.GTA6Map && window.GTA6Map.closePin) {
+        window.GTA6Map.closePin();
+      }
+    }
+    enforceScroll(st);
+  }
+  function restoreWhenReady(st){
+    var tries = 0;
+    var attempt = function(){
+      tries++;
+      var btn = SCREENS[st.gta6nav] && SCREENS[st.gta6nav]();
+      if (btn || st.gta6nav === 'ch1' || st.gta6nav === 'ch2' || tries > 24) {
+        restore(st, true); /* 최초 진입의 핀/카드는 딥링크 모듈이 연다 */
+        return;
+      }
+      setTimeout(attempt, 150);
+    };
+    attempt();
+  }
+
+  /* 딥링크 모듈이 위임하는 핀/카드 해시 처리 */
+  function setSubHash(type, id){
+    try {
+      var st = window.history.state || {};
+      if (type === 'pin') {
+        if (st.pin === id) { current = 'map'; return; }
+        if (st.pin) {
+          var ns = copyState(st);
+          ns.gta6nav = 'map'; ns.pin = id; delete ns.card;
+          window.history.replaceState(ns, '',
+            window.location.pathname + window.location.search + '#pin=' + encodeURIComponent(id));
+          stack[depth] = { screen:'map', pin:id };
+          current = 'map';
+          return;
+        }
+        saveScrollIntoCurrentEntry();
+        depth++;
+        stack.length = depth;
+        stack[depth] = { screen:'map', pin:id };
+        window.history.pushState(
+          { gta6nav:'map', pin:id, scrollY: window.scrollY, depth: depth }, '',
+          window.location.pathname + window.location.search + '#pin=' + encodeURIComponent(id));
+        current = 'map';
+        return;
+      }
+      if (type === 'card') {
+        var cs = copyState(st);
+        if (!cs.gta6nav) { cs.gta6nav = 'farming'; cs.depth = depth; }
+        cs.card = id; delete cs.pin; cs.scrollY = window.scrollY;
+        window.history.replaceState(cs, '',
+          window.location.pathname + window.location.search + '#card=' + encodeURIComponent(id));
+        stack[depth] = { screen: cs.gta6nav, card: id };
+        current = cs.gta6nav;
+      }
+    } catch(e){}
+  }
+  function clearSubHash(){
+    try {
+      var st = window.history.state;
+      if (!st || !st.pin) return;
+      var prev = stack[depth - 1];
+      if (depth > 0 && prev && prev.screen === 'map' && !prev.pin) {
+        window.history.back(); /* 상세 닫기 = 지도 엔트리로 복귀(죽은 단계 없음) */
+        return;
+      }
+      var ns = copyState(st); delete ns.pin;
+      window.history.replaceState(ns, '', urlFor('map'));
+      stack[depth] = { screen:'map' };
+      current = 'map';
+    } catch(e){}
+  }
+  function backTo(screen){
+    var prev = stack[depth - 1];
+    if (depth > 0 && prev && prev.screen === screen && !prev.pin) {
+      window.history.back();
+      return true;
+    }
+    return false;
   }
 
   function bind(){
-    current = detectScreen();
-    try {
-      if (!window.history.state || !window.history.state.gta6nav) {
-        window.history.replaceState(
-          { gta6nav: current, scrollY: 0, depth: 0 }, '', window.location.href);
-      } else {
-        depth = window.history.state.depth || 0;
-      }
-    } catch(e){}
+    try { window.history.scrollRestoration = 'manual'; } catch(e){}
+    var st = null;
+    try { st = window.history.state; } catch(e){}
+    var hash = window.location.hash || '';
+    var tabM = /^#tab=([a-z0-9]+)$/.exec(hash);
+    var pinM = /^#pin=(.+)$/.exec(hash);
+    var cardM = /^#card=(.+)$/.exec(hash);
+    function dec(s){ try { return decodeURIComponent(s); } catch(e){ return s; } }
+    if (st && st.gta6nav && SCREENS[st.gta6nav]) {
+      /* 새로고침/복귀: 히스토리 엔트리의 화면으로 되돌린다 */
+      current = st.gta6nav;
+      depth = st.depth || 0;
+      stack[depth] = { screen: current, pin: st.pin, card: st.card };
+      if (current !== 'home') restoreWhenReady(st);
+    } else if (tabM && SCREENS[tabM[1]]) {
+      current = tabM[1]; depth = 0;
+      stack[0] = { screen: current };
+      try { window.history.replaceState({ gta6nav: current, scrollY: 0, depth: 0 }, '', hash); } catch(e){}
+      if (current !== 'home') restoreWhenReady({ gta6nav: current, scrollY: 0, depth: 0 });
+    } else if (pinM) {
+      current = 'map'; depth = 0;
+      stack[0] = { screen:'map', pin: dec(pinM[1]) };
+      try { window.history.replaceState({ gta6nav:'map', pin: dec(pinM[1]), scrollY: 0, depth: 0 }, '', hash); } catch(e){}
+    } else if (cardM) {
+      current = 'farming'; depth = 0;
+      stack[0] = { screen:'farming', card: dec(cardM[1]) };
+      try { window.history.replaceState({ gta6nav:'farming', card: dec(cardM[1]), scrollY: 0, depth: 0 }, '', hash); } catch(e){}
+    } else {
+      current = detectScreen() || 'home'; depth = 0;
+      stack[0] = { screen: current };
+      try {
+        window.history.replaceState({ gta6nav: current, scrollY: 0, depth: 0 }, '',
+          window.location.href);
+      } catch(e){}
+    }
 
-    /* 탭 버튼 클릭(프로그램 클릭 포함) 감지 — 핸들러 실행 뒤 버블 단계 */
+    /* 캡처 단계에서 떠나는 스크롤을 먼저 기록: 탭 핸들러가 scrollIntoView로
+       위치를 바꾼 뒤 버블에서 읽으면 이전 화면 위치가 오염된다 */
+    document.addEventListener('click', function(){
+      pendingScroll = window.scrollY;
+      pendingAt = Date.now();
+    }, true);
     document.addEventListener('click', function(e){
       var b = e.target && e.target.closest ? e.target.closest('button') : null;
       var screen = screenOfButton(b);
-      if (screen) { setTimeout(function(){ push(screen); }, 30); return; }
-      /* 홈 바로가기 등 activateTab 인라인 호출 버튼 */
-      var oc = b && b.getAttribute && b.getAttribute('onclick');
-      var m = oc && /activateTab\('([a-z0-9]+)'\)/.exec(oc);
-      if (m && SCREENS[m[1]]) setTimeout(function(){ push(m[1]); }, 30);
+      if (screen) push(screen);
     });
 
     window.addEventListener('popstate', function(e){
-      var st = e.state;
-      if (st && st.gta6nav) {
-        depth = st.depth || 0;
-        if (st.gta6nav !== current) restore(st.gta6nav, st.scrollY);
-        else if (typeof st.scrollY === 'number') window.scrollTo(0, st.scrollY);
-        return;
-      }
-      /* 핀/카드 해시 엔트리: 딥링크 모듈의 hashchange가 처리한다.
-         해시도 상태도 없으면 최초 화면으로 복귀 */
-      if (!window.location.hash && current && current !== 'home') {
-        restore('home', 0);
+      window.__gta6NavPopstateAt = Date.now();
+      var s = e.state;
+      if (s && s.gta6nav) { restore(s); return; }
+      /* 구버전 엔트리({tab})·외부 해시 호환 */
+      var h = window.location.hash || '';
+      var tm = /^#tab=([a-z0-9]+)$/.exec(h);
+      var pm = /^#pin=(.+)$/.exec(h);
+      var cm = /^#card=(.+)$/.exec(h);
+      if (s && s.tab && SCREENS[s.tab]) restore({ gta6nav: s.tab, scrollY: 0, depth: depth });
+      else if (tm && SCREENS[tm[1]]) restore({ gta6nav: tm[1], scrollY: 0, depth: depth });
+      else if (pm) restore({ gta6nav:'map', pin: dec(pm[1]), scrollY: 0, depth: depth });
+      else if (cm) restore({ gta6nav:'farming', card: dec(cm[1]), scrollY: 0, depth: depth });
+      else restore({ gta6nav:'home', scrollY: 0, depth: 0 });
+    });
+
+    /* 주기적으로도 현재 엔트리 위치 저장(스크롤 직후 바로 뒤로 눌러도 복원) */
+    setInterval(function(){
+      if (Date.now() < restoreUntil) return;
+      try {
+        var st = window.history.state;
+        if (st && st.gta6nav && Math.abs((st.scrollY || 0) - window.scrollY) > 2) {
+          saveScrollIntoCurrentEntry();
+        }
+      } catch(e){}
+    }, 700);
+    /* 스크롤 멈추면 현재 엔트리에 위치 저장(바로 뒤로 눌러도 앞으로 복원) */
+    var scrollSaveTimer = null;
+    window.addEventListener('scroll', function(){
+      if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = setTimeout(function(){
+        scrollSaveTimer = null;
+        if (Date.now() < restoreUntil) return;
+        saveScrollIntoCurrentEntry();
+      }, 350);
+    }, { passive:true });
+
+    window.addEventListener('pageshow', function(e){
+      if (e.persisted) {
+        /* iOS bfcache 복귀: DOM이 그대로 살아 있으므로 현재 화면만 동기화 */
+        current = detectScreen() || current;
+        endEnforce();
       }
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function(){ setTimeout(bind, 400); });
-  } else setTimeout(bind, 400);
+
+  window.GTA6Nav = {
+    setSubHash: setSubHash,
+    clearSubHash: clearSubHash,
+    backTo: backTo,
+    currentScreen: function(){ return current; }
+  };
+  bind();
 })();
 /* === GTA6_NAV_HISTORY_END === */
 </script>
@@ -10203,7 +10460,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
    무기/등급 분리 유지. 해시 딥링크 + 뒤로가기 스크롤 복원. */
 (function(){
   var ORDER = ['farmingHubTabBtn','missionTabBtn','gta6FlowTabBtn',null,'weapons','gta6WeaponTierTabBtn','news'];
-  var scrollMem = {}, current = 'home', guard = false;
+  var savedBtns = {}; /* v41.22: 히스토리는 GTA6Nav 단일 소유, 여기선 탭 순서/흡수만 */
   function nav(){ return document.getElementById('mainTabs'); }
   function btnFor(key){
     if(key==='home') return document.getElementById('goHomeBtn');
@@ -10229,22 +10486,36 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   }
   function absorb(){
     var panel = document.getElementById('farmingHubPanel');
-    if(!panel || document.getElementById('gta6AbsorbBar')) return !!panel;
+    if(!panel) return false;
+    if(document.getElementById('gta6AbsorbBar')) return true;
+    /* 파밍 패널 재렌더가 바를 지워도 원래 버튼 노드를 재삽입한다(v41.22) */
     var bar = document.createElement('div');
     bar.id = 'gta6AbsorbBar';
     bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center;';
     bar.innerHTML = '<span style="font-size:11px;font-weight:900;color:#52627a;">함께 보기</span>';
     panel.insertBefore(bar, panel.firstChild);
     [['safes','🔐 금고·수집 전체 보기'],['codex','📚 도감·수집품 전체 보기']].forEach(function(pair){
-      var b = document.querySelector('#mainTabs [data-tab="'+pair[0]+'"]');
-      if(b){ b.textContent = pair[1]; b.style.cssText += ';flex:0 0 auto;'; bar.appendChild(b); }
+      var b = savedBtns[pair[0]] || document.querySelector('#mainTabs [data-tab="'+pair[0]+'"]');
+      if(b){ savedBtns[pair[0]] = b; b.textContent = pair[1]; b.style.cssText += ';flex:0 0 auto;'; bar.appendChild(b);
+        if(!b.__gta6AbsorbHideBound){ b.__gta6AbsorbHideBound = true;
+          b.addEventListener('click', function(){
+            var p=document.getElementById('farmingHubPanel'); if(p) p.style.display='none';
+            var mp=document.getElementById('missionGuidePanel'); if(mp) mp.style.display='none';
+            var fl=document.getElementById('view-flow'); if(fl) fl.classList.add('hidden');
+            document.querySelectorAll('[id^="view-"]').forEach(function(el){ el.style.display=''; });
+            var tv=document.getElementById('view-'+pair[0]); if(tv) tv.classList.remove('hidden');
+          }); } }
       var view = document.getElementById('view-'+pair[0]);
       if(view && !view.querySelector('.gta6-back-farming')){
         var back = document.createElement('button');
         back.type='button'; back.className='gta6-back-farming';
         back.textContent='← 파밍으로 돌아가기';
         back.style.cssText='margin:0 0 10px;padding:7px 11px;border-radius:999px;border:1.5px solid #a98f6d;background:#ffffff;color:#172033;font-size:12px;font-weight:900;cursor:pointer;';
-        back.addEventListener('click', function(){ var f=btnFor('farming'); if(f) f.click(); });
+        back.addEventListener('click', function(){
+          /* v41.22: 직전이 파밍이면 진짜 뒤로가기(새 엔트리 안 쌓음) */
+          if (window.GTA6Nav && window.GTA6Nav.backTo && window.GTA6Nav.backTo('farming')) return;
+          var f=btnFor('farming'); if(f) f.click();
+        });
         view.insertBefore(back, view.firstChild);
       }
     });
@@ -10252,40 +10523,18 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   }
   function reorder(){
     var n = nav(); if(!n) return;
-    var seq = [btnFor('farming'), btnFor('mission'), btnFor('flow'), btnFor('map'), btnFor('weapons'), btnFor('tier'), btnFor('news'), btnFor('cheat')];
-    seq.forEach(function(b){ if(b && b.parentElement===n) n.appendChild(b); });
+    var seq = [btnFor('farming'), btnFor('mission'), btnFor('flow'), btnFor('map'), btnFor('weapons'), btnFor('tier'), btnFor('news'), btnFor('cheat')]
+      .filter(function(b){ return b && b.parentElement===n; });
+    var kids = Array.prototype.slice.call(n.children).filter(function(el){ return seq.indexOf(el) !== -1; });
+    var same = kids.length === seq.length && kids.every(function(el,i){ return el === seq[i]; });
+    if (same) return;
+    seq.forEach(function(b){ n.appendChild(b); });
     /* 남은 버튼(예상 밖)은 뒤에 그대로 유지 — 삭제 금지 */
   }
-  function activate(key, push){
-    var b = btnFor(key); if(!b) return false;
-    scrollMem[current] = window.scrollY;
-    guard = true; b.click(); guard = false;
-    current = key;
-    if(push){ try{ history.pushState({tab:key}, '', '#tab='+key); }catch(e){} }
-    var y = scrollMem[key];
-    if(typeof y === 'number') setTimeout(function(){ window.scrollTo(0,y); }, 60);
-    return true;
-  }
-  document.addEventListener('click', function(e){
-    if(guard) return;
-    var b = e.target && e.target.closest ? e.target.closest('button') : null;
-    var key = keyForBtn(b);
-    if(!key || key===current) { if(key) current=key; return; }
-    scrollMem[current] = window.scrollY;
-    current = key;
-    try{ history.pushState({tab:key}, '', '#tab='+key); }catch(err){}
-  }, true);
-  window.addEventListener('popstate', function(e){
-    var key = (e.state && e.state.tab) || (location.hash.match(/tab=([a-z0-9]+)/)||[])[1] || 'home';
-    activate(key, false);
-  });
-  function init(){
-    reorder(); absorb();
-    var m = location.hash.match(/tab=([a-z0-9]+)/);
-    if(m && m[1] !== 'home') setTimeout(function(){ activate(m[1], false); }, 350);
-  }
-  var tries=0;
-  var iv=setInterval(function(){ tries++; reorder(); var ok=absorb(); if((ok && btnFor('tier') && btnFor('flow')) || tries>20){ clearInterval(iv); init(); } }, 300);
+  /* v41.22: 중복 히스토리(push/popstate) 제거 — GTA6Nav가 전담 */
+  function init(){ reorder(); absorb(); /* #tab 초기 진입은 GTA6Nav가 복원 */ }
+  /* 파밍 재렌더로 함께보기 바가 지워지면 다시 넣는다 */
+  setInterval(function(){ reorder(); absorb(); }, 800);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 500);
 })();
 </script>
