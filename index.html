@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.27 (1/2)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.28 (1/2)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오늘 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 업데이트 · 최종 갱신 시각 기준</span>
-            <span class="text-slate-400">최종 갱신 2027-01-02 13:28 KST</span>
+            <span class="text-slate-400">최종 갱신 2027-01-02 15:38 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 챕터 1 관광사기 전 점검 내용은 홈 아래쪽 접힌 아카이브에 그대로 있어요.
@@ -393,7 +393,7 @@ button{ text-wrap:balance; }
             <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 09:00 공략 반영 현황</h2>
             <p class="mt-1 text-xs text-slate-400">각 뉴스 카드를 터치하면 전체 요약과 플레이어 영향 분석 상세 창이 열립니다.</p>
           </div>
-          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-02 13:28 KST</span>
+          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-02 15:38 KST</span>
         </div>
         <div id="fullNewsList" class="mt-4 grid gap-3.5 sm:grid-cols-2"></div>
       </section>
@@ -4228,6 +4228,29 @@ button{ text-wrap:balance; }
   function paint(bar,k){if(!bar)return;bar.querySelectorAll("[data-sub-key]").forEach(function(b){var on=b.dataset.subKey===k;b.style.borderColor=on?"rgba(34,211,238,0.55)":"rgba(255,255,255,0.14)";b.style.background=on?"rgba(34,211,238,0.2)":"rgba(255,255,255,0.05)";b.style.color=on?"#67e8f9":"#e2e8f0";});}
   function hideBase(){document.querySelectorAll("[id^=\"view-\"]").forEach(function(v){v.classList.add("hidden");});var s=document.querySelector("main > section");if(s)s.style.display="none";var f=document.getElementById("farmingHubPanel");if(f)f.style.display="none";}
   function openAll(){currentSubKey="all";var ui=ensureTree();if(!ui)return;paint(ui.bar,"all");ui.bar.style.display="flex";hideBase();ui.sec.style.display="none";var mp=document.getElementById("missionGuidePanel");if(mp){mp.style.display="block";if(typeof renderMissionListOnly==="function")renderMissionListOnly();else if(typeof renderMissionPanel==="function")renderMissionPanel();}}
+  /* v41.28: 체크리스트 항목 -> 관련 카드 이동 (체크박스는 토글만, 텍스트 탭은 이동) */
+  var CHECK_LINKS={
+    chk_save:{card:"f_ch1_salim_final_check"},chk_buckme:{card:"f_ch1_money_buckme"},
+    chk_books:{card:"f_ch1_col_books"},chk_shirley:{card:"f_ch1_hid_shirley"},
+    chk_weapons:{tab:"weapons"},chk_no_car_waste:{card:"f_ch1_veh_ganado"},
+    ch2_chk_coffee:{card:"f_ch2_hidden_entry_order_1220"},ch2_chk_floor:{card:"f_ch2_money_floor"},
+    ch2_chk_bug_save:{card:"f_ch2_hidden_missing_tourists_1219"},ch2_chk_kelly:{card:"f_ch2_col_kelly"},
+    ch2_chk_watches:{card:"f_ch1_gear_watches"},
+    ch3_chk_vanessa:{card:"f_ch3_safehouse_bayside"},ch3_chk_bricked:{card:"f_ch3_hid_missable4_1212"},
+    ch3_chk_monty:{card:"f_ch3_gear_monty"},ch3_chk_heist_save:{q:"Cartel Heist"},
+    ch4_chk_felipe:{card:"f_ch4_hidden_hot_bad_driver_1219"},ch4_chk_shayna:{card:"f_ch4_hidden_hot_shayna_1219"},
+    ch4_chk_lmg6:{card:"f_ch4_gear_hot_francisco_lmg6_1219"},ch4_chk_buckme_freeze:{q:"BuckMe"},
+    ch5_chk_vc_baby:{card:"f_ch5_hid_vc_custody"},ch5_chk_honest_abe:{card:"f_ch5_money_ending"},
+    ch5_chk_custody_save:{card:"f_ch5_hid_vc_custody"},ch5_chk_ending_save:{card:"f_ch5_growth_best_ending"}
+  };
+  function goCheckLink(link){
+    if(!link)return;
+    if(link.card&&window.GTA6DeepLink&&window.GTA6DeepLink.openCard){window.GTA6DeepLink.openCard(link.card);return;}
+    if(link.tab){var b=document.querySelector('[data-tab="'+link.tab+'"]');if(b)b.click();return;}
+    if(link.q){var fb=document.getElementById("farmingHubTabBtn");if(fb)fb.click();
+      setTimeout(function(){var inp=document.getElementById("farmingSearchInput");
+        if(inp){inp.value=link.q;inp.dispatchEvent(new Event("input",{bubbles:true}));}},250);}
+  }
   function openCh(k){
     currentSubKey=k;var ui=ensureTree();if(!ui)return;paint(ui.bar,k);ui.bar.style.display="flex";hideBase();var mp=document.getElementById("missionGuidePanel");if(mp)mp.style.display="none";
     var info=META.find(function(x){return x.key===k;});if(!info)return;
@@ -4243,11 +4266,17 @@ button{ text-wrap:balance; }
     cBox.appendChild(cTop);
     info.checks.forEach(function(c){
       var checked=c.leg?!!leg.checks[c.id]:!!prog[c.id];
-      var lbl=mk("label","display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid "+(checked?"rgba(16,185,129,0.35)":"rgba(255,255,255,0.09)")+";background:"+(checked?"rgba(16,185,129,0.08)":"rgba(2,6,23,0.72)")+";cursor:pointer;margin-top:6px;");
-      var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.style.cssText="margin-top:2px;width:16px;height:16px;accent-color:#10b981;";
+      var row=mk("div","display:flex;align-items:stretch;gap:2px;padding:4px 6px 4px 11px;border-radius:11px;border:1px solid "+(checked?"rgba(16,185,129,0.35)":"rgba(255,255,255,0.09)")+";background:"+(checked?"rgba(16,185,129,0.08)":"rgba(2,6,23,0.72)")+";margin-top:6px;");
+      var lbl=mk("label","display:flex;align-items:center;padding:6px 8px 6px 0;cursor:pointer;");
+      lbl.setAttribute("aria-label",c.label+" 체크");
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.style.cssText="width:20px;height:20px;accent-color:#10b981;cursor:pointer;";
       cb.addEventListener("change",function(){if(c.leg){var cur=rL();cur.checks[c.id]=cb.checked;wLC(cur.checks);}else{var p=rP();p[c.id]=cb.checked;wP(p);}openCh(k);});
-      var sp=mk("span","font-size:12px;font-weight:700;color:"+(checked?"#86efac":"#f1f5f9")+";"+(checked?"text-decoration:line-through;opacity:0.8;":""),c.label);
-      lbl.appendChild(cb);lbl.appendChild(sp);cBox.appendChild(lbl);
+      lbl.appendChild(cb);row.appendChild(lbl);
+      var link=CHECK_LINKS[c.id];
+      var sp=mk(link?"button":"span","flex:1 1 auto;min-width:0;text-align:left;background:none;border:none;padding:8px 2px;font-size:12.5px;font-weight:700;line-height:1.45;word-break:keep-all;color:"+(checked?"#86efac":"#f1f5f9")+";"+(checked?"text-decoration:line-through;opacity:0.8;":"")+(link?"cursor:pointer;":""),c.label+(link?"  ›":""));
+      if(link){sp.type="button";sp.setAttribute("data-check-link",c.id);sp.setAttribute("aria-label",c.label+" 관련 카드로 이동");
+        (function(l){sp.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();goCheckLink(l);});})(link);}
+      row.appendChild(sp);cBox.appendChild(row);
     });
     sec.appendChild(cBox);
     var tBox=mk("div","margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(34,211,238,0.22);background:rgba(2,6,23,0.72);");
@@ -4305,7 +4334,10 @@ button{ text-wrap:balance; }
   function boot(){
     var ui=ensureTree();if(!ui)return;
     var mb=document.getElementById("missionTabBtn");
-    if(mb&&!mb.dataset.uniBound){mb.dataset.uniBound="1";mb.addEventListener("click",function(){setTimeout(openAll,40);});}
+    if(mb&&!mb.dataset.uniBound){mb.dataset.uniBound="1";mb.addEventListener("click",function(){setTimeout(function(){
+      if(window.__gta6NavPopstateAt&&Date.now()-window.__gta6NavPopstateAt<600&&currentSubKey&&currentSubKey.indexOf("ch")===0){openCh(currentSubKey);}
+      else openAll();
+    },40);});}
     document.querySelectorAll(".tab-btn,#goHomeBtn,#farmingHubTabBtn").forEach(function(el){if(el.dataset.uniHide)return;el.dataset.uniHide="1";el.addEventListener("click",function(){currentSubKey="all";ui.bar.style.display="none";ui.sec.style.display="none";});});
   }
   if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){setTimeout(boot,250);});}else{setTimeout(boot,250);}
@@ -4356,6 +4388,29 @@ button{ text-wrap:balance; }
   function paint(bar,k){if(!bar)return;bar.querySelectorAll("[data-sub-key]").forEach(function(b){var on=b.dataset.subKey===k;b.style.borderColor=on?"rgba(34,211,238,0.55)":"rgba(255,255,255,0.14)";b.style.background=on?"rgba(34,211,238,0.2)":"rgba(255,255,255,0.05)";b.style.color=on?"#67e8f9":"#e2e8f0";});}
   function hideBase(){document.querySelectorAll("[id^=\"view-\"]").forEach(function(v){v.classList.add("hidden");});var s=document.querySelector("main > section");if(s)s.style.display="none";var f=document.getElementById("farmingHubPanel");if(f)f.style.display="none";}
   function openAll(){activeSub="all";var ui=ensureTree();if(!ui)return;paint(ui.bar,"all");ui.bar.style.display="flex";hideBase();ui.sec.style.display="none";var mp=document.getElementById("missionGuidePanel");if(mp){mp.style.display="block";if(typeof renderMissionListOnly==="function")renderMissionListOnly();else if(typeof renderMissionPanel==="function")renderMissionPanel();}}
+  /* v41.28: 체크리스트 항목 -> 관련 카드 이동 (체크박스는 토글만, 텍스트 탭은 이동) */
+  var CHECK_LINKS={
+    chk_save:{card:"f_ch1_salim_final_check"},chk_buckme:{card:"f_ch1_money_buckme"},
+    chk_books:{card:"f_ch1_col_books"},chk_shirley:{card:"f_ch1_hid_shirley"},
+    chk_weapons:{tab:"weapons"},chk_no_car_waste:{card:"f_ch1_veh_ganado"},
+    ch2_chk_coffee:{card:"f_ch2_hidden_entry_order_1220"},ch2_chk_floor:{card:"f_ch2_money_floor"},
+    ch2_chk_bug_save:{card:"f_ch2_hidden_missing_tourists_1219"},ch2_chk_kelly:{card:"f_ch2_col_kelly"},
+    ch2_chk_watches:{card:"f_ch1_gear_watches"},
+    ch3_chk_vanessa:{card:"f_ch3_safehouse_bayside"},ch3_chk_bricked:{card:"f_ch3_hid_missable4_1212"},
+    ch3_chk_monty:{card:"f_ch3_gear_monty"},ch3_chk_heist_save:{q:"Cartel Heist"},
+    ch4_chk_felipe:{card:"f_ch4_hidden_hot_bad_driver_1219"},ch4_chk_shayna:{card:"f_ch4_hidden_hot_shayna_1219"},
+    ch4_chk_lmg6:{card:"f_ch4_gear_hot_francisco_lmg6_1219"},ch4_chk_buckme_freeze:{q:"BuckMe"},
+    ch5_chk_vc_baby:{card:"f_ch5_hid_vc_custody"},ch5_chk_honest_abe:{card:"f_ch5_money_ending"},
+    ch5_chk_custody_save:{card:"f_ch5_hid_vc_custody"},ch5_chk_ending_save:{card:"f_ch5_growth_best_ending"}
+  };
+  function goCheckLink(link){
+    if(!link)return;
+    if(link.card&&window.GTA6DeepLink&&window.GTA6DeepLink.openCard){window.GTA6DeepLink.openCard(link.card);return;}
+    if(link.tab){var b=document.querySelector('[data-tab="'+link.tab+'"]');if(b)b.click();return;}
+    if(link.q){var fb=document.getElementById("farmingHubTabBtn");if(fb)fb.click();
+      setTimeout(function(){var inp=document.getElementById("farmingSearchInput");
+        if(inp){inp.value=link.q;inp.dispatchEvent(new Event("input",{bubbles:true}));}},250);}
+  }
   function openCh(k){
     activeSub=k;var ui=ensureTree();if(!ui)return;paint(ui.bar,k);ui.bar.style.display="flex";hideBase();var mp=document.getElementById("missionGuidePanel");if(mp)mp.style.display="none";
     var info=META.find(function(x){return x.key===k;});if(!info)return;
@@ -4371,11 +4426,17 @@ button{ text-wrap:balance; }
     cBox.appendChild(cTop);
     info.checks.forEach(function(c){
       var checked=c.leg?!!leg.checks[c.id]:!!prog[c.id];
-      var lbl=mk("label","display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid "+(checked?"rgba(16,185,129,0.35)":"rgba(255,255,255,0.09)")+";background:"+(checked?"rgba(16,185,129,0.08)":"rgba(2,6,23,0.72)")+";cursor:pointer;margin-top:6px;");
-      var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.style.cssText="margin-top:2px;width:16px;height:16px;accent-color:#10b981;";
+      var row=mk("div","display:flex;align-items:stretch;gap:2px;padding:4px 6px 4px 11px;border-radius:11px;border:1px solid "+(checked?"rgba(16,185,129,0.35)":"rgba(255,255,255,0.09)")+";background:"+(checked?"rgba(16,185,129,0.08)":"rgba(2,6,23,0.72)")+";margin-top:6px;");
+      var lbl=mk("label","display:flex;align-items:center;padding:6px 8px 6px 0;cursor:pointer;");
+      lbl.setAttribute("aria-label",c.label+" 체크");
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=checked;cb.style.cssText="width:20px;height:20px;accent-color:#10b981;cursor:pointer;";
       cb.addEventListener("change",function(){if(c.leg){var cur=rL();cur.checks[c.id]=cb.checked;wLC(cur.checks);}else{var p=rP();p[c.id]=cb.checked;wP(p);}openCh(k);});
-      var sp=mk("span","font-size:12px;font-weight:700;color:"+(checked?"#86efac":"#f1f5f9")+";"+(checked?"text-decoration:line-through;opacity:0.8;":""),c.label);
-      lbl.appendChild(cb);lbl.appendChild(sp);cBox.appendChild(lbl);
+      lbl.appendChild(cb);row.appendChild(lbl);
+      var link=CHECK_LINKS[c.id];
+      var sp=mk(link?"button":"span","flex:1 1 auto;min-width:0;text-align:left;background:none;border:none;padding:8px 2px;font-size:12.5px;font-weight:700;line-height:1.45;word-break:keep-all;color:"+(checked?"#86efac":"#f1f5f9")+";"+(checked?"text-decoration:line-through;opacity:0.8;":"")+(link?"cursor:pointer;":""),c.label+(link?"  ›":""));
+      if(link){sp.type="button";sp.setAttribute("data-check-link",c.id);sp.setAttribute("aria-label",c.label+" 관련 카드로 이동");
+        (function(l){sp.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();goCheckLink(l);});})(link);}
+      row.appendChild(sp);cBox.appendChild(row);
     });
     sec.appendChild(cBox);
     var tBox=mk("div","margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(34,211,238,0.22);background:rgba(2,6,23,0.72);");
@@ -4430,7 +4491,11 @@ button{ text-wrap:balance; }
   function boot(){
     var ui=ensureTree();if(!ui)return;
     var mb=document.getElementById("missionTabBtn");
-    if(mb&&!mb.dataset.finalSub){mb.dataset.finalSub="1";mb.addEventListener("click",function(){setTimeout(openAll,40);});}
+    if(mb&&!mb.dataset.finalSub){mb.dataset.finalSub="1";mb.addEventListener("click",function(){setTimeout(function(){
+      /* v41.28: 뒤로/앞으로 복원으로 미션 탭에 돌아온 경우 보던 챕터 체크리스트 유지 */
+      if(window.__gta6NavPopstateAt&&Date.now()-window.__gta6NavPopstateAt<600&&activeSub&&activeSub.indexOf("ch")===0){openCh(activeSub);}
+      else openAll();
+    },40);});}
     document.querySelectorAll(".tab-btn,#goHomeBtn,#farmingHubTabBtn").forEach(function(el){if(el.dataset.finalHide)return;el.dataset.finalHide="1";el.addEventListener("click",function(){activeSub="all";ui.bar.style.display="none";ui.sec.style.display="none";});});
   }
   if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){setTimeout(boot,250);});}else{setTimeout(boot,250);}
