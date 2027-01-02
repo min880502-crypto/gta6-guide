@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.28 (1/2)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.29 (1/2)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오늘 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 업데이트 · 최종 갱신 시각 기준</span>
-            <span class="text-slate-400">최종 갱신 2027-01-02 15:38 KST</span>
+            <span class="text-slate-400">최종 갱신 2027-01-02 15:50 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 챕터 1 관광사기 전 점검 내용은 홈 아래쪽 접힌 아카이브에 그대로 있어요.
@@ -393,7 +393,7 @@ button{ text-wrap:balance; }
             <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 09:00 공략 반영 현황</h2>
             <p class="mt-1 text-xs text-slate-400">각 뉴스 카드를 터치하면 전체 요약과 플레이어 영향 분석 상세 창이 열립니다.</p>
           </div>
-          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-02 15:38 KST</span>
+          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-02 15:50 KST</span>
         </div>
         <div id="fullNewsList" class="mt-4 grid gap-3.5 sm:grid-cols-2"></div>
       </section>
@@ -10933,5 +10933,174 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
 /* === HOME_STATIC_FIX_END === */
 </script>
 
+
+<script id="gta6RelatedLinksModule">
+/* v41.29: 관련 항목 언급 -> 상세 카드/탭/검색 이동 (체크리스트 링크 일반화)
+   + 기간 한정 버튼을 함께 보기 그룹 상단에 고정 */
+(function(){
+  'use strict';
+  var LINKS=[
+    ['Kingpin Bowling',{card:'f_ch2_gear_kingpin_bowling_0102'}],
+    ['Palmer Fishing Warehouse',{card:'f_ch2_gear_palmer_golden_kz59_1222'}],
+    ['Watson Bay',{card:'f_ch2_gear_hot_watsonbay_1216'}],
+    ['Missing Tourists',{card:'f_ch2_hidden_missing_tourists_1219'}],
+    ['Coffee Break',{card:'f_ch2_hidden_entry_order_1220'}],
+    ['Checking Out',{card:'f_ch2_hidden_starlet_sweep_1221'}],
+    ['Daily Driver',{q:'Daily Driver'}],
+    ['Slam Dunk',{q:'Slam Dunk'}],
+    ['Cartel Heist',{q:'Cartel Heist'}],
+    ['Tourist Trap',{mq:'Tourist Trap'}],
+    ['관광사기',{card:'f_ch1_salim_final_check'}],
+    ['관광 사기',{card:'f_ch1_salim_final_check'}],
+    ['Stick Ups',{card:'f_ch2_money_stickups_shops_1225'}],
+    ['전문가 팁 8종',{card:'f_ch2_growth_expert_tips8_1221'}],
+    ['전문가 팁',{card:'f_ch2_growth_expert_tips8_1221'}],
+    ['명품 시계 7종',{card:'f_ch1_gear_watches'}],
+    ['명품 시계',{card:'f_ch1_gear_watches'}],
+    ['Kelly County 명상',{card:'f_ch2_col_kelly'}],
+    ['명상 포인트',{card:'f_ch2_col_kelly'}],
+    ['마룻바닥',{card:'f_ch2_money_floor'}],
+    ['비상금',{card:'f_ch2_money_floor'}],
+    ['실종자 사건',{card:'f_ch2_hidden_missing_tourists_1219'}],
+    ['실종자',{card:'f_ch2_hidden_missing_tourists_1219'}],
+    ['Moses 차량',{card:'f_ch2_money_moses_steal_list_1221'}],
+    ['모제스',{card:'f_ch2_money_moses_steal_list_1221'}],
+    ['Moses',{card:'f_ch2_money_moses_steal_list_1221'}],
+    ['Randy',{card:'f_ch2_veh_cheap_garage_randy_1211'}],
+    ['랜디',{card:'f_ch2_veh_cheap_garage_randy_1211'}],
+    ['Dunk',{q:'Dunk 장물'}],
+    ['덩크',{q:'Dunk 장물'}],
+    ['Tyrone',{card:'f_ch3_money_hot_tyrone_labs_1219'}],
+    ['타이론',{card:'f_ch3_money_hot_tyrone_labs_1219'}],
+    ['WAiNK',{card:'f_ch1_hidden_hot_waink_scanner_1213'}],
+    ['Fleeca',{card:'f_ch3_money_fleeca_oceanbeach_1231'}],
+    ['Lombank',{card:'f_ch3_money_hot_lombank_1216'}],
+    ['Snap Gun',{card:'f_ch3_gear_snapgun'}],
+    ['스냅 건',{card:'f_ch3_gear_snapgun'}],
+    ['Key Cloner',{q:'Key Cloner'}],
+    ['키 클로너',{q:'Key Cloner'}],
+    ['BuckMe',{card:'f_ch1_money_buckme'}],
+    ['전당포',{card:'f_ch2_money_pawn_circuit_1220'}],
+    ['낚시 노하우',{card:'f_ch2_growth_fishing_howto_1229'}],
+    ['낚시',{card:'f_ch2_growth_fishing_howto_1229'}],
+    ['올드 골리앗',{card:'f_ch2_hidden_old_goliath_waink_0102'}],
+    ['네 기사 수수께끼',{card:'f_ch3_hidden_four_knights_riddle_0102'}],
+    ['바이스 시티 포털',{card:'f_ch5_hidden_vicecity_portal_0102'}],
+    ['옥상 바',{card:'f_ch4_hidden_oceanview_rooftop_trophy_0102'}],
+    ['전설 무기 도감',{tab:'weapons'}],
+    ['전설 무기',{tab:'weapons'}],
+    ['무기 등급표',{btn:'gta6WeaponTierTabBtn'}],
+    ['무기 등급',{btn:'gta6WeaponTierTabBtn'}],
+    ['금고·수집',{tab:'safes'}],
+    ['금고 코드',{tab:'safes'}],
+    ['도감·수집품',{tab:'codex'}],
+    ['수집품 도감',{tab:'codex'}],
+    ['조작·치트키',{btn:'cheatTabBtn'}],
+    ['치트키',{btn:'cheatTabBtn'}],
+    ['단축키',{btn:'cheatTabBtn'}],
+    ['격투 기술',{btn:'cheatTabBtn'}],
+    ['전술 지도',{tab:'map'}],
+    ['파밍 탭',{btn:'farmingHubTabBtn'}],
+    ['미션 탭',{btn:'missionTabBtn'}],
+    ['동선 탭',{btn:'gta6FlowTabBtn'}]
+  ];
+  var AREAS=[
+    ['home','#view-home'],['flow','#view-flow'],['mission','#missionGuidePanel'],
+    ['news','#view-news'],['news','#newsModal'],['farming','#farmingHubPanel'],
+    ['safes','#view-safes'],['codex','#view-codex'],['weapons','#view-weapons'],
+    ['tier','#view-weapontier'],['cheat','#cheatKeysPanel'],['map','#view-map']
+  ];
+  function go(link){
+    if(link.card&&window.GTA6DeepLink&&window.GTA6DeepLink.openCard){
+      /* 파밍 안에서 카드로 점프할 때도 뒤로가기가 원래 위치로 오게 엔트리 1개 추가 */
+      var panel=document.getElementById('farmingHubPanel');
+      if(panel&&panel.getClientRects().length&&getComputedStyle(panel).display!=='none'){
+        try{var st=Object.assign({},history.state||{},{scrollY:Math.round(window.scrollY)});history.pushState(st,'',location.href);}catch(e){}
+      }
+      window.GTA6DeepLink.openCard(link.card);return;}
+    if(link.tab){var b=document.querySelector('#mainTabs [data-tab="'+link.tab+'"]')||document.querySelector('[data-tab="'+link.tab+'"]');if(b)b.click();return;}
+    if(link.btn){var bb=document.getElementById(link.btn);if(bb)bb.click();return;}
+    if(link.q){var fb=document.getElementById('farmingHubTabBtn');if(fb)fb.click();
+      setTimeout(function(){var inp=document.getElementById('farmingSearchInput');
+        if(inp){inp.value=link.q;inp.dispatchEvent(new Event('input',{bubbles:true}));}},250);return;}
+    if(link.mq){var mb=document.getElementById('missionTabBtn');if(mb)mb.click();
+      setTimeout(function(){var inp=document.getElementById('missionSearchInput');
+        if(inp){inp.value=link.mq;inp.dispatchEvent(new Event('input',{bubbles:true}));}},250);}
+  }
+  function skipNode(node){
+    var el=node.parentElement; if(!el)return true;
+    if(el.closest('a,button,input,label,select,textarea,script,style,[data-check-link],.gta6-rel-link,#mainTabs,#headerActionRow'))return true;
+    return false;
+  }
+  var scanning=false;
+  function scan(){
+    if(scanning)return; scanning=true;
+    try{
+      AREAS.forEach(function(pair){
+        var root=document.querySelector(pair[1]); if(!root)return;
+        var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+        var nodes=[]; var n;
+        while((n=walker.nextNode())){ if(n.nodeValue&&n.nodeValue.trim().length>=2&&!skipNode(n))nodes.push(n); }
+        nodes.forEach(function(node){
+          /* 파밍 카드 제목·요약 줄은 어지럽지 않게, 자세히 보기(단계·팁) 안 언급만 연결 */
+          if(pair[0]==='farming'){var det=node.parentElement.closest('details');if(!det||!det.open)return;}
+          var text=node.nodeValue;
+          for(var i=0;i<LINKS.length;i++){
+            var term=LINKS[i][0], link=LINKS[i][1];
+            var idx=text.toLowerCase().indexOf(term.toLowerCase());
+            if(idx<0)continue;
+            /* 자기 카드 안 자기 언급은 링크하지 않음 */
+            var cardEl=node.parentElement.closest('[data-fcheck]');
+            if(link.card&&cardEl&&cardEl.getAttribute('data-fcheck')===link.card)continue;
+            var before=text.slice(0,idx), match=text.slice(idx,idx+term.length), after=text.slice(idx+term.length);
+            var frag=document.createDocumentFragment();
+            if(before)frag.appendChild(document.createTextNode(before));
+            var btn=document.createElement('button');
+            btn.type='button'; btn.className='gta6-rel-link';
+            btn.setAttribute('data-rel-area',pair[0]);
+            btn.setAttribute('data-rel-term',term);
+            btn.setAttribute('aria-label',match+' 관련 상세로 이동');
+            btn.style.cssText='display:inline;background:none;border:none;padding:0;margin:0;font:inherit;font-weight:800;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;word-break:keep-all;';
+            btn.textContent=match+'›';
+            (function(l){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(l);});})(link);
+            frag.appendChild(btn);
+            if(after)frag.appendChild(document.createTextNode(after));
+            node.parentNode.replaceChild(frag,node);
+            break;
+          }
+        });
+      });
+    }finally{scanning=false;}
+  }
+  /* 기간 한정 버튼: 함께 보기 그룹(파밍 상단)으로 고정, 줄 맞춤 유지 */
+  function placeMissable(){
+    var panel=document.getElementById('farmingHubPanel');
+    var bar=document.getElementById('gta6AbsorbBar');
+    if(panel&&bar&&panel.firstChild!==bar)panel.insertBefore(bar,panel.firstChild);
+    var btn=document.querySelector('#gta6MissableBar_1 .gta6-missable-toggle')||document.querySelector('.gta6-missable-toggle');
+    if(bar&&btn&&btn.parentElement!==bar){
+      btn.style.cssText+=';grid-column:1/-1;width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;word-break:keep-all;box-sizing:border-box;font-size:12.5px;';
+      bar.appendChild(btn);
+      var missBar=document.getElementById('gta6MissableBar_1');
+      if(missBar)missBar.style.cssText='display:flex;justify-content:center;margin:0 0 8px;';
+    }
+  }
+  var timer=null;
+  function schedule(){ if(timer)return; timer=setTimeout(function(){timer=null;placeMissable();scan();},350); }
+  function boot(){
+    placeMissable(); scan();
+    var obs=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes.length){schedule();return;} }
+    });
+    obs.observe(document.body,{childList:true,subtree:true});
+    document.addEventListener('click',function(){schedule();},true);
+    document.addEventListener('toggle',function(){schedule();},true);
+    setInterval(placeMissable,1500);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,600);});
+  else setTimeout(boot,600);
+  window.__gta6RelLinks={scan:scan,placeMissable:placeMissable,links:LINKS};
+})();
+</script>
 </body>
 </html>
