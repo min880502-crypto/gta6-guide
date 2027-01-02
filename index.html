@@ -263,7 +263,7 @@ button{ text-wrap:balance; }
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-black uppercase tracking-[0.18em] vice-gradient-text">VICE COMPANION</span>
-              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.23 (1/2)</span>
+              <span class="rounded-full border border-pink-400/30 bg-pink-500/15 px-2 py-0.5 text-[10px] font-bold text-pink-300">v41.24 (1/2)</span>
               <span id="gta6ChapterBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300" style="white-space:nowrap;">PS5 SLIM · CH.1</span>
             </div>
             <h1 class="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">GTA 6 한국어 마스터 공략 앱</h1>
@@ -307,7 +307,7 @@ button{ text-wrap:balance; }
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-bold text-cyan-300">오늘 브리핑 반영됨</span>
             <span class="rounded-lg bg-pink-500/15 px-2.5 py-1 font-bold text-pink-300">매일 업데이트 · 최종 갱신 시각 기준</span>
-            <span class="text-slate-400">최종 갱신 2027-01-02 10:15 KST</span>
+            <span class="text-slate-400">최종 갱신 2027-01-02 13:03 KST</span>
           </div>
           <p id="currentPositionText" class="text-xs leading-relaxed text-slate-300 sm:text-sm">
             현재 위치: <strong class="text-white">챕터 2 진행 중</strong> · 아래에서 현재 챕터를 고르면 오늘 챙길 미스어블이 그 챕터 기준으로 표시돼요. 챕터 1 관광사기 전 점검 내용은 홈 아래쪽 접힌 아카이브에 그대로 있어요.
@@ -393,7 +393,7 @@ button{ text-wrap:balance; }
             <h2 class="text-lg font-extrabold text-white">📰 오늘의 GTA 6 뉴스 & 09:00 공략 반영 현황</h2>
             <p class="mt-1 text-xs text-slate-400">각 뉴스 카드를 터치하면 전체 요약과 플레이어 영향 분석 상세 창이 열립니다.</p>
           </div>
-          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-02 10:15 KST</span>
+          <span class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200">최종 갱신 2027-01-02 13:03 KST</span>
         </div>
         <div id="fullNewsList" class="mt-4 grid gap-3.5 sm:grid-cols-2"></div>
       </section>
@@ -3516,17 +3516,33 @@ button{ text-wrap:balance; }
    /* === FARMING_DATA_END === */
   window.FARMING_ITEMS = FARMING_ITEMS;
 
+  /* v41.24 파밍 표시 개편: 데이터 무손실, 표시만 재구성.
+     상태 배지(지금 가능/조건 필요/아직 불가/챕터 미검증)는 카드 본문 근거로
+     자동 판정하고, 원본 제목·단계·팁은 접힌 상세에 그대로 보존한다. */
   const CATS = [
-    { id: 'all', label: '🌐 전체' },
-    { id: 'money', label: '💰 자금 파밍' },
-    { id: 'gear', label: '🔫 장비·무기' },
+    { id: 'all', label: '전체' },
+    { id: 'money', label: '💰 돈' },
+    { id: 'growth', label: '📈 영구 성장' },
+    { id: 'gear', label: '🔫 무기·장비' },
+    { id: 'vehicle', label: '🚗 탈것' },
     { id: 'safe', label: '🔐 금고·코드' },
-    { id: 'collectible', label: '📦 히든 수집품' },
-    { id: 'hidden', label: '🕵️ 히든 미션' },
-    { id: 'vehicle', label: '🏠 거점·차량' }
+    { id: 'collectible', label: '📦 수집품' },
+    { id: 'collect', label: '🗂️ 수집·기록' },
+    { id: 'hidden', label: '🕵️ 숨은 이야기' }
   ];
+  const CAT_RANK = { money: 0, growth: 0, gear: 1, vehicle: 1, safe: 1, collectible: 2, collect: 2, hidden: 2 };
+  const STATUS = {
+    now:        { label: '✅ 지금 가능',   bg: 'rgba(16,185,129,0.22)', fg: '#6ee7b7', rank: 0 },
+    cond:       { label: '🔑 조건 필요',   bg: 'rgba(245,158,11,0.22)', fg: '#fcd34d', rank: 1 },
+    unverified: { label: '❓ 챕터 미검증', bg: 'rgba(148,163,184,0.22)', fg: '#cbd5e1', rank: 2 },
+    later:      { label: '🔒 아직 불가',   bg: 'rgba(244,63,94,0.20)',  fg: '#fda4af', rank: 3 }
+  };
 
-  let fState = { cat: 'all', ch: 'all', tag: 'all', q: '' };
+  function manualChapter() {
+    try { const n = Number(localStorage.getItem('gta6_manual_chapter_v1')); return (n >= 1 && n <= 5) ? n : 2; }
+    catch (e) { return 2; }
+  }
+  let fState = { cat: 'all', ch: String(manualChapter()), tag: 'all', status: 'now', q: '' };
 
   function loadProgress() {
     try { return JSON.parse(localStorage.getItem(FARMING_STORAGE_KEY) || '{}'); }
@@ -3542,6 +3558,61 @@ button{ text-wrap:balance; }
     }[c]));
   }
 
+  const UNV_RE = /챕터\s*(판정\s*)?미검증|챕터[^.]{0,12}미확정|접근 시점 미확정|해금[^.]{0,12}미검증/;
+  const GATE_RE = /해금|완료 후|이후부터|끝나면|등록은|등록 가능|등록 불가|전환 후|부터 가능|후 가능|미션[^.]{0,16}후|Coffee Break|Daily Driver|Slam Dunk|Checking Out|캐릭터 전환/;
+  const MISSION_RE = /Coffee Break|Daily Driver|Slam Dunk|Checking Out|Girls|Prepare for Vice|Dealer|Kitty|Crosstown|Heders|Welcome to Vice|Tourist Trap|Gear Up|Unwanted|Island Dreams/;
+
+  function sentencesOf(it) {
+    const out = [];
+    [it.title || ''].concat(it.steps || []).concat([it.tip || '']).forEach(src => {
+      String(src).split(/(?<=[.!?])\s+|·|\n/).forEach(p => { p = p.trim(); if (p) out.push(p); });
+    });
+    return out;
+  }
+  function conditionLine(it) {
+    const cands = [];
+    sentencesOf(it).forEach(p => {
+      if (!GATE_RE.test(p)) return;
+      let score = 0;
+      if (MISSION_RE.test(p)) score += 5;
+      if (/등록은 챕터|챕터 \d 등록|챕터 \d부터|챕터 \d 이후/.test(p)) score += 5;
+      if (p.indexOf('해금') !== -1) score += 3;
+      if (p.indexOf('완료 후') !== -1 || p.indexOf('이후') !== -1) score += 2;
+      if (p.length > 110) score -= 2;
+      if (p.indexOf('조건은 보고') !== -1) score -= 5;
+      cands.push({ score: score, len: p.length, text: p });
+    });
+    if (!cands.length) return '';
+    cands.sort((a, b) => (b.score - a.score) || (a.len - b.len));
+    const t = cands[0].text;
+    return t.length > 110 ? t.slice(0, 110) + '…' : t;
+  }
+  function statusOf(it, cur) {
+    const txt = (it.title || '') + ' ' + (it.tip || '');
+    if (UNV_RE.test(txt)) return 'unverified';
+    if (Number(it.ch) > cur) return 'later';
+    if (Number(it.ch) < cur) return it.missable ? 'cond' : 'now';
+    return conditionLine(it) ? 'cond' : 'now';
+  }
+  function conditionText(it, cur, status) {
+    const line = conditionLine(it);
+    if (status === 'later') return '챕터 ' + it.ch + '부터 (내 챕터 ' + cur + ')' + (line ? ' · ' + line : '');
+    if (status === 'unverified') return '챕터 판정 미검증 — 상세 근거 확인 필요' + (line ? ' · ' + line : '');
+    if (status === 'cond') {
+      if (Number(it.ch) < cur && it.missable) return '지난 챕터(챕터 ' + it.ch + ') 미스어블 — 이미 놓쳤을 수 있음' + (line ? ' · ' + line : '');
+      return line || '해금 조건 있음 — 상세 확인';
+    }
+    return line ? '지금 가능 · ' + line : '챕터 ' + it.ch + '에서 바로 가능 (별도 해금 조건 표기 없음)';
+  }
+  function cleanTitle(title) {
+    let t = String(title || '');
+    t = t.replace(/^🔥\s*/, '').replace(/^⚠️\s*/, '');
+    t = t.replace(/^챕터 \d 핫 발굴\s*—\s*/, '');
+    t = t.replace(/\(([^)]*(저장|미검증|보고|보강|첫 보도|핫|조사|신규|재조명|누락|교정|정정)[^)]*)\)/g, '');
+    t = t.replace(/\s{2,}/g, ' ').replace(/[\s·,—-]+$/, '').trim();
+    return t || String(title || '');
+  }
+
   function renderFarmingList(preserveOpen) {
     const box = document.getElementById('farmingHubList');
     const stat = document.getElementById('farmingHubStat');
@@ -3555,12 +3626,20 @@ button{ text-wrap:balance; }
     }
 
     const prog = loadProgress();
+    const cur = manualChapter();
     const q = (fState.q || '').trim().toLowerCase();
     const total = FARMING_ITEMS.length;
     const done = FARMING_ITEMS.filter(it => prog[it.id]).length;
     if (stat) stat.textContent = '완료 ' + done + ' / ' + total;
     const maxUpdated = FARMING_ITEMS.reduce((mx, it) => (it.updatedAt && it.updatedAt > mx ? it.updatedAt : mx), '');
     const recentCutoff = maxUpdated ? new Date(new Date(maxUpdated + 'T00:00:00').getTime() - 86400000).toISOString().slice(0, 10) : '';
+
+    const counts = { now: 0, cond: 0, later: 0, unverified: 0 };
+    FARMING_ITEMS.forEach(it => { counts[statusOf(it, cur)]++; });
+    const summaryHtml = '<div style="margin-top:10px;padding:9px 11px;border-radius:11px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.10);color:#d1fae5;font-size:12px;font-weight:700;line-height:1.6;word-break:keep-all;">'
+      + '내 챕터 <b>챕터 ' + cur + '</b> 기준 (전체 ' + total + '개): ✅ 지금 가능 ' + counts.now
+      + ' · 🔑 조건 필요 ' + counts.cond + ' · 🔒 아직 불가 ' + counts.later + ' · ❓ 챕터 미검증 ' + counts.unverified
+      + '<br><span style="color:#94a3b8;font-weight:600;">상태는 카드 본문 근거로 자동 판정한 거라, 조건 줄과 상세를 같이 봐줘. 기본 화면은 내 챕터의 “지금 가능”부터 보여줘.</span></div>';
 
     const chapters = [1, 2, 3, 4, 5];
     let matched = 0;
@@ -3570,13 +3649,14 @@ button{ text-wrap:balance; }
       const list = FARMING_ITEMS.filter(it => {
         if (Number(it.ch) !== chNum) return false;
         if (fState.cat !== 'all' && it.cat !== fState.cat) return false;
+        if (fState.status !== 'all' && statusOf(it, cur) !== fState.status) return false;
         if (fState.tag === 'missable' && !it.missable) return false;
         if (fState.tag === 'save' && !it.saveWarn) return false;
         if (fState.tag === 'todo' && prog[it.id]) return false;
         if (fState.tag === 'reels' && !it.ig) return false;
         if (fState.tag === 'recent' && !(it.updatedAt && it.updatedAt >= recentCutoff)) return false;
         if (q) {
-          const hay = [it.title, it.region, it.code, it.reward, it.tip, (it.steps || []).join(' ')].join(' ').toLowerCase();
+          const hay = [it.title, cleanTitle(it.title), it.region, it.code, it.reward, it.tip, (it.steps || []).join(' ')].join(' ').toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
         return true;
@@ -3584,25 +3664,41 @@ button{ text-wrap:balance; }
       if (list.length === 0) return '';
       matched += list.length;
 
-      const isLocked = chNum > 1;
+      list.sort((a, b) => {
+        const ma = (a.missable && !prog[a.id]) ? 0 : 1;
+        const mb = (b.missable && !prog[b.id]) ? 0 : 1;
+        if (ma !== mb) return ma - mb;
+        const ca = CAT_RANK[a.cat] != null ? CAT_RANK[a.cat] : 2;
+        const cb = CAT_RANK[b.cat] != null ? CAT_RANK[b.cat] : 2;
+        if (ca !== cb) return ca - cb;
+        const sa = STATUS[statusOf(a, cur)].rank;
+        const sb = STATUS[statusOf(b, cur)].rank;
+        if (sa !== sb) return sa - sb;
+        const da = prog[a.id] ? 1 : 0;
+        const db = prog[b.id] ? 1 : 0;
+        if (da !== db) return da - db;
+        return String(a.title).localeCompare(String(b.title), 'ko');
+      });
+
       const openAttr = (preserveOpen && chNum in openChapters) ? (openChapters[chNum] ? 'open' : '') : 'open';
-      const chBadge = isLocked
-        ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">⚠️ 스포일러 주의 · 터치해서 열기</span>'
-        : '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:10px;font-weight:800;">현재 진행 구간</span>';
+      const chBadge = chNum === cur
+        ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:10px;font-weight:800;">내 챕터</span>'
+        : (chNum > cur
+          ? '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.45);color:#fda4af;font-size:10px;font-weight:800;">아직 불가 구간</span>'
+          : '<span style="margin-left:6px;padding:2px 8px;border-radius:9999px;background:rgba(148,163,184,0.18);border:1px solid rgba(148,163,184,0.45);color:#cbd5e1;font-size:10px;font-weight:800;">지난 챕터</span>');
 
       const cards = list.map(it => {
         const checked = !!prog[it.id];
         const catMeta = CATS.find(c => c.id === it.cat) || { label: it.cat };
+        const status = statusOf(it, cur);
+        const st = STATUS[status];
+        const generalUnv = ((it.title || '') + (it.tip || '')).indexOf('미검증') !== -1;
         const badges = [
-          '<span style="padding:2px 6px;border-radius:6px;background:rgba(15,118,110,0.22);color:#5eead4;font-size:10px;font-weight:900;">챕터 ' + escHtml(it.ch) + '</span>',
+          '<span style="padding:2px 7px;border-radius:6px;background:' + st.bg + ';color:' + st.fg + ';font-size:10.5px;font-weight:900;">' + st.label + '</span>',
           '<span style="padding:2px 6px;border-radius:6px;background:rgba(34,211,238,0.15);color:#67e8f9;font-size:10px;font-weight:800;">' + escHtml(catMeta.label) + '</span>',
-          it.reward ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:10px;font-weight:800;">' + escHtml(it.reward) + '</span>' : '',
-          it.code ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.2);color:#e9d5ff;font-size:10px;font-weight:800;">🔑 ' + escHtml(it.code) + '</span>' : '',
           it.missable ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.2);color:#fcd34d;font-size:10px;font-weight:800;">⚠️ 미스어블</span>' : '',
-          it.saveWarn ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(244,63,94,0.2);color:#fda4af;font-size:10px;font-weight:800;">수동 저장</span>' : '',
-          it.updatedAt ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(148,163,184,0.16);color:#cbd5e1;font-size:10px;font-weight:700;">' + escHtml(it.updatedAt) + '</span>' : '',
-          (it.updatedAt && recentCutoff && it.updatedAt >= recentCutoff) ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(34,211,238,0.2);color:#67e8f9;font-size:10px;font-weight:800;">🆕 최근</span>' : '',
-          ((it.title || '') + (it.tip || '')).indexOf('미검증') !== -1 ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.22);color:#fcd34d;font-size:10px;font-weight:800;">⚠️ 미검증</span>' : ((it.yt || it.ig) ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:10px;font-weight:800;">🎬 영상 있음</span>' : '')
+          it.code ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(168,85,247,0.2);color:#e9d5ff;font-size:10px;font-weight:800;">🔑 ' + escHtml(it.code) + '</span>' : '',
+          (generalUnv && status !== 'unverified') ? '<span style="padding:2px 6px;border-radius:6px;background:rgba(245,158,11,0.22);color:#fcd34d;font-size:10px;font-weight:800;">⚠️ 미검증 포함</span>' : ''
         ].filter(Boolean).join(' ');
 
         const stepsHtml = (it.steps && it.steps.length)
@@ -3613,49 +3709,58 @@ button{ text-wrap:balance; }
         const ytId = ytIdMatch ? ytIdMatch[1] : '';
         const mapKw = it.mapKw || '';
         const kwLabel = mapKw ? ' · ' + escHtml(mapKw.length > 26 ? mapKw.slice(0, 26) + '…' : mapKw) : '';
-        const oneLine = it.reward || (it.steps && it.steps[0]) || '';
-        const qSub = it.missable ? '챕터 ' + it.ch + ' 끝나기 전에 챙겼어?' : (((it.title || '').indexOf('🔥') === 0) ? '지금 핫한 거, 어떻게 하는 거야?' : '');
         const srcParts = [it.yt ? '유튜브 영상' : '', it.ig ? '인스타 릴스' : '', it.krMapUrl ? '한국어 지도(gta6map.kr)' : '', it.mapUrl ? '외부 지도' : ''].filter(Boolean);
         const srcLine = '출처: ' + (srcParts.length ? srcParts.join(' · ') : '링크 없음(본문 근거 표기)') + ' · 확인일 ' + (it.updatedAt || '미표기');
 
+        const line = (icon, label, text, color) => text
+          ? '<div style="font-size:12px;color:' + color + ';margin-top:3px;line-height:1.5;word-break:keep-all;">' + icon + ' <b>' + label + '</b> ' + escHtml(text) + '</div>'
+          : '';
+
         return '<div style="margin-top:8px;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,0.09);background:' + (checked ? 'rgba(16,185,129,0.08)' : 'rgba(15,23,42,0.8)') + ';">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
-            '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">' +
-              '<input type="checkbox" data-fcheck="' + escHtml(it.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:#10b981;">' +
-              '<div>' +
-                '<div style="font-size:13px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';' + (checked ? 'text-decoration:line-through;' : '') + '">' + escHtml(it.title) + '</div>' +
-                (it.region ? '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">📍 ' + escHtml(it.region) + '</div>' : '') +
-                (qSub ? '<div style="font-size:11px;font-weight:800;color:#fcd34d;margin-top:2px;">' + escHtml(qSub) + '</div>' : '') +
-                (oneLine ? '<div style="font-size:11.5px;font-weight:700;color:#a7f3d0;margin-top:2px;">→ ' + escHtml(oneLine) + '</div>' : '') +
+            '<label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;flex:1;min-width:220px;">' +
+              '<input type="checkbox" data-fcheck="' + escHtml(it.id) + '" ' + (checked ? 'checked' : '') + ' style="margin-top:3px;width:18px;height:18px;accent-color:#10b981;flex:0 0 auto;">' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="font-size:13.5px;font-weight:800;color:' + (checked ? '#86efac' : '#ffffff') + ';line-height:1.45;word-break:keep-all;' + (checked ? 'text-decoration:line-through;' : '') + '">' + escHtml(cleanTitle(it.title)) + '</div>' +
+                line('🎁', '보상', it.reward, '#a7f3d0') +
+                line('📍', '장소', it.region, '#cbd5e1') +
+                line('🔑', '조건', conditionText(it, cur, status), '#fde68a') +
               '</div>' +
             '</label>' +
             '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + badges + '</div>' +
           '</div>' +
-          stepsHtml +
-          (it.tip ? '<div style="margin-top:6px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;">💡 ' + escHtml(it.tip) + '</div>' : '') +
           '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">' +
-            '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:700;text-decoration:none;">▶ 유튜브 공략 ↗</a>' +
-            (it.ig ? '<a href="' + it.ig + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(217,70,239,0.14);border:1px solid rgba(217,70,239,0.35);color:#f5d0fe;font-size:10px;font-weight:700;text-decoration:none;">📸 릴스 ↗</a><button type="button" data-ig-copy="' + escHtml(it.ig) + '" title="릴스 링크 복사" style="padding:4px 8px;border-radius:7px;background:rgba(217,70,239,0.08);border:1px solid rgba(217,70,239,0.35);color:#f5d0fe;font-size:10px;font-weight:700;cursor:pointer;">🔗 링크 복사</button>' : '') + 
-            (ytId ? '<button type="button" data-yt-embed="' + ytId + '" data-yt-target="ytEmbed-' + escHtml(it.id) + '" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.28);border:1px solid rgba(244,63,94,0.55);color:#ffe4e6;font-size:10px;font-weight:800;cursor:pointer;">🎬 영상 보기</button>' : '') +
-            (it.krMapUrl ? '<a href="' + escHtml(it.krMapUrl) + '" target="_blank" rel="noopener noreferrer" title="한국어 지도(gta6map.kr)에서 해당 핀 위치로 바로 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(59,130,246,0.32);border:1.5px solid rgba(96,165,250,0.8);color:#eff6ff;font-size:11.5px;font-weight:900;text-decoration:none;">🇰🇷 한국어 지도 · ' + escHtml(it.krMapKw || '') + ' ↗</a>' : '') +
-            (it.mapUrl ? '<a href="' + escHtml(it.mapUrl) + '" target="_blank" rel="noopener noreferrer" title="외부 지도에서 해당 핀 위치로 바로 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(16,185,129,0.3);border:1.5px solid rgba(16,185,129,0.75);color:#ecfdf5;font-size:11.5px;font-weight:900;text-decoration:none;">🗺️ 지도에서 찾기' + kwLabel + ' ↗</a>' : '') +
+            '<a href="' + ytHref + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.36);color:#fecdd3;font-size:10px;font-weight:800;text-decoration:none;">▶ 유튜브</a>' +
+            (it.ig ? '<a href="' + it.ig + '" target="_blank" rel="noopener noreferrer" style="padding:4px 8px;border-radius:7px;background:rgba(217,70,239,0.14);border:1px solid rgba(217,70,239,0.35);color:#f5d0fe;font-size:10px;font-weight:800;text-decoration:none;">📸 릴스</a>' : '') +
+            (ytId ? '<button type="button" data-yt-embed="' + ytId + '" data-yt-target="ytEmbed-' + escHtml(it.id) + '" style="padding:4px 8px;border-radius:7px;background:rgba(244,63,94,0.28);border:1px solid rgba(244,63,94,0.5);color:#fff;font-size:10px;font-weight:800;cursor:pointer;">🎬 영상 보기</button>' : '') +
+            (it.krMapUrl ? '<a href="' + escHtml(it.krMapUrl) + '" target="_blank" rel="noopener noreferrer" title="한국어 지도(gta6map.kr)에서 해당 핀 위치로 바로 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(59,130,246,0.25);border:1px solid rgba(59,130,246,0.5);color:#bfdbfe;font-size:10.5px;font-weight:800;text-decoration:none;">🗺️ 한국어 지도</a>' : '') +
+            (it.mapUrl ? '<a href="' + escHtml(it.mapUrl) + '" target="_blank" rel="noopener noreferrer" title="외부 지도에서 해당 핀 위치로 바로 열립니다" style="padding:6px 11px;border-radius:8px;background:rgba(16,185,129,0.3);border:1px solid rgba(16,185,129,0.55);color:#a7f3d0;font-size:10.5px;font-weight:800;text-decoration:none;">🗺️ 지도에서 찾기' + kwLabel + '</a>' : '') +
           '</div>' +
           (ytId ? '<div id="ytEmbed-' + escHtml(it.id) + '" style="display:none;margin-top:8px;"></div>' : '') +
-          '<div style="margin-top:7px;font-size:10px;color:#94a3b8;">' + escHtml(srcLine) + '</div>' +
+          '<details style="margin-top:8px;">' +
+            '<summary style="cursor:pointer;font-size:11.5px;font-weight:800;color:#93c5fd;padding:4px 0;">자세히 보기 (단계 · 팁 · 근거)</summary>' +
+            '<div style="margin-top:4px;">' +
+              '<div style="font-size:10.5px;color:#94a3b8;line-height:1.5;word-break:keep-all;">원본 제목: ' + escHtml(it.title) + '</div>' +
+              stepsHtml +
+              (it.tip ? '<div style="margin-top:6px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:11px;color:#fde68a;line-height:1.55;word-break:keep-all;">💡 ' + escHtml(it.tip) + '</div>' : '') +
+              (it.saveWarn ? '<div style="margin-top:6px;font-size:11px;font-weight:800;color:#fda4af;">💾 시작 전 수동 저장 권장</div>' : '') +
+              '<div style="margin-top:7px;font-size:10px;color:#94a3b8;">' + escHtml(srcLine) + (it.updatedAt ? ' <span style="padding:1px 5px;border-radius:5px;background:rgba(148,163,184,0.16);color:#cbd5e1;">' + escHtml(it.updatedAt) + '</span>' : '') + ((it.updatedAt && recentCutoff && it.updatedAt >= recentCutoff) ? ' 🆕 최근' : '') + '</div>' +
+            '</div>' +
+          '</details>' +
         '</div>';
       }).join('');
 
       return '<details data-farming-chapter="' + chNum + '" ' + openAttr + ' style="margin-top:10px;border-radius:15px;border:1px solid rgba(255,255,255,0.12);background:rgba(10,14,27,0.92);padding:12px 14px;">' +
         '<summary style="cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:800;color:#f8fafc;font-size:14px;">' +
-          '<span>챕터 ' + chNum + ' 파밍 & 히든 (' + list.length + '건) ' + chBadge + '</span>' +
+          '<span>챕터 ' + chNum + ' 파밍 (' + list.length + '건) ' + chBadge + '</span>' +
         '</summary>' +
         '<div style="margin-top:8px;">' + cards + '</div>' +
       '</details>';
     }).join('');
 
-    box.innerHTML = matched > 0
+    box.innerHTML = summaryHtml + (matched > 0
       ? html
-      : '<div style="margin-top:12px;padding:18px;border-radius:14px;border:1px dashed rgba(255,255,255,0.2);text-align:center;color:#94a3b8;font-size:12px;">조건에 맞는 파밍·히든 항목이 없습니다. 필터를 변경해 보세요.</div>';
+      : '<div style="margin-top:12px;padding:18px;border-radius:14px;border:1px dashed rgba(255,255,255,0.2);text-align:center;color:#94a3b8;font-size:12px;line-height:1.6;">조건에 맞는 항목이 없어요.<br>위 상태 버튼에서 “전체 상태”를 눌러보세요.</div>');
 
     box.querySelectorAll('[data-fcheck]').forEach(cb => {
       cb.addEventListener('change', function () {
@@ -3668,38 +3773,68 @@ button{ text-wrap:balance; }
     if (savedScrollY !== null) window.scrollTo(0, savedScrollY);
   }
 
+  function paintFilterButtons(panel) {
+    panel.querySelectorAll('[data-fcat]').forEach(x => {
+      const on = x.dataset.fcat === fState.cat;
+      x.style.background = on ? 'rgba(16,185,129,0.25)' : 'rgba(255,255,255,0.06)';
+      x.style.color = on ? '#6ee7b7' : '#cbd5e1';
+    });
+    panel.querySelectorAll('[data-fch]').forEach(x => {
+      const on = x.dataset.fch === fState.ch;
+      x.style.background = on ? 'rgba(34,211,238,0.34)' : 'rgba(255,255,255,0.07)';
+      x.style.color = on ? '#ecfeff' : '#cbd5e1';
+    });
+    panel.querySelectorAll('[data-ftag]').forEach(x => {
+      const on = x.dataset.ftag === fState.tag;
+      x.style.background = on ? 'rgba(245,158,11,0.38)' : 'rgba(255,255,255,0.07)';
+      x.style.color = on ? '#fef3c7' : '#cbd5e1';
+    });
+    panel.querySelectorAll('[data-fstatus]').forEach(x => {
+      const on = x.dataset.fstatus === fState.status;
+      x.style.background = on ? 'rgba(16,185,129,0.38)' : 'rgba(255,255,255,0.07)';
+      x.style.color = on ? '#ecfdf5' : '#cbd5e1';
+      x.style.borderColor = on ? 'rgba(16,185,129,0.7)' : 'rgba(255,255,255,0.18)';
+    });
+  }
+
   function renderFarmingPanel() {
     const panel = document.getElementById('farmingHubPanel');
     if (!panel) return;
     if (!document.getElementById('farmingSearchInput')) {
       const catBtns = CATS.map(c =>
-        '<button type="button" data-fcat="' + c.id + '" style="padding:5px 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.15);background:' + (c.id === 'all' ? 'rgba(16,185,129,0.25)' : 'rgba(255,255,255,0.06)') + ';color:' + (c.id === 'all' ? '#6ee7b7' : '#cbd5e1') + ';font-size:11px;font-weight:700;cursor:pointer;">' + c.label + '</button>'
+        '<button type="button" data-fcat="' + c.id + '" style="min-height:36px;padding:6px 11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:12px;font-weight:800;cursor:pointer;">' + c.label + '</button>'
       ).join('');
       const missCounts = [1,2,3,4,5].map(n => FARMING_ITEMS.filter(it => it.ch === n && it.missable).length);
       const missTotal = missCounts.reduce((a,b) => a+b, 0);
       const chBtns = [['all','전 챕터'],['1','Ch.1'],['2','Ch.2'],['3','Ch.3'],['4','Ch.4'],['5','Ch.5']].map(p =>
-        '<button type="button" data-fch="' + p[0] + '" style="min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.18);background:' + (p[0] === 'all' ? 'rgba(34,211,238,0.28)' : 'rgba(255,255,255,0.07)') + ';color:' + (p[0] === 'all' ? '#a5f3fc' : '#cbd5e1') + ';font-size:12.5px;font-weight:800;cursor:pointer;">' + p[1] + (p[0] === 'all' ? ' · 미스어블 ' + missTotal : ' · ⚠️' + missCounts[Number(p[0])-1]) + '</button>'
+        '<button type="button" data-fch="' + p[0] + '" style="min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#cbd5e1;font-size:12px;font-weight:800;cursor:pointer;">' + p[1] + '</button>'
+      ).join('');
+      const statusBtns = [['now','✅ 지금 가능'],['cond','🔑 조건 필요'],['later','🔒 아직 불가'],['unverified','❓ 챕터 미검증'],['all','전체 상태']].map(p =>
+        '<button type="button" data-fstatus="' + p[0] + '" style="min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#cbd5e1;font-size:12px;font-weight:800;cursor:pointer;">' + p[1] + '</button>'
       ).join('');
       const tagBtns = [['all','전체'],['missable','⚠️ 미스어블만 (' + missTotal + ')'],['save','💾 수동 저장'],['todo','⬜ 미완료만'],['reels','📸 릴스 있음'],['recent','🆕 최근 업데이트']].map(p =>
-        '<button type="button" data-ftag="' + p[0] + '" style="min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid ' + (p[0] === 'missable' ? 'rgba(245,158,11,0.65)' : 'rgba(255,255,255,0.18)') + ';background:' + (p[0] === 'all' ? 'rgba(245,158,11,0.25)' : 'rgba(255,255,255,0.07)') + ';color:' + (p[0] === 'all' ? '#fde68a' : '#cbd5e1') + ';font-size:12.5px;font-weight:800;cursor:pointer;">' + p[1] + '</button>'
+        '<button type="button" data-ftag="' + p[0] + '" style="min-height:38px;padding:8px 12px;border-radius:10px;border:1.5px solid ' + (p[0] === 'missable' ? 'rgba(245,158,11,0.65)' : 'rgba(255,255,255,0.18)') + ';background:rgba(255,255,255,0.07);color:#cbd5e1;font-size:12px;font-weight:800;cursor:pointer;">' + p[1] + '</button>'
       ).join('');
-      const missSummary = '<div style="margin-top:9px;padding:9px 11px;border-radius:11px;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.12);color:#fde68a;font-size:12.5px;font-weight:700;line-height:1.55;">⚠️ 챕터별 미스어블만 보기: 챕터 버튼(Ch.1~5)을 고른 뒤 <b>미스어블만</b>을 켜면 그 챕터에서 하지 않으면 사라지는 카드만 보입니다. 전 챕터에서도 됩니다. 개수 — Ch.1 ' + missCounts[0] + ' · Ch.2 ' + missCounts[1] + ' · Ch.3 ' + missCounts[2] + ' · Ch.4 ' + missCounts[3] + ' · Ch.5 ' + missCounts[4] + ' (총 ' + missTotal + '건)</div>';
 
       panel.innerHTML =
         '<div style="padding:16px;border-radius:18px;border:1px solid rgba(16,185,129,0.3);background:rgba(15,23,42,0.92);">' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
             '<div>' +
-              '<h2 style="margin:0;font-size:18px;font-weight:900;color:#ffffff;">🎒 통합 파밍 & 히든 도감 (Ch.1~5)</h2>' +
-              '<p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">자금·장비·금고·히든 수집품·히든 미션·차량 팁을 카테고리별·챕터별로 한곳에서 관리합니다.</p>' +
+              '<h2 style="margin:0;font-size:18px;font-weight:900;color:#ffffff;">🎒 파밍 — 지금 할 수 있는 것부터</h2>' +
+              '<p style="margin:4px 0 0;font-size:12px;color:#94a3b8;line-height:1.55;word-break:keep-all;">내 챕터 기준으로 지금 가능한 것부터 보여줘요. 카드마다 보상·장소·조건 3줄만 먼저 보고, 단계와 근거는 “자세히 보기”를 펼치면 돼요.</p>' +
             '</div>' +
             '<span id="farmingHubStat" style="padding:4px 10px;border-radius:9999px;background:rgba(16,185,129,0.18);color:#6ee7b7;font-size:12px;font-weight:800;"></span>' +
           '</div>' +
           '<div style="margin-top:12px;display:flex;gap:6px;">' +
-            '<input id="farmingSearchInput" type="search" placeholder="키워드 검색 (예: 0072, 도니, 서적, 명상, 셜리, $5,000)..." style="flex:1;padding:9px 12px;border-radius:11px;border:1px solid rgba(16,185,129,0.35);background:rgba(2,6,23,0.85);color:#ffffff;font-size:13px;outline:none;">' +
+            '<input id="farmingSearchInput" type="search" placeholder="검색 (예: 금고 코드, Moses, 낚시, $5,000)" style="flex:1;padding:9px 12px;border-radius:11px;border:1px solid rgba(16,185,129,0.35);background:rgba(2,6,23,0.85);color:#ffffff;font-size:13px;outline:none;">' +
             '<button id="farmingSearchClear" type="button" style="padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;">지우기</button>' +
           '</div>' +
-          '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">' + catBtns + '</div>' +
-          '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' + chBtns + '<span style="color:#475569;">|</span>' + tagBtns + '</div>' + missSummary +
+          '<div style="margin-top:10px;font-size:11px;font-weight:900;color:#94a3b8;">상태</div>' +
+          '<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;">' + statusBtns + '</div>' +
+          '<div style="margin-top:10px;font-size:11px;font-weight:900;color:#94a3b8;">종류</div>' +
+          '<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;">' + catBtns + '</div>' +
+          '<div style="margin-top:10px;font-size:11px;font-weight:900;color:#94a3b8;">챕터 · 기타</div>' +
+          '<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' + chBtns + '<span style="color:#475569;">|</span>' + tagBtns + '</div>' +
           '<div id="farmingHubList"></div>' +
         '</div>';
 
@@ -3708,33 +3843,25 @@ button{ text-wrap:balance; }
       document.getElementById('farmingSearchClear').addEventListener('click', function () { inp.value = ''; fState.q = ''; renderFarmingList(); });
 
       panel.querySelectorAll('[data-fcat]').forEach(b => b.addEventListener('click', function () {
-        fState.cat = this.dataset.fcat;
-        panel.querySelectorAll('[data-fcat]').forEach(x => {
-          const on = x.dataset.fcat === fState.cat;
-          x.style.background = on ? 'rgba(16,185,129,0.25)' : 'rgba(255,255,255,0.06)';
-          x.style.color = on ? '#6ee7b7' : '#cbd5e1';
-        });
-        renderFarmingList();
+        fState.cat = this.dataset.fcat; paintFilterButtons(panel); renderFarmingList();
       }));
       panel.querySelectorAll('[data-fch]').forEach(b => b.addEventListener('click', function () {
-        fState.ch = this.dataset.fch;
-        panel.querySelectorAll('[data-fch]').forEach(x => {
-          const on = x.dataset.fch === fState.ch;
-          x.style.background = on ? 'rgba(34,211,238,0.34)' : 'rgba(255,255,255,0.07)';
-          x.style.color = on ? '#ecfeff' : '#cbd5e1';
-        });
-        renderFarmingList();
+        fState.ch = this.dataset.fch; paintFilterButtons(panel); renderFarmingList();
       }));
       panel.querySelectorAll('[data-ftag]').forEach(b => b.addEventListener('click', function () {
-        fState.tag = this.dataset.ftag;
-        panel.querySelectorAll('[data-ftag]').forEach(x => {
-          const on = x.dataset.ftag === fState.tag;
-          x.style.background = on ? 'rgba(245,158,11,0.38)' : 'rgba(255,255,255,0.07)';
-          x.style.color = on ? '#fef3c7' : '#cbd5e1';
-        });
-        renderFarmingList();
+        fState.tag = this.dataset.ftag; paintFilterButtons(panel); renderFarmingList();
       }));
+      panel.querySelectorAll('[data-fstatus]').forEach(b => b.addEventListener('click', function () {
+        fState.status = this.dataset.fstatus; paintFilterButtons(panel); renderFarmingList();
+      }));
+      document.addEventListener('gta6-manual-chapter', function () {
+        fState.ch = String(manualChapter());
+        fState.status = 'now';
+        paintFilterButtons(panel);
+        renderFarmingList();
+      });
     }
+    paintFilterButtons(panel);
     renderFarmingList();
   }
 
@@ -9261,7 +9388,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
   var applyingHash = false;      /* 해시 적용 중 재진입 방지 */
   var suppressRestoreOnce = false;
   var firstFarmingOpen = true;
-  var farmState = { q:'', cat:'all', ch:'all', tag:'all', scrollY:0 };
+  var farmState = { q:'', cat:'all', ch:String((function(){try{var n=Number(localStorage.getItem('gta6_manual_chapter_v1'));return (n>=1&&n<=5)?n:2;}catch(e){return 2;}})()), tag:'all', status:'now', scrollY:0 };
   var highlightTimer = null;
 
   function parseHash(h){
@@ -9349,8 +9476,8 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     try {
       var s = JSON.parse(sessionStorage.getItem(FARM_KEY) || 'null');
       if (s && typeof s === 'object') {
-        farmState = { q:s.q || '', cat:s.cat || 'all', ch:s.ch || 'all',
-                      tag:s.tag || 'all', scrollY:Number(s.scrollY) || 0 };
+        farmState = { q:s.q || '', cat:s.cat || 'all', ch:s.ch || farmState.ch,
+                      tag:s.tag || 'all', status:s.status || 'now', scrollY:Number(s.scrollY) || 0 };
       }
     } catch(e){}
   }
@@ -9370,6 +9497,7 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
     clickFilter('data-fcat', state.cat);
     clickFilter('data-fch', state.ch);
     clickFilter('data-ftag', state.tag);
+    clickFilter('data-fstatus', state.status || 'all');
     var inp = document.getElementById('farmingSearchInput');
     if (inp && inp.value !== state.q) {
       inp.value = state.q;
@@ -9451,8 +9579,8 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
       setTimeout(function(){
         observeList();
         /* 카드가 필터에 가려지지 않게 전체 보기로 초기화 */
-        applyFarmFilters({ q:'', cat:'all', ch:'all', tag:'all' });
-        farmState.q = ''; farmState.cat = 'all'; farmState.ch = 'all'; farmState.tag = 'all';
+        applyFarmFilters({ q:'', cat:'all', ch:'all', tag:'all', status:'all' });
+        farmState.q = ''; farmState.cat = 'all'; farmState.ch = 'all'; farmState.tag = 'all'; farmState.status = 'all';
         saveFarmState();
         setTimeout(function(){
           decorateCards();
@@ -9514,10 +9642,11 @@ window.GTA6_AUTO_NEWS = [{"date":"2026-12-24","badge":"챕터2","title":"GTA 6 �
         return;
       }
       var fcat = t.closest('[data-fcat]'), fch = t.closest('[data-fch]'),
-          ftag = t.closest('[data-ftag]');
+          ftag = t.closest('[data-ftag]'), fstatus = t.closest('[data-fstatus]');
       if (fcat) { farmState.cat = fcat.getAttribute('data-fcat'); saveFarmState(); }
       if (fch) { farmState.ch = fch.getAttribute('data-fch'); saveFarmState(); }
       if (ftag) { farmState.tag = ftag.getAttribute('data-ftag'); saveFarmState(); }
+      if (fstatus) { farmState.status = fstatus.getAttribute('data-fstatus'); saveFarmState(); }
       if (t.closest('#farmingSearchClear')) { farmState.q = ''; saveFarmState(); }
 
       if (t.closest('#farmingHubTabBtn')) {
